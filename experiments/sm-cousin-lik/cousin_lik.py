@@ -154,16 +154,45 @@ def cv(X: np.ndarray, name: str, C: float = 0.5) -> np.ndarray:
     return P
 
 
+def norm(P: np.ndarray) -> np.ndarray:
+    P = P / 3
+    return P - np.logaddexp.reduce(P, axis=1, keepdims=True)
+
+
+def blend(Rlp: np.ndarray, C: np.ndarray, a: float, lab: str | None) -> np.ndarray:
+    """Add a*cousin log-probs to reader log-probs; with lab set, only within that lab's labels
+    (cousin re-normalised inside the lab), so the cousin can only reorder siblings."""
+    out = Rlp.copy()
+    if lab is None:
+        return out + a * C
+    cols = np.where(labs == lab)[0]
+    out[:, cols] += a * (C[:, cols] - np.logaddexp.reduce(C[:, cols], axis=1, keepdims=True))
+    return out
+
+
 print("\nGrouped 5-fold x3 seeds, logistic head:")
 base = cv(np.hstack([R, lens]), "readers")
+heads = {}
 for f in feats:
     tag = f.columns[0].split(":")[0]
-    Xf = f.loc[train.id].values
-    cv(Xf, f"{tag} features alone")
-    cv(np.hstack([R, lens, Xf]), f"readers + {tag}")
+    Xf = np.hstack([f.loc[train.id].values, lens])
+    C = norm(cv(Xf, f"{tag} features alone"))
+    cv(np.hstack([R, Xf]), f"readers + {tag} (joint head)")
+    lab = {"gemma4": "gemini", "gptoss": "gpt"}[tag]
+    sub = np.isin(y, np.where(labs == lab)[0])
+    print(f"  late fusion into reader blend, {tag}: bal acc by weight a (all labels | within {lab} only)")
+    for a in [0, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0]:
+        pa, pl = blend(R, C, a, None).argmax(1), blend(R, C, a, lab).argmax(1)
+        print(f"    a={a:.2f}  all {balanced_accuracy_score(y, pa):.4f} | within-lab {balanced_accuracy_score(y, pl):.4f}"
+              f"  ({lab} rows acc {(pl[sub] == y[sub]).mean():.3f})", flush=True)
+    sc = StandardScaler().fit(Xf)
+    m = LogisticRegression(C=0.5, max_iter=3000, class_weight="balanced").fit(sc.transform(Xf), y)
+    heads[tag] = {"features": list(f.columns) + ["log1p_words"], "mean": sc.mean_.tolist(),
+                  "scale": sc.scale_.tolist(), "coef": m.coef_.tolist(), "intercept": m.intercept_.tolist(),
+                  "classes": [LABELS[k] for k in m.classes_]}
 if len(feats) == 2:
     Xf = np.hstack([f.loc[train.id].values for f in feats])
-    cv(np.hstack([R, lens, Xf]), "readers + gemma4 + gptoss")
-
-# Within-prompt centring: test has few passages per prompt, so also report features as raw only.
-print(f"\ntotal {time.time() - T0:.0f}s")
+    cv(np.hstack([R, lens, Xf]), "readers + gemma4 + gptoss (joint head)")
+json.dump({"max_tok": MAX_TOK, "user_msg": "Write a short paragraph.", "heads": heads},
+          open(f"{OUTDIR}/cousin_heads.json", "w"))
+print(f"\nsaved heads for {list(heads)}; total {time.time() - T0:.0f}s")
