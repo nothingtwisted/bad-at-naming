@@ -219,3 +219,26 @@ Same setup as above; 30 draws at 6 per prompt (about 900 rows), 8 draws at 12 (a
   later stages, not on reader scores.
 - **Recommendation:** worth one slot as a fork with a single added cell, guarded to fall back to
   the untouched file. GB drafts it in `experiments/gb-final-distinct/` for review.
+
+## Mon Dec 14 (GB): final distinct-label cell drafted (not pushed to Kaggle, not submitted)
+Folder: `experiments/gb-final-distinct/`.
+- `final_distinct_cell.py`: the one added cell. `build_fork.py` inserts it before the last
+  `validate_submission(OUT)` cell of the kalidenaiarys V3 reference; every other cell is
+  byte-identical (checked). Output: `lco-fb-distinct/` (13 datasets, 1 kernel, 20 models kept).
+- What it does at the end of the chain: takes the notebook's guessed prompt groups
+  (`/kaggle/temp/gsq/groups.npy`, else rebuilt from the Qwen group embeddings, else TF-IDF), and
+  inside each group of 2 to 18 that has a repeated label reassigns labels by Hungarian assignment
+  on `log P_final`. Groups without a repeat are untouched.
+- Respects the chain: typography vetoes are re-applied to the scores; where a later stage (GLM,
+  Kimi, GPT reader, ATLAS) overrode `P_final`, its answer is treated as the row's best by 1 nat.
+- Guards: skipped after 8.9 h; skipped if more than 30% of rows would change; validates the new
+  file with `validate_submission`; any exception leaves the previous `submission.parquet` as is.
+  CPU only, about a second in the smoke test.
+- `smoke_test.py` (synthetic data only) passes: repeats go to zero, repeat-free groups untouched,
+  typography rules held on changed rows, later-stage overrides kept unless they collide, all four
+  failure paths leave the file untouched, and grouping with the notebook's own `capped_agglo`
+  recovers synthetic groups.
+- **Not testable before the scored run:** the commit run takes the 3-row fast path, so this cell
+  is skipped there (`if not FAST_COMMIT`). First real execution is the hidden rerun.
+- **Review wanted (SM):** variable names at that point of the notebook (`P_final`, `query_df`,
+  `labels`, `NB_T0`), and the 8.9 h cut-off against the stage deadlines.

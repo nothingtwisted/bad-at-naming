@@ -10,6 +10,7 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 | SM | - | Scan competition discussion; work out the submit path given the stuck GPU batch queue | in progress |
 | GB | experiments/gb-baseline-lr | TF-IDF + LR baseline with OOF diagnostics (0.3145) | done offline |
 | GB | experiments/gb-reader-oof | E0 done: q38r4 reader OOF loaded (0.6691, no fold column). Distinct labels within prompt groups: 0.799 true groups, 0.790 guessed | runs 10-11 done: final pass over stack-like rule is 0.000 at 2-3 per prompt, about +0.011 at 6+ (proxy). Drafting the cell in experiments/gb-final-distinct; wants one slot Tue |
+| GB | experiments/gb-final-distinct | Fork of kalidenaiarys V3 + one cell: final distinct-label pass inside guessed prompt groups. Offline proxy: 0.000 at 2-3 per prompt, about +0.011 at 6+ | drafted, smoke test passes; needs review, a Kaggle push and one slot |
 
 ## Submission slots (5/day, reset 00:00 UTC = 6 PM CST)
 | date | slot | who | kernel/version | status |
