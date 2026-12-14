@@ -18,5 +18,7 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 | Dec 14 | 1 | SM | lco-fa-sk0 v2 (sinkhorn 0) | submitted 21:47 UTC, pending |
 | Dec 14 | 2 | SM | lco-fa-sk60 (sinkhorn 0.6) | submitted, pending |
 | Dec 14 | 3 | SM | lco-fa-sk100 (sinkhorn 1.0), pending user OK | planned |
-| Dec 14 | 4 | GB | lco-fa-distinct (final distinct-label cell on the banany338 base) | proposed, needs team OK + Kaggle push |
+| Dec 14 | 4 | | | free (GB's lco-fa-distinct is being run from GB's own Kaggle account, not a team slot; see note) |
 | Dec 14 | 5 | | | free |
+
+Note (GB, Dec 14): GB's Kaggle account is not merged into the team. Open question for the team before GB submits: Kaggle's standard rules forbid private code sharing outside a team and using separate entries to get around the daily limit. Check the competition Rules tab and with Nate.
