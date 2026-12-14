@@ -7,7 +7,7 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | lco-ntl-baseline | 1 | ours | TF-IDF char1-5 + word1-2 + typography, LinearSVC, grouped CV (CV 0.3626) | 0.33-0.37 | no | | ~10 min commit |
 | lco-fa-sk0 | 2 (browser Quick Save after interactive run) | banany338/name-that-llm-0-738-explained-readers-glm-kimi (0.738) | `--sinkhorn 0.30 -> 0.0` | offline -0.0014 vs w=0.30 (E0) | Dec 14 21:47 UTC, ref 59888482 | pending | |
 | lco-fb-sk0 (deleted) | 1 | kalidenaiarys/0-738-kimi-atlas-adaptive-prompts-v3 (0.738) | `--sinkhorn 0.30 -> 0.0` | 0.733-0.740 | no | | |
-| lco-fa-sk60 | 1 (pushed, batch-queued) | banany338 (0.738) | `--sinkhorn 0.30 -> 0.60` | offline +0.0038 vs w=0.30 (E0) | no | | |
+| lco-fa-sk60 | browser Quick Save | banany338 (0.738) | `--sinkhorn 0.30 -> 0.60` | offline +0.0038 vs w=0.30 (E0) | Dec 14 21:59 UTC, ref 59888834 | pending | |
 | lco-fa-sk100 | 1 (pushed, batch-queued) | banany338 (0.738) | `--sinkhorn 0.30 -> 1.0` | offline +0.0061 vs w=0.30 (E0) | no | | |
 
 Notes
