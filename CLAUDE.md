@@ -1,0 +1,64 @@
+# Name That LLM: NRG hackathon (team Bad at Naming)
+
+Read in this order: `docs/01_brief.md`, `docs/02_today_runbook.md`, `docs/03_experiment_plan.md`.
+
+## Goal
+Highest **public** leaderboard score among six NRG teams by the freeze (Fri Dec 18, 10:00 AM CST).
+Last submissions Thu Dec 17, 11:59 PM CST. If top teams are within 0.01, a live vote decides on
+originality, insight and clarity. Expect that tie. So every experiment must also produce a finding
+we can explain (keep `docs/findings.md` and `docs/ledger.md` current).
+
+## Hard rules (do not break, ask the user if unsure)
+1. **Competition data stays on Kaggle.** Never download `train.csv` / `test.csv` to this machine
+   (`kaggle competitions download` is off-limits). All code that touches data runs in Kaggle
+   notebooks. Pulling back aggregates (scores, confusion matrices, logs) is fine. Local smoke
+   tests use synthetic data only.
+2. **No paid data, API calls or compute.** Free public datasets and pretrained models only. Do not
+   generate training text from model APIs, even free tiers, unless the user says Nate approved it.
+3. **Never submit a public notebook as-is.** Every submitted fork carries a real change of ours,
+   logged in `docs/ledger.md`.
+4. **All our Kaggle notebooks and datasets are private** (`"is_private": true`). No code sharing
+   with other teams.
+5. **Submissions are scarce (5/day, shared by the team).** Ask the user before each submit unless
+   the runbook already authorises it. Log every submission: kernel, version, change, score.
+6. The API token lives in the environment. Never print it, write it to a file in this repo, or
+   commit it.
+7. No regular NRG project work or NRG data in this repo.
+8. This GitHub repo (`nothingtwisted/bad-at-naming`) stays private. Never commit `.csv`/`.parquet`
+   files or anything holding per-row test or train content.
+
+## Team layout and collaboration (several people + their Claude sessions share this repo)
+- `docs/`: shared. `ledger.md` (one row per pushed or submitted kernel, append only),
+  `findings.md` (short dated sections, add your initials), `claims.md` (who is running what,
+  and who uses which of today's submission slots). Pull before editing; keep edits small.
+- `experiments/<initials>-<slug>/`: one folder per experiment, owned by one person (e.g.
+  `experiments/sm-sinkhorn/`, `experiments/gb-baseline-lr/`). Kaggle kernel dirs (with
+  `kernel-metadata.json`) live inside the experiment folder.
+- `forks/`: untouched pulls of public notebooks (reference copies). Our edited forks go in `experiments/`.
+- `tools/`: shared helpers (`make_fork.py`: asserted one-line edits; `nb2py.py`: notebook -> text).
+- Before you start an experiment or submit, add a line to `docs/claims.md` and push it, so nobody
+  duplicates work or overspends the 5 daily slots.
+- Commit messages: `feat:`/`fix:`/`docs:` + initials, e.g. `docs(sm): log sk0 commit`.
+
+## Kaggle mechanics
+- Code competition: notebook reads `/kaggle/input/competitions/name-that-llm/test.csv`, writes
+  `submission.parquet` (columns `id`, `model`; one row per id; labels exactly one of the 18).
+  Internet off, 9 h limit, 2x T4 available.
+- Interactive/commit runs see a 1-3 row `test.csv`. Public forks take a fast path there (often
+  keyed on `KAGGLE_IS_COMPETITION_RERUN`), so a clean commit does NOT prove the scored run works.
+- CLI loop:
+  - `kaggle kernels list --competition name-that-llm --sort-by scoreDescending`
+  - `kaggle kernels pull OWNER/SLUG -p forks/SLUG -m` (the `-m` metadata lists every attached
+    dataset, kernel and model source; keep them all)
+  - edit, set our own `id`, keep `is_private: true`, `enable_internet: false`
+  - `kaggle kernels push -p DIR` then `kaggle kernels status USER/SLUG`
+  - `kaggle competitions submit name-that-llm -f submission.parquet -k USER/SLUG -v N -m "msg"`
+  - `kaggle competitions submissions name-that-llm`
+- If a CLI command fails on auth or the corporate network, stop and tell the user; the fallback is
+  uploading the notebook in the browser.
+
+## Working style
+- One change per submission, so each score teaches something.
+- Prefer offline evaluation on cached out-of-fold predictions over 9-hour submissions.
+- State plainly what was run and what was not. Never report a score that is not in
+  `kaggle competitions submissions` output.
