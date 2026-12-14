@@ -242,3 +242,40 @@ Folder: `experiments/gb-final-distinct/`.
   is skipped there (`if not FAST_COMMIT`). First real execution is the hidden rerun.
 - **Review wanted (SM):** variable names at that point of the notebook (`P_final`, `query_df`,
   `labels`, `NB_T0`), and the 8.9 h cut-off against the stage deadlines.
+
+## Discussion scan (SM via a browser Claude session, Dec 14). Participant claims unless marked staff.
+Links: `https://www.kaggle.com/competitions/name-that-llm/discussion/<id>`.
+- **Test groups are small.** Participants estimate about 1-2 passages per prompt (765699) and about 3
+  per group from telemetry (Darren2049, 766920). No host figure. With GB's run 11 (final pass
+  0.000 at 2-3 per prompt), **the distinct-label final pass is likely worth ~0 on LB**. Andrij
+  reports "at most one passage per class inside a topic" did nothing, twice (766139). Hungarian /
+  group balancing: no LB change (765699, 767025, 766982).
+- **Late post-processing cell, no effect in the rerun** (758021): an end-of-notebook cell changed 9%
+  of labels in commits but the score was identical across reruns. No confirmed cause. The workaround
+  suggested was gating on `KAGGLE_IS_COMPETITION_RERUN` and keeping 30 min spare. Any post-processing
+  we add must sit inside the main flow before the final write, and should be verified by a score change.
+- **Sinkhorn on LB** (Rajhans, 767293): uniform target, full 0.720, half 0.725, none 0.724. Sim
+  seunghyeon (0.737): balancing the predicted ratio gave no LB change. This **contradicts our
+  offline trend** (w=1.0 +0.006). Our sk0 and sk60 scores are the first check of whether the
+  harness ranks decision rules correctly. Hold sk100 until they land.
+- **Noise:** same code 0.725 / 0.725 / 0.723 (761507); ±0.002 (766920); a byte-identical 0.733 fork
+  reproduced exactly (767844).
+- **Where past gains came from** (767293): GLM likelihood +0.026, Kimi-K3 likelihood +0.007, ATLAS
+  fusion +0.007, PB115 +0.001-0.002. Reader reweighting and veto tweaks are within noise. The big
+  steps were **new likelihood models for labs with open weights**.
+- **Pool contamination hurts specific classes:** removing `abdullah1afify/ntl-generations` (a
+  different system prompt) lifted fable recall 0.195 -> 0.282 (767222). Same pattern as our
+  gemini-3.7 finding: pool text for some labels does not match the host's style.
+- Pseudo-labelling: no host answer (751544). A participant's train simulation gave ~0 gain (765465).
+  E1 deprioritised.
+- Queue (staff, Dustin, 767360): Saturday quota reset causes long lines. Waits of 30 min to 15 h
+  reported. Unanswered whether an errored scored run counts against the 5/day.
+
+## Idea from the scan (SM): open-weight "cousin" likelihoods for labs without open weights
+The stack scores likelihood only under the labels' own open weights (GLM-5.3/Flash, Kimi-K3). It
+uses **no gpt-oss (OpenAI) and no Gemma (Google)**; grep of the three forks finds neither. The
+largest remaining errors are inside GPT-5.x and Gemini Flash, plus kimi -> gpt-5.5. Hypothesis:
+per-token likelihood under a same-lab open model carries lab and version signal that surface
+features lack, as GLM did for fable vs GLM. Offline test: score the 2,699 train passages with
+gpt-oss-20b and a Gemma model in a Kaggle GPU notebook, build PB115-style features, add to the reader
+OOF blend with a grouped-CV head, and measure the gain per class. Go if blend +0.005 or more.
