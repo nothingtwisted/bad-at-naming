@@ -19,7 +19,7 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 |---|---|---|---|---|
 | Dec 14 | 1 | SM | lco-fa-sk0 v2 (sinkhorn 0) | submitted 21:47 UTC, pending |
 | Dec 14 | 2 | SM | lco-fa-sk60 (sinkhorn 0.6) | submitted, pending |
-| Dec 14 | 3 | SM | lco-fa-sk100 (sinkhorn 1.0) | HELD until sk0/sk60 scores land (LB reports contradict offline) |
+| Dec 14 | 3 | | | free (sk100 held until sk0/sk60 land; kernel deleted to free a GPU session, rebuild with tools/make_fork.py) |
 | Dec 14 | 4 | | | free (GB's lco-fa-distinct was submitted about 22:15 UTC from GB's own Kaggle account, not a team slot; see note) |
 | Dec 14 | 5 | | | free |
 
