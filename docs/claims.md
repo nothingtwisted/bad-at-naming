@@ -9,7 +9,7 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 | SM | experiments/sm-e0-oof | E0 on all 7 public reader files (6 stage-1 readers + q38r4 OOF); Sinkhorn sweep | done: Sinkhorn=0 not worth a slot; readers under-predict gemini-3.7 |
 | SM | - | Scan competition discussion; work out the submit path given the stuck GPU batch queue | in progress |
 | GB | experiments/gb-baseline-lr | TF-IDF + LR baseline with OOF diagnostics (0.3145) | done offline |
-| GB | experiments/gb-reader-oof | E0 done: q38r4 reader OOF loaded (0.6691, no fold column). Distinct labels within prompt groups: 0.799 true groups, 0.790 guessed | run 10 done: hard final pass +0.013 over stack-like soft blend (proxy). Next: GB drafts the final-pass cell for a fork; needs a slot Tue |
+| GB | experiments/gb-reader-oof | E0 done: q38r4 reader OOF loaded (0.6691, no fold column). Distinct labels within prompt groups: 0.799 true groups, 0.790 guessed | runs 10-11 done: final pass over stack-like rule is 0.000 at 2-3 per prompt, about +0.011 at 6+ (proxy). Drafting the cell in experiments/gb-final-distinct; wants one slot Tue |
 
 ## Submission slots (5/day, reset 00:00 UTC = 6 PM CST)
 | date | slot | who | kernel/version | status |

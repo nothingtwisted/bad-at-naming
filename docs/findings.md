@@ -180,7 +180,7 @@ expect large groups on test.
 - **Need:** the source for "a few answers per prompt" (official data page, or inference?).
 - **Next (GB):** rerun run 10 on E0-style draws (2-3 per prompt and 6 per prompt, uneven mix).
 
-## Mon Dec 14 (GB): run 11, final pass at test-like group sizes (2-3 per prompt in; 6 and 12 pending)
+## Mon Dec 14 (GB): run 11, final pass at test-like group sizes, first block (2-3 per prompt)
 Code: run 11 in `experiments/gb-reader-oof/cells.py`. 30 draws of about 364 rows, uneven class
 mix, q38r4 OOF. "Stack-like soft" = exact distinct-author posterior at full weight for groups
 up to 5, as `group_logpost` does.
@@ -195,3 +195,27 @@ up to 5, as `group_logpost` does.
 - The whole prompt-group effect at this size is about +0.008 over argmax, and the stack has it.
 - Guessing the groups still works: purity 0.987, 91% of rows land in a group of 2 to 18.
 - So the idea stands or falls on the real test group size (question to SM above).
+
+## Mon Dec 14 (GB): run 11 complete, the final pass is a one-sided bet
+Same setup as above; 30 draws at 6 per prompt (about 900 rows), 8 draws at 12 (about 1,800 rows).
+
+| per prompt | groups | argmax | stack-like soft | hard on raw | final pass | final pass minus stack-like | rows with a repeat under stack-like |
+|---|---|---|---|---|---|---|---|
+| 2-3 | true | 0.6820 | 0.6901 | 0.6888 | 0.6906 | +0.0005 (wins 43%) | 0.3% |
+| 2-3 | guessed | 0.6820 | 0.6892 | 0.6878 | 0.6892 | 0.0000 (37%) | 0.4% |
+| 6 | true | 0.6693 | 0.6789 | 0.6910 | 0.6941 | +0.0152 (100%) | 6.9% |
+| 6 | guessed | 0.6693 | 0.6815 | 0.6896 | 0.6921 | +0.0107 (97%) | 6.0% |
+| 12 | true | 0.6694 | 0.7177 | 0.7278 | 0.7305 | +0.0128 (100%) | 8.3% |
+| 12 | guessed | 0.6694 | 0.7144 | 0.7227 | 0.7255 | +0.0111 (100%) | 7.8% |
+| 18 (run 10) | guessed | 0.6691 | 0.7739 | 0.7898 | 0.7887 | +0.0148 | 9.0% |
+
+- **Never worse than the stack-like rule in the mean; about +0.011 with guessed groups from 6 per
+  prompt up; zero at 2-3.** Downside near zero, upside about +0.01 if test groups are 6 or more.
+- Guessed groups stay pure at every size (0.987 to 0.989).
+- **Caveats.** (1) Proxy on one reader's probabilities. (2) My stand-in for the stack at 6-7 per
+  prompt is a 0.22 blend; the real code uses `em_marginals` with a repel term there, which may
+  already remove more repeats, so the +0.011 at 6 is the least certain number. (3) Clustering
+  threshold tuned on train. (4) In the real notebook the pass would act on `refined_lp` after
+  later stages, not on reader scores.
+- **Recommendation:** worth one slot as a fork with a single added cell, guarded to fall back to
+  the untouched file. GB drafts it in `experiments/gb-final-distinct/` for review.
