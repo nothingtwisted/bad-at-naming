@@ -1,0 +1,6 @@
+{"id": "nitramnaes/lco-cousin-lik", "title": "lco-cousin-lik", "code_file": "cousin_lik.py", "language": "python",
+ "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": ["siddhantrajhans/name-that-llm-pipeline-code"], "kernel_sources": [],
+ "competition_sources": ["name-that-llm"],
+ "model_sources": ["google/gemma-4/transformers/gemma-4-12b-it/2", "danielhanchen/gpt-oss-20b/transformers/default/1"]}
