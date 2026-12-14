@@ -279,3 +279,13 @@ per-token likelihood under a same-lab open model carries lab and version signal 
 features lack, as GLM did for fable vs GLM. Offline test: score the 2,699 train passages with
 gpt-oss-20b and a Gemma model in a Kaggle GPU notebook, build PB115-style features, add to the reader
 OOF blend with a grouped-CV head, and measure the gain per class. Go if blend +0.005 or more.
+
+## Mon Dec 14 (GB): revised expectation for the final distinct-label pass
+Given SM's discussion scan (test groups about 1 to 3 per prompt; others saw no LB change from
+Hungarian or group balancing), run 11 predicts about 0.000 for `lco-fa-distinct`. Expected LB:
+equal to the reference within noise (±0.002). The cell sits before the final
+`validate_submission(OUT)` cell, inside the main flow, so it is not the "late cell ignored in the
+rerun" case of thread 758021, but a no-change score cannot tell "skipped" from "nothing to
+repair". Status: commit run clean on GB's own Kaggle account (fast path, 3 placeholder rows);
+not yet submitted. Value now is mainly as a finding: the prompt-group lever is large in train
+(+0.13 at 18 per prompt) and nearly absent in test because test groups are small.
