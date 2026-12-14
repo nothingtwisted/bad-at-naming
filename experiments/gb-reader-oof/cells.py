@@ -1,6 +1,6 @@
 """GB: offline test bench on the public out-of-fold predictions of the Qwen3.8-27B reader.
 
-Runs 6 to 10 of the findings log. Needs the cells of experiments/gb-baseline-lr/cells.py run first
+Runs 6 to 11 of the findings log. Needs the cells of experiments/gb-baseline-lr/cells.py run first
 in the same notebook (they define train_df, y, labels, oof_proba), and the public dataset
 siddhantrajhans/name-that-llm-pipeline-code attached (file oof__q38r4__oof.npz).
 Every cell prints aggregates only. Results: docs/findings.md, sections marked GB.
@@ -232,3 +232,68 @@ for name, gid in [('TRUE prompt groups', pd.factorize(train_df['prompt_id'])[0])
     if name.startswith('TRUE'):
         assert abs(balanced_accuracy_score(y_idx, pred['hard on raw (ours)']) - 0.7994) < 0.002, 'does not reproduce run 7'
         assert dup['hard on raw (ours)'] == 0
+
+# %% Run 11: run 10 on test-like draws (2-3, 6 and 12 passages per prompt, uneven class mix)
+# Needs the run 8 cell (D), the run 10 cell (distinct_marginals, hard) and the harness cell (L_all, argmax_pred, y_idx).
+assert abs(balanced_accuracy_score(y_idx, argmax_pred) - 0.669) < 0.01, 'rerun the harness cell first'
+prompt_code = pd.factorize(train_df['prompt_id'])[0]
+prompt_rows = [np.flatnonzero(prompt_code == p) for p in range(prompt_code.max() + 1)]
+NAMES = ['argmax', 'stack-like soft', 'hard on raw', 'final pass']
+
+def stack_w(n):
+    """Weight the stack puts on its exact distinct-author posterior: full for groups up to 5, damped above."""
+    return 1.0 if n <= 5 else float(np.interp(n, [6, 8, 9, 10, 12, 15, 18], [.22, .22, .42, .50, .54, .59, .68]))
+
+def rules_on(idx, gid):
+    pred = {r: argmax_pred[idx].copy() for r in NAMES}
+    dup = 0
+    for g in np.unique(gid):
+        loc = np.flatnonzero(gid == g)
+        if not 1 < len(loc) <= 18:
+            continue
+        L = L_all[idx[loc]]
+        E = np.log(np.maximum(distinct_marginals(L), 1e-300))
+        w = stack_w(len(loc))
+        B = E if w >= 1 else np.logaddexp(L + np.log1p(-w), E + np.log(w))
+        soft = B.argmax(axis=1)
+        pred['stack-like soft'][loc] = soft
+        pred['hard on raw'][loc] = hard(L)
+        pred['final pass'][loc] = hard(B)
+        dup += len(loc) - len(np.unique(soft))
+    return pred, dup
+
+def draw(k_choices, rng):
+    """Keep k passages per prompt, with an uneven class mix (Dirichlet weights per draw)."""
+    w = rng.dirichlet(np.full(18, 5.0))
+    idx = []
+    for rows in prompt_rows:
+        k = min(int(rng.choice(k_choices)), len(rows))
+        p = w[y_idx[rows]]
+        idx.append(rng.choice(rows, k, replace=False, p=p / p.sum()))
+    return np.sort(np.concatenate(idx))
+
+rng = np.random.default_rng(5)
+T = 0.90
+for label, k_choices, draws in [('2-3 per prompt', [2, 3], 30), ('6 per prompt', [6], 30), ('12 per prompt', [12], 8)]:
+    out = {('true', r): [] for r in NAMES} | {('guessed', r): [] for r in NAMES}
+    dups, purity, share = {'true': [], 'guessed': []}, [], []
+    for _ in range(draws):
+        idx = draw(k_choices, rng)
+        c = AgglomerativeClustering(n_clusters=None, metric='precomputed', linkage='average',
+                                    distance_threshold=T).fit_predict(D[np.ix_(idx, idx)])
+        sizes = np.bincount(c)
+        share.append(np.mean((sizes[c] > 1) & (sizes[c] <= 18)))
+        purity.append(pd.crosstab(c, prompt_code[idx]).values.max(axis=1).sum() / len(idx))
+        for kind, gid in [('true', prompt_code[idx]), ('guessed', c)]:
+            pred, dup = rules_on(idx, gid)
+            dups[kind].append(dup / len(idx))
+            for r in NAMES:
+                out[(kind, r)].append(balanced_accuracy_score(y_idx[idx], pred[r]))
+    print(f'\n{label}: {draws} draws, about {len(idx)} rows each. Guessed groups: purity {np.mean(purity):.3f}, '
+          f'{np.mean(share):.0%} of rows in a group of 2 to 18')
+    print('  groups  | argmax | stack-like soft | hard on raw | final pass | final pass minus stack-like (wins) | rows with a repeated label under stack-like')
+    for kind in ['true', 'guessed']:
+        m = {r: np.array(out[(kind, r)]) for r in NAMES}
+        d = m['final pass'] - m['stack-like soft']
+        print(f'  {kind:7s} | {m["argmax"].mean():.4f} | {m["stack-like soft"].mean():.4f} | {m["hard on raw"].mean():.4f} | '
+              f'{m["final pass"].mean():.4f} | {d.mean():+.4f} ({np.mean(d > 0):.0%}) | {np.mean(dups[kind]):.1%}')
