@@ -14,4 +14,6 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 ## Submission slots (5/day, reset 00:00 UTC = 6 PM CST)
 | date | slot | who | kernel/version | status |
 |---|---|---|---|---|
-| Dec 14 | 1-5 | | | unused |
+| Dec 14 | 1 | SM | lco-fa-sk0 v2 (sinkhorn 0) | submitted 21:47 UTC, pending |
+| Dec 14 | 2 | SM | lco-fa-sk60 (sinkhorn 0.6) | planned |
+| Dec 14 | 3-5 | | | free |
