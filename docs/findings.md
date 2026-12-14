@@ -149,3 +149,22 @@ weight of 0.55 on the exact posterior.
 - **Limits:** a proxy on one reader with complete train groups. Test groups are probably
   incomplete (gain at 12 per prompt was a third of the gain at 18). Run 9 (thinned samples) is
   still outstanding. The effect on the real stack can only be read from a submission.
+
+## E0 v1 (SM, Dec 14): public reader predictions on train (`lco-e0-oof` v1, CPU)
+Source: `siddhantrajhans/name-that-llm-pipeline-code`, 7 files of per-row log-probs on all 2,699
+train rows, aligned by id and label array.
+- Single readers: q14_seth 0.649, q38r4 0.642, q38_mix 0.622, q14_gfl 0.621, q8_mix 0.614,
+  q25_v5e2 0.587 ("stage1_on_train", balanced acc on train). Mean log-prob blend of the six: 0.665.
+  `q38r4__oof` (true OOF) 0.669.
+- `q38r4__oof` vs `q38r4__stage1_on_train`: argmax agreement 0.83, log-prob corr 0.95, and the OOF
+  version scores *higher*. So "stage1_on_train" is not an in-sample fit; likely pool-only readers.
+  Extends GB's q38r4 bench to six more members (same caveat: no fold column).
+- **Gemini 3.7 is almost never predicted.** Every stage-1 reader predicts gemini-3.7-flash 14-58
+  times (true count 150, recall 0.06-0.23) and gemini-3.8-flash 250-294 times. The OOF reader,
+  which saw train-like data, predicts 3.7 121 times (recall 0.43). Read: the pool's gemini-3.7
+  text does not look like the host's gemini-3.7. Pool label/setting mismatch.
+- Lengths: <60 words 0.51, 60-160 0.67, >160 0.78 (blend).
+- Sinkhorn on the blend (257 test-like draws, 2-3 answers/prompt, Dirichlet class mix):
+  w=0 -0.0014, w=0.6 +0.0038, w=1.0 +0.0061 vs w=0.30. All intervals straddle zero; the trend
+  favours *more* balancing, the opposite of the E2 hypothesis. Consistent with the readers having a
+  biased class mix (3.8 vs 3.7, terra, kimi over-predicted). Verdict: do not submit Sinkhorn=0.

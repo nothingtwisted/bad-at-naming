@@ -39,6 +39,7 @@ we can explain (keep `docs/findings.md` and `docs/ledger.md` current).
 - Before you start an experiment or submit, add a line to `docs/claims.md` and push it, so nobody
   duplicates work or overspends the 5 daily slots.
 - Commit messages: `feat:`/`fix:`/`docs:` + initials, e.g. `docs(sm): log sk0 commit`.
+- Commit and push small changes often. Always `git pull --rebase` right before editing shared `docs/` files and again before pushing; on a conflict keep both sides and never overwrite a teammate's section.
 
 ## Kaggle mechanics
 - Code competition: notebook reads `/kaggle/input/competitions/name-that-llm/test.csv`, writes
