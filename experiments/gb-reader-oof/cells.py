@@ -1,6 +1,6 @@
 """GB: offline test bench on the public out-of-fold predictions of the Qwen3.8-27B reader.
 
-Runs 6 to 9 of the findings log. Needs the cells of experiments/gb-baseline-lr/cells.py run first
+Runs 6 to 10 of the findings log. Needs the cells of experiments/gb-baseline-lr/cells.py run first
 in the same notebook (they define train_df, y, labels, oof_proba), and the public dataset
 siddhantrajhans/name-that-llm-pipeline-code attached (file oof__q38r4__oof.npz).
 Every cell prints aggregates only. Results: docs/findings.md, sections marked GB.
@@ -144,3 +144,91 @@ for alpha, name in [(None, 'none'), (20, 'mild'), (5, 'moderate'), (2, 'strong')
           f'{g_true.mean():+.4f} | {np.mean(g_guess > 0):.0%}')
     if alpha is None:
         assert abs(g_guess[0] - 0.1200) < 0.002 and abs(g_true[0] - 0.1304) < 0.002, 'does not reproduce runs 7 and 8'
+
+# %% Run 10: the stack's soft distinct-author rule against a hard final assignment
+from functools import lru_cache
+
+# --- copied from prompt_dp.py in the public 0.738 notebook (Kirill Tymchishin et al., Apache 2.0) ---
+@lru_cache(maxsize=4)
+def _levels(n_classes):
+    masks = np.arange(1 << n_classes, dtype=np.int32)
+    bits = 1 << np.arange(n_classes, dtype=np.int32)
+    size = np.zeros(len(masks), dtype=np.uint8)
+    for bit in bits:
+        size[bit : 2 * bit] = size[:bit] + 1
+    levels = tuple(masks[size == k] for k in range(n_classes + 1))
+    slot = np.empty_like(masks)
+    for layer in levels:
+        slot[layer] = np.arange(len(layer))
+    return levels, bits, slot
+
+@lru_cache(maxsize=36)
+def _edges(n_classes, k):
+    levels, bits, slot = _levels(n_classes)
+    child = levels[k]
+    used = (child[:, None] & bits) != 0
+    lab = np.nonzero(used)[1].reshape(-1, k).astype(np.int32)
+    return slot[child[:, None] ^ bits[lab]], lab
+
+def distinct_marginals(unary):
+    scores = np.asarray(unary, dtype=np.float64)
+    n, classes = scores.shape
+    log_weight, trace = np.zeros(1), []
+    for row in range(n):
+        parents, lab = _edges(classes, row + 1)
+        incoming = log_weight[parents] + scores[row, lab]
+        peak = incoming.max(axis=1)
+        mass = np.exp(incoming - peak[:, None])
+        total = mass.sum(axis=1)
+        log_weight = peak + np.log(total)
+        trace.append((parents, lab, mass / total[:, None]))
+    posterior = np.exp(log_weight - log_weight.max())
+    posterior /= posterior.sum()
+    result = np.empty_like(scores)
+    for row in range(n - 1, -1, -1):
+        parents, lab, transition = trace.pop()
+        flow = (posterior[:, None] * transition).ravel()
+        result[row] = np.bincount(lab.ravel(), weights=flow, minlength=classes)
+        posterior = np.bincount(parents.ravel(), weights=flow)
+    return result
+# --- end of copied code ---
+
+def hard(S):
+    r, c = linear_sum_assignment(-S)
+    out = np.empty(len(S), dtype=int)
+    out[r] = c
+    return out
+
+W = 0.55   # the stack blends its exact posterior at roughly 0.22 to 0.68 depending on group size
+RULES = ['argmax', 'soft exact', 'soft blend (stack-like)', 'hard on raw (ours)', 'hard on soft blend (ours, final pass)']
+
+def run_rules(group_ids):
+    pred = {r: argmax_pred.copy() for r in RULES}
+    dup = {r: 0 for r in RULES}
+    for g in np.unique(group_ids):
+        rows = np.flatnonzero(group_ids == g)
+        if not 1 < len(rows) <= 18:
+            continue
+        L = L_all[rows]
+        E = distinct_marginals(L)
+        assert np.allclose(E.sum(axis=1), 1, atol=1e-6)
+        Elog = np.log(np.maximum(E, 1e-300))
+        B = np.logaddexp(L + np.log1p(-W), Elog + np.log(W))
+        pred['soft exact'][rows] = E.argmax(axis=1)
+        pred['soft blend (stack-like)'][rows] = B.argmax(axis=1)
+        pred['hard on raw (ours)'][rows] = hard(L)
+        pred['hard on soft blend (ours, final pass)'][rows] = hard(B)
+        for r in RULES:
+            dup[r] += len(rows) - len(np.unique(pred[r][rows]))
+    return pred, dup
+
+guessed = AgglomerativeClustering(n_clusters=None, metric='precomputed', linkage='average',
+                                  distance_threshold=0.93).fit_predict(D)
+for name, gid in [('TRUE prompt groups', pd.factorize(train_df['prompt_id'])[0]), ('GUESSED groups (0.93)', guessed)]:
+    pred, dup = run_rules(gid)
+    print(f'\n{name}: rule | balanced accuracy | repeated labels left inside groups')
+    for r in RULES:
+        print(f'  {r:38s} | {balanced_accuracy_score(y_idx, pred[r]):.4f} | {dup[r]}')
+    if name.startswith('TRUE'):
+        assert abs(balanced_accuracy_score(y_idx, pred['hard on raw (ours)']) - 0.7994) < 0.002, 'does not reproduce run 7'
+        assert dup['hard on raw (ours)'] == 0

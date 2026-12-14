@@ -120,3 +120,32 @@ Code: `experiments/gb-baseline-lr/cells.py`.
   Balanced accuracy does not depend on the mix, so shaping counts to it optimises plain accuracy.
 - Frozen per-label offsets, cross-fitted by prompt: +0.0008; the same at every skew level.
   Most of the +0.0060 above came from fitting counts on the passages being scored.
+
+## Mon Dec 14 (GB): a final distinct-label pass adds about +0.013 over the stack's soft rule (proxy)
+Code: run 10 in `experiments/gb-reader-oof/cells.py`. Uses the stack's own `distinct_marginals`
+(from `prompt_dp.py`) on the q38r4 reader OOF. "Soft blend" mimics `posterior_blend` with a fixed
+weight of 0.55 on the exact posterior.
+
+| rule | true groups | guessed groups (0.93) | repeated labels left in groups (true / guessed) |
+|---|---|---|---|
+| argmax | 0.6691 | 0.6691 | 664 / 614 |
+| soft exact posterior, full weight | 0.8017 | 0.7909 | 87 / 79 |
+| soft blend, stack-like | 0.7850 | 0.7739 | 258 / 244 |
+| hard assignment on raw scores | 0.7994 | 0.7898 | 0 / 0 |
+| hard assignment on the soft blend (a final pass) | 0.7980 | 0.7887 | 0 / 0 |
+
+- A hard final pass on top of the stack-like blend: **+0.0130** (true groups), **+0.0148** (guessed).
+- The exact posterior at full weight is as good as the hard assignment. The damping in
+  `posterior_blend` (weight 0.08 to 0.70) costs about 0.017 here. The author damps because test
+  clusters can be impure; train clusters are nearly pure, so this replay cannot judge that choice.
+- **Where the stack stands:** the distinct-author rule lives only inside the Gaussian prompt
+  heads of the readers (`group_logpost`). Nothing enforces it on the final blended answer, and
+  six later stages edit rows one at a time, so repeats inside a group can come back.
+- **Candidate change (ours):** one added cell before the final `validate_submission(OUT)`. Inputs
+  already in memory or on disk there: `OUT`, `labels`, `refined_lp`,
+  `/kaggle/temp/qgroups/group_emb.npy`, `capped_agglo`. Inside each guessed group of 2 to 18,
+  reassign only where a label repeats; fall back to the untouched file on any error or if too many
+  rows change. Cost: seconds, no GPU.
+- **Limits:** a proxy on one reader with complete train groups. Test groups are probably
+  incomplete (gain at 12 per prompt was a third of the gain at 18). Run 9 (thinned samples) is
+  still outstanding. The effect on the real stack can only be read from a submission.
