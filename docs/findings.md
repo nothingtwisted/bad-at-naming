@@ -179,3 +179,19 @@ groups of 8 to 18 and the lineage is titled "exact prompt matching in 2-18 sets"
 expect large groups on test.
 - **Need:** the source for "a few answers per prompt" (official data page, or inference?).
 - **Next (GB):** rerun run 10 on E0-style draws (2-3 per prompt and 6 per prompt, uneven mix).
+
+## Mon Dec 14 (GB): run 11, final pass at test-like group sizes (2-3 per prompt in; 6 and 12 pending)
+Code: run 11 in `experiments/gb-reader-oof/cells.py`. 30 draws of about 364 rows, uneven class
+mix, q38r4 OOF. "Stack-like soft" = exact distinct-author posterior at full weight for groups
+up to 5, as `group_logpost` does.
+
+| groups | argmax | stack-like soft | hard on raw | final pass | final pass minus stack-like |
+|---|---|---|---|---|---|
+| true | 0.6820 | 0.6901 | 0.6888 | 0.6906 | +0.0005 (wins 43% of draws) |
+| guessed (0.90) | 0.6820 | 0.6892 | 0.6878 | 0.6892 | 0.0000 (wins 37%) |
+
+- **At 2-3 answers per prompt a final distinct-label pass adds nothing.** The stack-like rule
+  leaves a repeated label on only 0.3% of rows, so there is nothing to repair.
+- The whole prompt-group effect at this size is about +0.008 over argmax, and the stack has it.
+- Guessing the groups still works: purity 0.987, 91% of rows land in a group of 2 to 18.
+- So the idea stands or falls on the real test group size (question to SM above).
