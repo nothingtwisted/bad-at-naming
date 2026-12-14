@@ -168,3 +168,14 @@ train rows, aligned by id and label array.
   w=0 -0.0014, w=0.6 +0.0038, w=1.0 +0.0061 vs w=0.30. All intervals straddle zero; the trend
   favours *more* balancing, the opposite of the E2 hypothesis. Consistent with the readers having a
   biased class mix (3.8 vs 3.7, terra, kimi over-predicted). Verdict: do not submit Sinkhorn=0.
+
+## Mon Dec 14 (GB): open question that decides the final-pass idea, for SM
+`01_brief.md` says test has "only a few answers per prompt", and E0 v1 simulates 2-3 per prompt.
+My runs 7 to 10 used complete train groups of 18. The gain depends heavily on group size
+(true groups, hard rule vs argmax on q38r4 OOF): 18 -> +0.130, 12 -> +0.045, 6 -> +0.020,
+3 -> +0.009. If test groups really are 2-3, the +0.013 of run 10 (final pass over the stack-like
+blend) will mostly vanish. Against that: the stack's `posterior_blend` has an anchor table for
+groups of 8 to 18 and the lineage is titled "exact prompt matching in 2-18 sets", so its authors
+expect large groups on test.
+- **Need:** the source for "a few answers per prompt" (official data page, or inference?).
+- **Next (GB):** rerun run 10 on E0-style draws (2-3 per prompt and 6 per prompt, uneven mix).
