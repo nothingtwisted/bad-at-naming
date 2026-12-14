@@ -9,6 +9,7 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | lco-fb-sk0 (deleted) | 1 | kalidenaiarys/0-738-kimi-atlas-adaptive-prompts-v3 (0.738) | `--sinkhorn 0.30 -> 0.0` | 0.733-0.740 | no | | |
 | lco-fa-sk60 | browser Quick Save | banany338 (0.738) | `--sinkhorn 0.30 -> 0.60` | offline +0.0038 vs w=0.30 (E0) | Dec 14 21:59 UTC, ref 59888834 | pending | |
 | lco-fa-sk100 | 1 (pushed, batch-queued) | banany338 (0.738) | `--sinkhorn 0.30 -> 1.0` | offline +0.0061 vs w=0.30 (E0) | no | | |
+| lco-fa-distinct (GB's own Kaggle account, not nitramnaes) | browser Quick Save, version to confirm (1 or 2) | banany338 (0.738) | one added cell: final distinct-label pass before the last `validate_submission(OUT)` | about 0.738, no change (run 11 + SM's scan: test groups small) | Dec 14 about 22:15 UTC | pending | |
 
 Notes
 - Forks also set `is_private: true`, `enable_internet: false` (banany338 source had internet on), `machine_shape: NvidiaTeslaT4` (= T4 x2). Not counted as "changes".
