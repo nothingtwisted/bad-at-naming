@@ -289,3 +289,16 @@ rerun" case of thread 758021, but a no-change score cannot tell "skipped" from "
 repair". Status: commit run clean on GB's own Kaggle account (fast path, 3 placeholder rows);
 not yet submitted. Value now is mainly as a finding: the prompt-group lever is large in train
 (+0.13 at 18 per prompt) and nearly absent in test because test groups are small.
+
+## Cousin likelihood v2 attempt (SM, Dec 14 evening): failed on memory, one side result
+- Gemma 4 12B: CUDA OOM (I capped each GPU at 14 GiB for weights, which left no room for logits).
+  gpt-oss-20b: MXFP4 needs the `kernels` package, otherwise it is dequantised to bf16 (~40 GB).
+  v3 caps GPUs at 10-11 GiB with CPU offload, batch 2, frees memory between models, and installs `kernels`.
+  **Offline packaging note:** the submission notebook has no internet, so `kernels` (which fetches
+  compiled kernels from the HF hub) must be attached as a dataset, or gpt-oss must run via GGUF.
+- **Side result: a small logistic head trained on train lifts the six stage-1 readers from 0.665
+  (mean log-prob) to 0.692** (grouped 5-fold x3, features = 18 blended log-probs + log length).
+  Most of the gain is gemini-3.7 recall 0.07 -> 0.44 and fable 0.39 -> 0.57. The readers never saw
+  host-style text; a train-fitted head corrects the pool -> host shift. The stack already fits a
+  sibling residual on train (`Residual(labels).fit(train_df...)`), so part of this may already be
+  in 0.738. Worth checking whether the stack's train-fitted parts see the *readers'* biases.

@@ -29,7 +29,7 @@ for old, new in edits:
 
 lab = {"gptoss": "gpt", "gemma4": "gemini"}
 pattern = {"gptoss": "gpt-oss-20b", "gemma4": "gemma-4-12b-it"}
-batch = {"gptoss": 4, "gemma4": 8}
+batch = {"gptoss": 2, "gemma4": 2}
 cfg = {"cousins": {t: {"alpha": float(al), "lab": lab[t], "model_pattern": pattern[t], "batch": batch[t],
                        "max_change_frac": 0.35} for t, al in alphas.items()}}
 

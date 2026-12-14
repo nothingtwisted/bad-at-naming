@@ -122,8 +122,8 @@ try:
         tok = AutoTokenizer.from_pretrained(path)
         if tok.pad_token is None:
             tok.pad_token = tok.eos_token
-        free = {i: f"{max(1, int(torch.cuda.mem_get_info(i)[0] / 2**30) - 1)}GiB" for i in range(torch.cuda.device_count())}
-        model = AutoModelForCausalLM.from_pretrained(path, torch_dtype=torch.bfloat16, device_map="auto",
+        free = {i: f"{max(1, int(torch.cuda.mem_get_info(i)[0] / 2**30) - 4)}GiB" for i in range(torch.cuda.device_count())}
+        model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16, device_map="auto",
                                                      max_memory={**free, "cpu": "20GiB"}).eval()
         rep["load_s"] = round(time.time() - t0, 1)
         F = features(model, tok, test.text.values[rows].tolist(), tag, heads["max_tok"], heads["user_msg"],

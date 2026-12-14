@@ -4,6 +4,8 @@ token-likelihood features, then measure whether they add to the public reader OO
 (prompt-grouped CV, logistic head). Research notebook: GPU, never submitted. Aggregates printed;
 per-row features saved only to this notebook's Kaggle output."""
 import gc, glob, json, os, time
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+os.system("pip install -q kernels==0.17.2")  # MXFP4 path for gpt-oss (research notebook has internet)
 import numpy as np, pandas as pd, torch
 
 LABELS = ["claude-fable-5", "claude-opus-4-6", "claude-opus-4-8", "claude-opus-5",
@@ -47,7 +49,7 @@ def score(path: str, tag: str, batch: int) -> pd.DataFrame:
     tok.padding_side = "right"
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    kw = dict(torch_dtype=torch.bfloat16, device_map="auto", max_memory={0: "14GiB", 1: "14GiB", "cpu": "24GiB"})
+    kw = dict(dtype=torch.bfloat16, device_map="auto", max_memory={0: "10GiB", 1: "11GiB", "cpu": "22GiB"})
     try:
         model = AutoModelForCausalLM.from_pretrained(path, **kw)
     except Exception as e:
@@ -55,6 +57,15 @@ def score(path: str, tag: str, batch: int) -> pd.DataFrame:
         from transformers import AutoModelForImageTextToText
         model = AutoModelForImageTextToText.from_pretrained(path, **kw)
     model.eval()
+    try:
+        return _score_loop(model, tok, path, tag, batch)
+    finally:
+        del model
+        gc.collect(); torch.cuda.empty_cache()
+
+
+@torch.no_grad()
+def _score_loop(model, tok, path: str, tag: str, batch: int) -> pd.DataFrame:
     msgs = [{"role": "user", "content": "Write a short paragraph."}]
     prefix = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
     if "gpt-oss" in path and "<|channel|>" not in prefix[-40:]:
@@ -97,13 +108,11 @@ def score(path: str, tag: str, batch: int) -> pd.DataFrame:
         del logits
         if s % (batch * 50) == 0:
             print(f"  {tag} {s}/{len(train)}  {time.time() - T0:.0f}s", flush=True)
-    del model
-    gc.collect(); torch.cuda.empty_cache()
     return pd.DataFrame(rows, index=train.id.values)
 
 
 feats = []
-for pattern, tag, batch in [("gemma-4-12b-it", "gemma4", 8), ("gpt-oss-20b", "gptoss", 4)]:
+for pattern, tag, batch in [("gpt-oss-20b", "gptoss", 2), ("gemma-4-12b-it", "gemma4", 2)]:
     path = model_dir(pattern)
     if path is None:
         continue
@@ -115,7 +124,9 @@ for pattern, tag, batch in [("gemma-4-12b-it", "gemma4", 8), ("gpt-oss-20b", "gp
     except Exception as e:
         import traceback; traceback.print_exc()
         print(f"{tag} FAILED: {e}", flush=True)
+        e = None
         gc.collect(); torch.cuda.empty_cache()
+    print("GPU free after", tag, [round(torch.cuda.mem_get_info(i)[0] / 2**30, 1) for i in range(torch.cuda.device_count())], flush=True)
 
 # ---------- Does it add to the readers? Prompt-grouped CV, logistic head. ----------
 from sklearn.linear_model import LogisticRegression
