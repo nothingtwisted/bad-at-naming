@@ -74,3 +74,49 @@ differences. The tail idea is already in the stack's GLM stage.
 ## E0 lead
 `siddhantrajhans/name-that-llm-pipeline-code` is titled "pipeline code, configs, OOF". Check it for
 reader OOF files and the fold split before building anything.
+
+## Mon Dec 14 (GB): E0 done, reader OOF loaded as a test bench
+Code: `experiments/gb-reader-oof/cells.py`. Full tables: findings page (link in `ref/`).
+- `siddhantrajhans/name-that-llm-pipeline-code` has `oof__q38r4__oof.npz` (keys `ids`, `lp`,
+  `labels`): out-of-fold log-probs of the Qwen3.8-27B reader for all 2,699 train rows. Balanced
+  accuracy **0.6691**, matching the figure in the kalidenaiarys notebook.
+- **Caveat: no fold column.** We cannot confirm the folds were grouped by prompt, or that the
+  reader's external training data excludes the train prompts. Trust differences between rules
+  more than the 0.669 level.
+- Worst classes: glm-5.3 0.333, glm-5.3-flash 0.393, gemini-3.7-flash 0.433, fable 0.463.
+  Label use is already even (121 to 170 per label).
+- **Correction to the cross-check above:** on a strong reader fable is lost first to GLM (27.5%),
+  then to Claude siblings (about 18%). glm-5.3 -> fable 22.7%, glm-flash -> fable 12.7%. The
+  "Claude siblings first" result was a weak-baseline artefact; the plan's original claim holds.
+- Size of the prize on this reader (sum of within-group confusion rates / 18): fable + 2 GLM up
+  to +0.066; Gemini Flash trio at least +0.045; sol/terra +0.017.
+
+## Mon Dec 14 (GB): prompt groups are the biggest lever measured
+- Rule: inside a prompt group, give every passage a different label (assignment maximising total
+  log-prob). On the reader OOF, with TRUE `prompt_id`:
+
+  | passages per prompt | argmax | distinct labels | gain |
+  |---|---|---|---|
+  | 18 | 0.6691 | 0.7994 | +0.1304 |
+  | 12 | 0.6771 | 0.7220 | +0.0449 |
+  | 6 | 0.6720 | 0.6915 | +0.0196 |
+  | 3 | 0.6697 | 0.6787 | +0.0090 |
+
+- With GUESSED groups (word TF-IDF, cosine, average-linkage agglomerative; clusters over 18 keep
+  argmax): 0.7891 at distance threshold 0.90 (216 clusters, purity 0.989) and 0.7898 at 0.93
+  (160 clusters, purity 0.967). That is 93% of the true-group gain; flat between 0.90 and 0.93.
+- GLM group recall at 18 per prompt: fable 0.463 -> 0.510, glm-5.3 0.333 -> 0.420,
+  glm-flash 0.393 -> 0.573.
+- **Limits.** Train groups are complete; the test mix is officially uneven, and the gain drops by
+  two thirds at 12 per prompt. The public stack already uses guessed groups inside its readers
+  (Gaussian prompt heads, distinct-author DP), so part of this is already in 0.737. Untested: a
+  final distinct-label pass on the stack's blended output.
+- In flight: the same test on thinned, uneven samples (run 9).
+
+## Mon Dec 14 (GB): per-label decision rules, all flat on the LR baseline
+Code: `experiments/gb-baseline-lr/cells.py`.
+- Exact equal counts: +0.0060 on a balanced mix, -0.0046 at moderate skew, -0.0117 at strong skew.
+- Counts matched to the test mix: no gain even with the true mix (estimated mix: -0.07 to -0.11).
+  Balanced accuracy does not depend on the mix, so shaping counts to it optimises plain accuracy.
+- Frozen per-label offsets, cross-fitted by prompt: +0.0008; the same at every skew level.
+  Most of the +0.0060 above came from fitting counts on the passages being scored.
