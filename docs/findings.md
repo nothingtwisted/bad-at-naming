@@ -561,3 +561,37 @@ read through a fetch tool; the pricing page was truncated, so its tail is a summ
   on host train rows. If they look like 3.8, the fix is on the data side (drop or relabel those rows),
   which needs a reader retrain, so it is a finding for Friday more than a Thursday score.
 - The same check applies to any other label whose model was retired during the competition.
+
+## Run 14: is the pool's gemini-3.7 text really 3.8? Not proven; what the pool does show (GB, Dec 15; `experiments/gb-pool-37`)
+Open Pool `crtproduction/name-that-llm-open-pool`: 478,404 rows, 84 sources, columns include
+`source_dataset`, `prompt_group`, `origin_hint`, `max_cos_train`. **No date column**, so the before/after test was not possible.
+- **Structural facts (solid):**
+  - The pool has 10,912 rows of gemini-3.7-flash against 31,248 of 3.8 and 25,847 of 3.6: about 3x fewer.
+  - Most large Google-API sources have **zero** 3.7 rows while carrying thousands of 3.6 and 3.8
+    (harshitkmr 7285/0/7371, trnhip 1812/0/1572, willrice openrouter 783/0/1207, kirderf, drjcfmd).
+    3.7 exists mainly in sources named "vertex" or "proxy" (davidpiln 2007, alperen 704), one
+    "matched pairs" set (c0nn1e 3418) and adisak (2645). Fits "3.7 was not obtainable from the normal API".
+- **Separability, char 2-5 TF-IDF + LR, balanced accuracy (0.5 = cannot tell):**
+  | pair | competition train (150 each) | pool (2000 each) |
+  |---|---|---|
+  | 3.7 vs 3.8 | 0.563 | **0.511** |
+  | 3.6 vs 3.8 | 0.667 | 0.663 |
+  | 3.6 vs 3.7 | 0.610 | 0.665 |
+  In train, 3.7 sits between 3.6 and 3.8. In the pool, "3.7" sits on top of 3.8 and is exactly as far
+  from 3.6 as 3.8 is. Suggestive, but the train numbers carry about +-0.03.
+- **Train-fitted 3.7-vs-3.8 separator applied to the pool** (share called 3.7): train held out 0.640 for 3.7
+  vs 0.513 for 3.8 (gap 0.127, weak separator); pool rows 0.490 vs 0.456 (gap 0.034, 10k each).
+  By source: both "vertex" sources show no gap or a negative one (davidpiln 0.547 vs 0.575, alperen
+  0.512 vs 0.538); c0nn1e matched pairs 0.454 vs 0.413.
+- **Against full contamination:** a separator fitted on the pool only still splits the competition's rows
+  (0.653 vs 0.533), as well as the train-fitted one. So the pool's 3.7 label carries some real signal.
+- **Verdict: hypothesis not confirmed.** Two readings fit: (a) part of the pool's "3.7" is 3.8 output
+  (most likely the vertex/proxy sources); (b) 3.7 and 3.8 are simply near-identical writers and no data
+  would separate them. Train itself, which is clean, gives only 0.563 with these features and the full
+  stack about 0.58 on the pair, so even clean 3.7 data has limited upside.
+- **Simpler explanation of SM's "readers almost never predict 3.7":** 3x fewer 3.7 rows in training plus
+  a pair that is near-indistinguishable, so readers default to 3.8. Shifting the balance at decision
+  time does not help (run 13: trades 3.8 for 3.7 one for one).
+- **No score action.** Fresh 3.7 text cannot be generated (endpoint routes to 3.8). For the recap: the
+  hardest pair is hard for a data reason we can show: one model was retired mid-competition, most
+  community generators have none of it, and where it exists it is hard to tell from its successor.

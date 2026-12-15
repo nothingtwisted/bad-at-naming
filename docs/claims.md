@@ -18,7 +18,7 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | GB | experiments/gb-margin | lco-fb-margin15: kalidenaiarys V3 (0.738) with 900 s taken off the four late deadlines (same edits as SM's margin30, other base). Second independent attempt at the floor; early stages (end at 7.0 h) untouched | built Dec 15, verified 4 changed lines; Saved as version 1 (Quick Save) on GB's own Kaggle account. Confirmed NOT submitted as of Dec 15 20:30 UTC (GB's Submissions page shows only lco-fa-distinct 0.712) |
 
-| GB | experiments/gb-pool-37 | Run 14: is the Open Pool's text labelled gemini-3.7-flash really 3.8 output (Google now routes 3.7 requests to 3.8)? Counts by source and month, pair separability in pool vs train, train-fitted separator applied to the pool. Offline, no slot | cell written and smoke-tested on synthetic data Dec 15; output pending |
+| GB | experiments/gb-pool-37 | Run 14: is the Open Pool's text labelled gemini-3.7-flash really 3.8 output (Google now routes 3.7 requests to 3.8)? Counts by source and month, pair separability in pool vs train, train-fitted separator applied to the pool. Offline, no slot | DONE Dec 15: not confirmed. Pool has no dates; 3x fewer 3.7 rows, most API sources have none; pool 3.7 vs 3.8 separability 0.511 (train 0.563). No score action (see findings) |
 
 | SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | DONE: public 0.738 (ref 59915256). New base for all forks |
 
