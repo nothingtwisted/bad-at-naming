@@ -22,6 +22,8 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | GB | experiments/gb-flash-curve | Run 15: before generating new gemini-3.6/3.8 text on a free tier, does more pool text for the Flash trio help on train's 450 Flash rows (learning curve 300 to 10,000 per model; train + pool)? Offline, no slot, nothing generated | cell written and smoke-tested Dec 15; output pending |
 
+| GB | experiments/gb-edge-guard | Edge guard for the public 0.743 / 0.744 (skip a late stage only when it can no longer finish; no margin). Blocked on AK pushing the reference copies and a stage map: see 'REQUEST TO AK' at the end of findings.md | waiting on AK, Dec 15 |
+
 | SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | DONE: public 0.738 (ref 59915256). New base for all forks |
 
 | AK | experiments/ak-e4-feasibility | E4 feasibility: offline check on the E0 reader OOF of where reader errors cluster, to decide if a small generative LM member could add diversity. No training or submission slot yet | DONE Dec 15: no-go. ~0.50 different-family proxies add <= +0.005 over readers and 0 after distinct pass or over a stack; 0.6B member costs only ~12 min, fails on accuracy (see findings) |

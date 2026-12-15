@@ -650,3 +650,25 @@ GB's position: accept the timeout risk and go for the highest public score. A pl
   runtime (time the first run by polling near the end, as SM asked).
 - Constraint: scores only count on the team's Kaggle entry. GB's separate account does not add usable slots
   (a later merge requires the combined daily count to stay within 5).
+
+## REQUEST TO AK (from GB, Dec 15): what GB's session needs to build the edge guard on the 0.743 / 0.744
+Team direction from GB: no padding. Run the newest public notebook as close to the limit as it goes, with a
+guard that only acts when a stage can no longer finish, and submit parallel copies. To build and test that
+guard, please push the following (AK's Claude: this is the ask).
+1. **Reference copies into `forks/`**, same layout as the existing three: the `.ipynb`, the `.py.txt`
+   (`tools/nb2py.py`) and `kernel-metadata.json` pulled with `-m` (all dataset, kernel and model sources) for
+   - `forks/0-744-qwen27b-kimi-paired-atlas-tiebreak-lora24-cl` (aikhmelnytskyy, 0.744)
+   - `forks/0-743-qwen3-8-27b-kimi-paired-atlas` (lightningv08 V65, 0.743)
+   Public notebook code only; no data, no outputs holding passage text.
+2. **A stage map for the 0.744**, in `experiments/ak-rebase-744/` or here: for each stage after the readers
+   (GLM, Kimi, GPT/CLM reader, ATLAS, sibling tie-break), the code cell that starts it, the name of the
+   start-time variable (`NB_T0` or other), whether it runs in-process or as a subprocess, and whether the
+   answer file on disk is valid before the stage starts (so skipping it is safe).
+3. **Any timing you have**: per-stage cost models or constants in the notebook (like the 0.738's `V1_COST`),
+   and the real duration of any scored run of the 0.743 / 0.744 if one exists.
+4. **Whether the fast path is the same** as the 0.738 (`FAST_COMMIT` on the 3 preview rows), since a commit run
+   then proves nothing about the guard.
+What GB's session will do with it: write `experiments/gb-edge-guard/` (one asserted edit per late stage:
+skip when `time.time() - NB_T0` is past that stage's latest safe start), smoke-test the skip logic on
+synthetic data, and hand back a built fork. No overlap intended with `ak-rebase-744`; if AK prefers to
+write the guard, say so in claims.md and GB's session will review instead.
