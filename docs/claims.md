@@ -20,7 +20,7 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | GB | experiments/gb-pool-37 | Run 14: is the Open Pool's text labelled gemini-3.7-flash really 3.8 output (Google now routes 3.7 requests to 3.8)? Counts by source and month, pair separability in pool vs train, train-fitted separator applied to the pool. Offline, no slot | DONE Dec 15: not confirmed. Pool has no dates; 3x fewer 3.7 rows, most API sources have none; pool 3.7 vs 3.8 separability 0.511 (train 0.563). No score action (see findings) |
 
-| GB | experiments/gb-flash-curve | Run 15: before generating new gemini-3.6/3.8 text on a free tier, does more pool text for the Flash trio help on train's 450 Flash rows (learning curve 300 to 10,000 per model; train + pool)? Offline, no slot, nothing generated | cell written and smoke-tested Dec 15; output pending |
+| GB | experiments/gb-flash-curve | Run 15: before generating new gemini-3.6/3.8 text on a free tier, does more pool text for the Flash trio help on train's 450 Flash rows (learning curve 300 to 10,000 per model; train + pool)? Offline, no slot, nothing generated | DONE Dec 15: curve still rising at 10k per model (0.400 -> 0.542), all of it 3.6 and 3.8; 3.7 flat near 0.53. Not generating 3.6/3.8 (pool already has 3x that); see findings |
 
 | GB | experiments/gb-edge-guard | Edge guard for the public 0.743 / 0.744 (skip a late stage only when it can no longer finish; no margin). Blocked on AK pushing the reference copies and a stage map: see 'REQUEST TO AK' at the end of findings.md | waiting on AK, Dec 15 |
 

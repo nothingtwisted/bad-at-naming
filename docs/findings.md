@@ -695,3 +695,25 @@ stack calls 290 train rows 3.7 or 3.8. The stack's own 3.7-vs-3.8 log-odds alrea
   but the stack already holds most of it (0.713) and what is left is correlated with it. With gem37 v1, the whole
   Gemini-3.7 line (cousin Gemma +0.003, GB run 13 B, pool forensics, this) is closed for the deadline. For the
   recap: the hardest pair is hard because the two models write almost alike, not because the data is mislabelled.
+
+## Run 15: more Flash text still helps a simple classifier; 3.7 does not move (GB, Dec 15; `experiments/gb-flash-curve`)
+Char 2-5 TF-IDF + LR, three-way on train's 450 Flash rows (chance 0.333; about +-0.023 on each figure).
+| training text | bal acc | 3.6 | 3.7 | 3.8 |
+|---|---|---|---|---|
+| train only (150 per model, grouped CV) | 0.438 | 0.513 | 0.440 | 0.360 |
+| pool only, 300 per model | 0.400 | 0.380 | 0.547 | 0.273 |
+| pool only, 1,000 | 0.440 | 0.467 | 0.507 | 0.347 |
+| pool only, 3,000 | 0.513 | 0.560 | 0.540 | 0.440 |
+| pool only, 10,000 | 0.542 | 0.633 | 0.527 | 0.467 |
+| train + pool 3,000 (grouped CV) | 0.520 | 0.580 | 0.513 | 0.467 |
+- **My prediction (flat by 3,000) was wrong.** The curve is still rising at 10,000 per model, about +0.03 per
+  3x of data. Data, not the model, is the limit for this pair of classes.
+- **The gain is all 3.6 and 3.8. 3.7 recall stays near 0.53 at every size**, and the pool has only 10,912
+  rows of it, so the 10,000 point is already all of it.
+- **The pool transfers:** 10,000 pool rows per model beat 150 train rows per model (0.542 vs 0.438), so the
+  pool's Flash text is not badly off-style overall.
+- **Still not a case for generating 3.6 / 3.8:** the pool already holds 25.8k and 31.2k (about 3x the top of
+  this curve) and the readers trained on all of it. A free tier adds a few thousand rows, a sliver on a
+  log-shaped curve, and it only counts after a reader retrain. Fresh 3.7 is the only Flash text with leverage.
+- Pool rows per model (per_model.csv): scarcest are qwen3.8-max 5,816 (13 sources) and gemini-3.7-flash
+  10,912 (9 sources); everything else is 18.8k to 38.8k.
