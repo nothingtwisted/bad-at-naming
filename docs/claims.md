@@ -16,7 +16,7 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | GB | experiments/gb-stack-oof | Run 13: on the public full-stack OOF (tbn12321/ntl-stack-oof, 0.797), does a train-fitted layer add anything, over all labels and inside the Gemini Flash trio. Offline only, no slot | DONE: no-go. All-label layer -0.009 to -0.027; Gemini Flash relabel +0.001 / -0.001 (see findings) |
 
-| GB | experiments/gb-margin | lco-fb-margin15: kalidenaiarys V3 (0.738) with 900 s taken off the four late deadlines (same edits as SM's margin30, other base). Second independent attempt at the floor; early stages (end at 7.0 h) untouched | built Dec 15, verified 4 changed lines; GB will submit it from GB's own Kaggle account (browser import), so it uses no team slot; not submitted yet |
+| GB | experiments/gb-margin | lco-fb-margin15: kalidenaiarys V3 (0.738) with 900 s taken off the four late deadlines (same edits as SM's margin30, other base). Second independent attempt at the floor; early stages (end at 7.0 h) untouched | built Dec 15, verified 4 changed lines; Saved as version 1 (Quick Save) on GB's own Kaggle account. Confirmed NOT submitted as of Dec 15 20:30 UTC (GB's Submissions page shows only lco-fa-distinct 0.712) |
 
 | SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | DONE: public 0.738 (ref 59915256). New base for all forks |
 
