@@ -14,11 +14,13 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | SM | experiments/sm-cousin-lik, sm-cousin-eval | Cousin likelihood (gpt-oss, Gemma 4) | DONE: no-go. gpt-oss +0.000, Gemma +0.003 offline at 40-70 min runtime; not submitting (see findings) |
 
+| SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | pushed, proposed for a Dec 15 slot (needs user OK) |
+
 ## Submission slots (5/day, reset 00:00 UTC = 6 PM CST)
 | date | slot | who | kernel/version | status |
 |---|---|---|---|---|
-| Dec 14 | 1 | SM | lco-fa-sk0 v2 (sinkhorn 0) | submitted 21:47 UTC, pending |
-| Dec 14 | 2 | SM | lco-fa-sk60 (sinkhorn 0.6) | submitted, pending |
+| Dec 14 | 1 | SM | lco-fa-sk0 v2 (sinkhorn 0) | FAILED: exceeded runtime |
+| Dec 14 | 2 | SM | lco-fa-sk60 (sinkhorn 0.6) | FAILED: exceeded runtime |
 | Dec 14 | 3 | | | free (sk100 held until sk0/sk60 land; kernel deleted to free a GPU session, rebuild with tools/make_fork.py) |
 | Dec 14 | 4 | | | free (GB's lco-fa-distinct was submitted about 22:15 UTC from GB's own Kaggle account, not a team slot; see note) |
 | Dec 14 | 5 | | | free |

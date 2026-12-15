@@ -16,7 +16,7 @@ nb = json.loads((src / meta["code_file"]).read_text(encoding="utf-8"))
 code = lambda c: "".join(c["source"])
 
 edits = [
-    ("        8.8  # all V1 work ends", f"        {8.8 - reserve / 3600:.3f}  # [ours] -{reserve}s for cousin stage; all V1 work ends"),
+    ("        8.8  # all V1 work ends", f"        {8.8 - reserve / 3600:.3f}  # [ours] -{reserve}s margin; all V1 work ends"),
     ("seconds = started + 9 * 3600 - 1800 - time.time()", f"seconds = started + 9 * 3600 - 1800 - {reserve} - time.time()"),
     ("_hard_end = nb_t0 + 9 * 3600 - 300", f"_hard_end = nb_t0 + 9 * 3600 - 300 - {reserve}"),
     ("seconds = started + 9 * 3600 - FINAL_RESERVE - time.time()", f"seconds = started + 9 * 3600 - FINAL_RESERVE - {reserve} - time.time()"),
@@ -64,14 +64,17 @@ if not FAST_COMMIT:
         cousin_report = {{"status": "error", "reason": repr(_e)[:300]}}
     print("COUSIN STAGE", cousin_report, flush=True)
 '''
-i = next(k for k, c in enumerate(nb["cells"]) if c["cell_type"] == "code" and "compare_final_pairs(" in code(c)
+i = None if not alphas else next(k for k, c in enumerate(nb["cells"]) if c["cell_type"] == "code" and "compare_final_pairs(" in code(c)
          and "if not FAST_COMMIT" in code(c))
 new_cells = [{"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": s}
              for s in (writefile, runner)]
-nb["cells"][i + 1:i + 1] = new_cells
-print("inserted 2 cells after cell", i)
+if alphas:
+    nb["cells"][i + 1:i + 1] = new_cells
+    print("inserted 2 cells after cell", i)
+else:
+    print("no cousin stage: time-margin fork only")
 
-dst = here / slug
+dst = (here if alphas else here.parent / "sm-margin") / slug
 dst.mkdir(exist_ok=True)
 (dst / f"{slug}.ipynb").write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")
 meta.pop("id_no", None)
@@ -80,6 +83,7 @@ meta.update(id=f"nitramnaes/{slug}", title=slug, code_file=f"{slug}.ipynb", is_p
 models = {"gptoss": "danielhanchen/gpt-oss-20b/transformers/default/1",
           "gemma4": "google/gemma-4/transformers/gemma-4-12b-it/2"}
 meta["model_sources"] = meta["model_sources"] + [models[t] for t in alphas]
-meta["kernel_sources"] = meta["kernel_sources"] + ["nitramnaes/lco-cousin-lik"]
+if alphas:
+    meta["kernel_sources"] = meta["kernel_sources"] + ["nitramnaes/lco-cousin-lik"]
 (dst / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 print("wrote", dst, cfg)

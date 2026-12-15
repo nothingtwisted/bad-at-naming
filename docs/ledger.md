@@ -5,13 +5,15 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | kernel (nitramnaes/...) | ver | source | change (one) | expected | submitted | public | runtime |
 |---|---|---|---|---|---|---|---|
 | lco-ntl-baseline | 1 | ours | TF-IDF char1-5 + word1-2 + typography, LinearSVC, grouped CV (CV 0.3626) | 0.33-0.37 | no | | ~10 min commit |
-| lco-fa-sk0 | 2 (browser Quick Save after interactive run) | banany338/name-that-llm-0-738-explained-readers-glm-kimi (0.738) | `--sinkhorn 0.30 -> 0.0` | offline -0.0014 vs w=0.30 (E0) | Dec 14 21:47 UTC, ref 59888482 | pending | |
+| lco-fa-sk0 | 2 (browser Quick Save after interactive run) | banany338/name-that-llm-0-738-explained-readers-glm-kimi (0.738) | `--sinkhorn 0.30 -> 0.0` | offline -0.0014 vs w=0.30 (E0) | Dec 14 21:47 UTC, ref 59888482 | **ERROR: exceeded runtime** (status COMPLETE, blank score) | >9 h |
 | lco-fb-sk0 (deleted) | 1 | kalidenaiarys/0-738-kimi-atlas-adaptive-prompts-v3 (0.738) | `--sinkhorn 0.30 -> 0.0` | 0.733-0.740 | no | | |
-| lco-fa-sk60 | browser Quick Save | banany338 (0.738) | `--sinkhorn 0.30 -> 0.60` | offline +0.0038 vs w=0.30 (E0) | Dec 14 21:59 UTC, ref 59888834 | pending | |
+| lco-fa-sk60 | browser Quick Save | banany338 (0.738) | `--sinkhorn 0.30 -> 0.60` | offline +0.0038 vs w=0.30 (E0) | Dec 14 21:59 UTC, ref 59888834 | **ERROR: exceeded runtime** (status COMPLETE, blank score) | >9 h |
 | lco-fa-sk100 | 1 (pushed, batch-queued) | banany338 (0.738) | `--sinkhorn 0.30 -> 1.0` | offline +0.0061 vs w=0.30 (E0) | no | | |
 | lco-fa-distinct (GB's own Kaggle account, not nitramnaes) | 2 (browser) | banany338 (0.738) | one added cell: final distinct-label pass before the last `validate_submission(OUT)` | about 0.738, no change (run 11 + SM's scan: test groups small) | Dec 14 about 22:15 UTC | pending | |
+| lco-fa-margin30 | 1 (pushed Dec 15 early AM, batch-queued) | banany338 (0.738) | reserve 1800 s in all four stack deadlines (GLM V1 8.8->8.3 h; Kimi, CLM, ATLAS -1800 s) | ~0.735-0.738 if it fits in time | no | | |
 
 Notes
 - Forks also set `is_private: true`, `enable_internet: false` (banany338 source had internet on), `machine_shape: NvidiaTeslaT4` (= T4 x2). Not counted as "changes".
 - Dataset sources are pushed as unversioned slugs (latest version). The source notebooks pin dataset *versions*; if an upstream dataset changes, our run can differ from the public score.
 - Submit path that bypasses the stuck GPU batch queue: browser Edit -> GPU T4 x2, internet off -> Run All (fast path, seconds) -> Save Version: Quick Save with output -> "Submit to competition" on the output file. The scored rerun is still the full pipeline.
+- **CLI gotcha:** a scored-run failure shows as `status COMPLETE` with a blank score in `kaggle competitions submissions`. The reason is only in the API's `errorDescription` field. Check it with the Python API (see findings).

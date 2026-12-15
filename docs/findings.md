@@ -318,3 +318,17 @@ token-likelihood features each); grouped 5-fold x3 logistic heads.
   Likelihood helps where the labelled model's *own* weights exist (GLM +0.026, Kimi +0.007 on LB
   per 767293), not for cousins. Gemma's small gain is on the 3.7/3.8 pair, consistent with Gemma
   being distilled from a Gemini generation close to 3.7.
+
+## Both Dec 14 submissions timed out (SM, Dec 15 early AM)
+- lco-fa-sk0 and lco-fa-sk60 (banany338 0.738 + one Sinkhorn line each): `errorDescription`
+  "Your submission notebook exceeded the allowed runtime." The CLI shows `COMPLETE` with a blank
+  score. Read the reason with `KaggleApi().competition_submissions(...)` and print `errorDescription`.
+- The Sinkhorn change cannot plausibly add runtime (it is a 100-iteration loop on an n x 18 matrix),
+  so the source notebook itself is at the 9 h edge in our runs. Its deadlines leave 5 min (CLM hard
+  end 9 h - 300 s), and GLM V1 runs to 8.8 h. Likely cause (unverified): the notebook measures time
+  from its own start (`NB_T0`), while Kaggle's clock may include mounting ~20 large inputs.
+  Matches forum advice to keep 30 min spare (758021) and the "0.730 rescored 0.721" fragility.
+- Consequence: **no harness-vs-LB check yet** (no scores), and each failure costs a slot plus ~9 h.
+- Fix candidate: `lco-fa-margin30` (built with `experiments/sm-cousin-lik/build_fork.py 1800 '{}'`),
+  which reserves 30 min in all four deadlines. Trade-off: less GLM coverage and fewer Kimi/ATLAS
+  rows, a likely small cost vs a run that finishes.
