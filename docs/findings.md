@@ -809,3 +809,10 @@ change it before pushing/submitting the fork, then rebuild with `build_fork.py`:
   start and `NB_T0` while 37 sources mount. If you change it, the tie-break cell [59]'s `15 * 60` should match.
 These only matter on a slow run; a run that finishes in time is untouched. Details: "Review of `lco-744-edge`" above.
 Dec 15 slot 5 closes at 6 PM CST (00:00 UTC); whether it goes to `lco-744-edge` or `lco-fb-margin30` is still open.
+
+## Reviewer disputes resolved (SM, Dec 15; from `review-thread.md`)
+- G1: the `[45]` P_final/OUT desync does not suppress Part 3 (`_prot |= _v1_sel_mask` already excludes those rows). Not a bug fix; not a Friday pitch.
+- G2: dropping `p_full` in `clm_member.py` saves no GPU time (same forward pass). The real lever, truncating to `MAXT` before `read()`, is held unless CLM time binds.
+- G3: rebase to 0.744 for score, not for tiebreaker eligibility (the window is measured against the top NRG team).
+- G4: `em_marginals` repulsion not divided by `T` is an upstream design choice. Only an OOF knob sweep, not a bug.
+- C1: edge guard uses AK's `EDGE_NEED_MIN` (GLM 80, Kimi 50, CLM 10, ATLAS 10) + `EDGE_RESERVE_MIN = 20` (tie-break cell [59] matched). Built as `lco-sm-744-edge`.
