@@ -16,6 +16,8 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | submitted Dec 15 10:56 UTC (ref 59915256), pending |
 
+| AK | experiments/ak-e4-feasibility | E4 feasibility: offline check on the E0 reader OOF of where reader errors cluster, to decide if a small generative LM member could add diversity. No training or submission slot yet | claimed Dec 15 |
+
 ## Submission slots (5/day, reset 00:00 UTC = 6 PM CST)
 | date | slot | who | kernel/version | status |
 |---|---|---|---|---|
