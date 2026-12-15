@@ -14,6 +14,8 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | SM | experiments/sm-cousin-lik, sm-cousin-eval | Cousin likelihood (gpt-oss, Gemma 4) | DONE: no-go. gpt-oss +0.000, Gemma +0.003 offline at 40-70 min runtime; not submitting (see findings) |
 
+| GB | experiments/gb-stack-oof | Run 13: on the public full-stack OOF (tbn12321/ntl-stack-oof, 0.797), does a train-fitted layer add anything, over all labels and inside the Gemini Flash trio. Offline only, no slot | cell written Dec 15, output pending |
+
 | SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | submitted Dec 15 10:56 UTC (ref 59915256), pending |
 
 | AK | experiments/ak-e4-feasibility | E4 feasibility: offline check on the E0 reader OOF of where reader errors cluster, to decide if a small generative LM member could add diversity. No training or submission slot yet | running Dec 15: kernels ak-e4-feasibility (CPU; blend proxies on public prompt-grouped OOF incl. kaushikkaushik honest L24, zhurunda m02 Open-Pool TF-IDF, tbn12321 stack) and ak-e4-timing (T4, 18-label likelihood cost). No public generative-member OOF found |
