@@ -332,3 +332,28 @@ token-likelihood features each); grouped 5-fold x3 logistic heads.
 - Fix candidate: `lco-fa-margin30` (built with `experiments/sm-cousin-lik/build_fork.py 1800 '{}'`),
   which reserves 30 min in all four deadlines. Trade-off: less GLM coverage and fewer Kimi/ATLAS
   rows, a likely small cost vs a run that finishes.
+
+## E4 feasibility: a ~0.50 different-family member adds nothing once readers are in (AK, Dec 15)
+Kernel `akennedy1947/ak-e4-feasibility` v1 (CPU, `experiments/ak-e4-feasibility/e4_feas.py`, log in `output/`).
+No public OOF exists for a label-conditioned generative classifier (searched kernels/datasets; the
+"OLMo2 + SmolLM3" notebook is frozen-LM stats, the same family as SM's cousin-likelihood no-go).
+So we measured proxies, blend weight picked nested (GroupKFold by prompt), on public prompt-grouped OOF:
+- New usable OOF: `kaushikkaushik/ntl-honest-oof-l24-readers` gives honest OOF for q14v5/q8v5/ll8v5
+  (the stage-1 L24 readers whose folds E0 could not recover). Recovered folds are exactly 30 prompts
+  each: 0.635 / 0.615 / 0.597. "readers" = q38r4 + L24 at 3/3/2/1: **0.679**.
+- Proxies sit right at the E4 bar: `zhurunda` m02 Open-Pool TF-IDF+stylometry 0.482 (the closest stand-in:
+  E4 would also learn from Open Pool), Llama-8B mid-layer QLoRA 0.498.
+- **Gain over readers: m02 +0.005 argmax, -0.001 after GB's distinct-label pass; Llama-mid -0.001/-0.002.
+  Over a 0.797 stack (`tbn12321/ntl-stack-oof`): all proxies -0.000 to -0.006.** Test-like draws
+  (2-3 per prompt): m02 +0.006 [-0.017, +0.028], not separable from zero.
+- Why: errors are highly correlated even across families (Yule's Q on correctness 0.69-0.76 vs readers).
+  The member is right on only ~20% of the readers' errors, and those are mostly rows the readers also
+  get close on. The only member that adds is a *strong* one: native Qwen readers (0.682) +0.021 argmax,
+  +0.010 after distinct. Strength beats diversity here.
+- Reader errors: 62% within-lab, truth is 2nd choice in 51% of errors and top-3 in 76%; fable+GLM is
+  30% of reader errors but only 15% of the stack's (GLM likelihood stage fixes them); for the stack the
+  largest share is the Gemini Flash trio (27%).
+- **Verdict: no-go on E4 as planned.** A 135M-0.6B generative member scoring 0.46-0.50 would need to be
+  far less correlated than any proxy to clear +0.005, and the plan's 0.458 reference is below the proxies.
+  A member would need to be reader-strength (~0.65+), i.e. a 4-8B model, which collides with the 9 h limit
+  (see the Dec 14 timeouts). Timing probe `ak-e4-timing` (Qwen3-0.6B, 18-label likelihood on T4) pending.

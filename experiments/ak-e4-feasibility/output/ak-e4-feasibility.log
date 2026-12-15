@@ -1,0 +1,141 @@
+[{"stream_name":"stdout","time":5.967708704,"data":"train (2699, 4) prompts 150\n"}
+,{"stream_name":"stdout","time":5.967842716,"data":"\n"}
+,{"stream_name":"stdout","time":5.967850292,"data":"== loading members\n"}
+,{"stream_name":"stdout","time":6.138709524,"data":"  [ok]   q38r4: bal acc 0.6691\n"}
+,{"stream_name":"stdout","time":6.371311534,"data":"    q14v5: held-out fold sizes [30, 30, 30, 30, 30] (prompts), min gap worst-\u003e2nd worst 0.106 nats\n"}
+,{"stream_name":"stdout","time":6.375507791,"data":"  [ok]   L24_q14v5: bal acc 0.6346\n"}
+,{"stream_name":"stdout","time":6.5832968229999995,"data":"    q8v5: held-out fold sizes [30, 30, 30, 30, 30] (prompts), min gap worst-\u003e2nd worst 0.143 nats\n"}
+,{"stream_name":"stdout","time":6.586772574,"data":"  [ok]   L24_q8v5: bal acc 0.6146\n"}
+,{"stream_name":"stdout","time":7.400629297,"data":"    ll8v5: held-out fold sizes [30, 30, 30, 30, 30] (prompts), min gap worst-\u003e2nd worst 0.251 nats\n"}
+,{"stream_name":"stdout","time":7.404910997,"data":"  [ok]   L24_ll8v5: bal acc 0.5968\n"}
+,{"stream_name":"stdout","time":7.561155767,"data":"    oof_llama8_midlayer_v2_5f.npz: no ids, assuming train.csv order (as in the dataset's eval script)\n"}
+,{"stream_name":"stdout","time":7.568123521,"data":"  [ok]   l8_mid: bal acc 0.4979\n"}
+,{"stream_name":"stdout","time":7.722259866,"data":"    oof_q8_midlayer_v4_5f.npz: no ids, assuming train.csv order (as in the dataset's eval script)\n"}
+,{"stream_name":"stdout","time":7.727476347,"data":"  [ok]   q8_mid: bal acc 0.4760\n"}
+,{"stream_name":"stdout","time":7.909423157,"data":"  [ok]   m02_openpool_tfidf: bal acc 0.4815\n"}
+,{"stream_name":"stdout","time":8.052438386,"data":"  [ok]   native: bal acc 0.6817\n"}
+,{"stream_name":"stdout","time":8.215281773,"data":"  [ok]   stack_tbn: bal acc 0.7969\n"}
+,{"stream_name":"stdout","time":8.228549679,"data":"\n"}
+,{"stream_name":"stdout","time":8.228587696,"data":"== 1. members (bal acc | lab acc | hard-class recall)\n"}
+,{"stream_name":"stdout","time":8.230548872,"data":"  q38r4                  0.6691 | 0.873 | fable+glm 0.40  gemini-flash 0.62  gpt-5.6 0.67\n"}
+,{"stream_name":"stdout","time":8.232298386,"data":"  L24_q14v5              0.6346 | 0.852 | fable+glm 0.38  gemini-flash 0.59  gpt-5.6 0.60\n"}
+,{"stream_name":"stdout","time":8.233982677,"data":"  L24_q8v5               0.6146 | 0.851 | fable+glm 0.36  gemini-flash 0.59  gpt-5.6 0.57\n"}
+,{"stream_name":"stdout","time":8.235630502,"data":"  L24_ll8v5              0.5968 | 0.844 | fable+glm 0.34  gemini-flash 0.58  gpt-5.6 0.54\n"}
+,{"stream_name":"stdout","time":8.237340621,"data":"  l8_mid                 0.4979 | 0.786 | fable+glm 0.24  gemini-flash 0.46  gpt-5.6 0.38\n"}
+,{"stream_name":"stdout","time":8.23914847,"data":"  q8_mid                 0.4760 | 0.781 | fable+glm 0.23  gemini-flash 0.45  gpt-5.6 0.31\n"}
+,{"stream_name":"stdout","time":8.240810292,"data":"  m02_openpool_tfidf     0.4815 | 0.774 | fable+glm 0.22  gemini-flash 0.49  gpt-5.6 0.36\n"}
+,{"stream_name":"stdout","time":8.242346472,"data":"  native                 0.6817 | 0.875 | fable+glm 0.39  gemini-flash 0.64  gpt-5.6 0.65\n"}
+,{"stream_name":"stdout","time":8.244100839,"data":"  stack_tbn              0.7969 | 0.945 | fable+glm 0.81  gemini-flash 0.67  gpt-5.6 0.75\n"}
+,{"stream_name":"stdout","time":8.24568735,"data":"  L24_321                0.6428 | 0.858 | fable+glm 0.39  gemini-flash 0.62  gpt-5.6 0.61\n"}
+,{"stream_name":"stdout","time":8.247311223,"data":"  readers                0.6794 | 0.877 | fable+glm 0.41  gemini-flash 0.66  gpt-5.6 0.66\n"}
+,{"stream_name":"stdout","time":8.247336178,"data":"\n"}
+,{"stream_name":"stdout","time":8.247340669,"data":"== 2. error structure of each base\n"}
+,{"stream_name":"stdout","time":8.248415013,"data":"  q38r4: errors 893 (0.331); within-lab share 0.615\n"}
+,{"stream_name":"stdout","time":8.248460216,"data":"    truth rank among errors: 2nd 0.533  top-3 0.773  top-5 0.926\n"}
+,{"stream_name":"stdout","time":8.249230638,"data":"    top-2 margin (nats) right: [0.44, 1.24, 2.73, 4.54, 5.42]  wrong: [0.12, 0.33, 0.8, 1.52, 2.42]\n"}
+,{"stream_name":"stdout","time":8.249307426,"data":"    errors with margin \u003c 0.5 nat: 0.361;  accuracy on rows with margin \u003c 0.5: 0.390\n"}
+,{"stream_name":"stdout","time":8.249885196,"data":"    share of errors by true group: fable+glm 0.303  gemini-flash 0.191  gpt-5.6 0.166\n"}
+,{"stream_name":"stdout","time":8.250994893,"data":"  L24_321: errors 964 (0.357); within-lab share 0.604\n"}
+,{"stream_name":"stdout","time":8.251131498,"data":"    truth rank among errors: 2nd 0.511  top-3 0.748  top-5 0.939\n"}
+,{"stream_name":"stdout","time":8.251717685,"data":"    top-2 margin (nats) right: [0.37, 1.03, 2.57, 5.54, 8.9]  wrong: [0.13, 0.31, 0.69, 1.43, 2.52]\n"}
+,{"stream_name":"stdout","time":8.251737963,"data":"    errors with margin \u003c 0.5 nat: 0.382;  accuracy on rows with margin \u003c 0.5: 0.383\n"}
+,{"stream_name":"stdout","time":8.252202063,"data":"    share of errors by true group: fable+glm 0.286  gemini-flash 0.177  gpt-5.6 0.183\n"}
+,{"stream_name":"stdout","time":8.253228486,"data":"  readers: errors 865 (0.320); within-lab share 0.615\n"}
+,{"stream_name":"stdout","time":8.253288094,"data":"    truth rank among errors: 2nd 0.512  top-3 0.758  top-5 0.950\n"}
+,{"stream_name":"stdout","time":8.25386115,"data":"    top-2 margin (nats) right: [0.4, 1.07, 2.51, 5.17, 7.67]  wrong: [0.1, 0.3, 0.64, 1.34, 2.27]\n"}
+,{"stream_name":"stdout","time":8.253881935,"data":"    errors with margin \u003c 0.5 nat: 0.413;  accuracy on rows with margin \u003c 0.5: 0.381\n"}
+,{"stream_name":"stdout","time":8.254407352,"data":"    share of errors by true group: fable+glm 0.304  gemini-flash 0.177  gpt-5.6 0.177\n"}
+,{"stream_name":"stdout","time":8.255466098,"data":"  stack_tbn: errors 548 (0.203); within-lab share 0.730\n"}
+,{"stream_name":"stdout","time":8.255623202,"data":"    truth rank among errors: 2nd 0.628  top-3 0.838  top-5 0.967\n"}
+,{"stream_name":"stdout","time":8.25616845,"data":"    top-2 margin (nats) right: [0.59, 1.42, 3.05, 4.92, 6.68]  wrong: [0.11, 0.28, 0.69, 1.39, 2.27]\n"}
+,{"stream_name":"stdout","time":8.256181349,"data":"    errors with margin \u003c 0.5 nat: 0.411;  accuracy on rows with margin \u003c 0.5: 0.427\n"}
+,{"stream_name":"stdout","time":8.256820008,"data":"    share of errors by true group: fable+glm 0.153  gemini-flash 0.272  gpt-5.6 0.203\n"}
+,{"stream_name":"stdout","time":8.259701569,"data":"\n"}
+,{"stream_name":"stdout","time":8.259734971,"data":"== 3. nested blend gains: log-linear (1-w)*base + w*member, w chosen on 4 folds\n"}
+,{"stream_name":"stdout","time":10.138964294,"data":"  q38r4      + m02_openpool_tfidf   agree 0.49  Yule-Q 0.62  member right|base wrong 0.253\n"}
+,{"stream_name":"stdout","time":12.326463892,"data":"  q38r4      + l8_mid               agree 0.52  Yule-Q 0.67  member right|base wrong 0.244\n"}
+,{"stream_name":"stdout","time":14.431037034,"data":"  q38r4      + q8_mid               agree 0.51  Yule-Q 0.66  member right|base wrong 0.233\n"}
+,{"stream_name":"stdout","time":16.303195227,"data":"  q38r4      + native               agree 0.69  Yule-Q 0.81  member right|base wrong 0.359\n"}
+,{"stream_name":"stdout","time":18.188952742,"data":"  q38r4      + readers              agree 0.79  Yule-Q 0.93  member right|base wrong 0.242\n"}
+,{"stream_name":"stdout","time":20.096165039,"data":"  L24_321    + m02_openpool_tfidf   agree 0.50  Yule-Q 0.69  member right|base wrong 0.229\n"}
+,{"stream_name":"stdout","time":21.993147151,"data":"  L24_321    + l8_mid               agree 0.56  Yule-Q 0.76  member right|base wrong 0.210\n"}
+,{"stream_name":"stdout","time":23.871873454,"data":"  L24_321    + q8_mid               agree 0.54  Yule-Q 0.74  member right|base wrong 0.201\n"}
+,{"stream_name":"stdout","time":25.741303126,"data":"  L24_321    + native               agree 0.70  Yule-Q 0.85  member right|base wrong 0.351\n"}
+,{"stream_name":"stdout","time":27.571970943,"data":"  L24_321    + readers              agree 0.88  Yule-Q 0.99  member right|base wrong 0.165\n"}
+,{"stream_name":"stdout","time":29.444894094,"data":"  L24_321    + q38r4                agree 0.69  Yule-Q 0.83  member right|base wrong 0.343\n"}
+,{"stream_name":"stdout","time":31.274789082,"data":"  readers    + m02_openpool_tfidf   agree 0.50  Yule-Q 0.69  member right|base wrong 0.221\n"}
+,{"stream_name":"stdout","time":33.163952944,"data":"  readers    + l8_mid               agree 0.56  Yule-Q 0.76  member right|base wrong 0.198\n"}
+,{"stream_name":"stdout","time":35.023888484,"data":"  readers    + q8_mid               agree 0.54  Yule-Q 0.75  member right|base wrong 0.185\n"}
+,{"stream_name":"stdout","time":36.863789428,"data":"  readers    + native               agree 0.73  Yule-Q 0.86  member right|base wrong 0.309\n"}
+,{"stream_name":"stdout","time":38.701743308,"data":"  stack_tbn  + m02_openpool_tfidf   agree 0.50  Yule-Q 0.58  member right|base wrong 0.239\n"}
+,{"stream_name":"stdout","time":40.777375222,"data":"  stack_tbn  + l8_mid               agree 0.55  Yule-Q 0.71  member right|base wrong 0.188\n"}
+,{"stream_name":"stdout","time":42.87884461,"data":"  stack_tbn  + q8_mid               agree 0.52  Yule-Q 0.70  member right|base wrong 0.181\n"}
+,{"stream_name":"stdout","time":44.723541957,"data":"  stack_tbn  + native               agree 0.75  Yule-Q 0.87  member right|base wrong 0.219\n"}
+,{"stream_name":"stdout","time":46.551288068,"data":"  stack_tbn  + readers              agree 0.77  Yule-Q 0.91  member right|base wrong 0.170\n"}
+,{"stream_name":"stdout","time":48.64567316,"data":"  stack_tbn  + q38r4                agree 0.75  Yule-Q 0.89  member right|base wrong 0.179\n"}
+,{"stream_name":"stdout","time":48.662444541,"data":"     base             member   decide  base_ba  blend_ba    gain                              w\n"}
+,{"stream_name":"stdout","time":48.662479305,"data":"    q38r4 m02_openpool_tfidf   argmax   0.6691    0.6735  0.0044    [0.6, 0.45, 0.4, 0.6, 0.45]\n"}
+,{"stream_name":"stdout","time":48.662486612,"data":"    q38r4 m02_openpool_tfidf distinct   0.7991    0.8039  0.0048  [0.55, 0.7, 0.55, 0.45, 0.45]\n"}
+,{"stream_name":"stdout","time":48.662491722,"data":"    q38r4             l8_mid   argmax   0.6691    0.6657 -0.0033   [0.55, 0.15, 0.05, 0.1, 0.5]\n"}
+,{"stream_name":"stdout","time":48.662496911,"data":"    q38r4             l8_mid distinct   0.7991    0.8009  0.0018    [0.15, 0.5, 0.45, 0.4, 0.4]\n"}
+,{"stream_name":"stdout","time":48.662502013,"data":"    q38r4             q8_mid   argmax   0.6691    0.6728  0.0037      [0.2, 0.2, 0.2, 0.2, 0.2]\n"}
+,{"stream_name":"stdout","time":48.662506947,"data":"    q38r4             q8_mid distinct   0.7991    0.8061  0.0070      [0.1, 0.1, 0.1, 0.1, 0.1]\n"}
+,{"stream_name":"stdout","time":48.6625105,"data":"    q38r4             native   argmax   0.6691    0.7165  0.0474      [0.6, 0.6, 0.6, 0.6, 0.6]\n"}
+,{"stream_name":"stdout","time":48.662513685,"data":"    q38r4             native distinct   0.7991    0.8317  0.0326  [0.35, 0.35, 0.35, 0.5, 0.35]\n"}
+,{"stream_name":"stdout","time":48.662517018,"data":"    q38r4            readers   argmax   0.6691    0.6879  0.0189  [0.45, 0.45, 0.45, 0.45, 0.5]\n"}
+,{"stream_name":"stdout","time":48.662530896,"data":"    q38r4            readers distinct   0.7991    0.8387  0.0397     [0.85, 0.8, 0.8, 0.8, 0.8]\n"}
+,{"stream_name":"stdout","time":48.662533789,"data":"  L24_321 m02_openpool_tfidf   argmax   0.6428    0.6394 -0.0033 [0.55, 0.35, 0.35, 0.55, 0.45]\n"}
+,{"stream_name":"stdout","time":48.662536367,"data":"  L24_321 m02_openpool_tfidf distinct   0.8106    0.8184  0.0078 [0.45, 0.45, 0.45, 0.45, 0.45]\n"}
+,{"stream_name":"stdout","time":48.662538864,"data":"  L24_321             l8_mid   argmax   0.6428    0.6435  0.0007     [0.1, 0.1, 0.1, 0.25, 0.1]\n"}
+,{"stream_name":"stdout","time":48.662541347,"data":"  L24_321             l8_mid distinct   0.8106    0.8084 -0.0022      [0.4, 0.4, 0.1, 0.2, 0.2]\n"}
+,{"stream_name":"stdout","time":48.6625441,"data":"  L24_321             q8_mid   argmax   0.6428    0.6457  0.0030      [0.1, 0.1, 0.1, 0.1, 0.1]\n"}
+,{"stream_name":"stdout","time":48.662546925,"data":"  L24_321             q8_mid distinct   0.8106    0.8098 -0.0007   [0.05, 0.05, 0.0, 0.05, 0.0]\n"}
+,{"stream_name":"stdout","time":48.662549519,"data":"  L24_321             native   argmax   0.6428    0.6943  0.0515     [0.6, 0.6, 0.75, 0.6, 0.6]\n"}
+,{"stream_name":"stdout","time":48.662552051,"data":"  L24_321             native distinct   0.8106    0.8213  0.0108   [0.25, 0.3, 0.55, 0.3, 0.25]\n"}
+,{"stream_name":"stdout","time":48.662554747,"data":"  L24_321            readers   argmax   0.6428    0.6787  0.0359     [1.0, 0.95, 1.0, 1.0, 1.0]\n"}
+,{"stream_name":"stdout","time":48.662558917,"data":"  L24_321            readers distinct   0.8106    0.8313  0.0208      [1.0, 1.0, 1.0, 1.0, 1.0]\n"}
+,{"stream_name":"stdout","time":48.66256424,"data":"  L24_321              q38r4   argmax   0.6428    0.6879  0.0452      [0.7, 0.7, 0.7, 0.7, 0.6]\n"}
+,{"stream_name":"stdout","time":48.662568249,"data":"  L24_321              q38r4 distinct   0.8106    0.8354  0.0248 [0.45, 0.45, 0.65, 0.45, 0.45]\n"}
+,{"stream_name":"stdout","time":48.662572525,"data":"  readers m02_openpool_tfidf   argmax   0.6794    0.6846  0.0052 [0.25, 0.25, 0.25, 0.25, 0.25]\n"}
+,{"stream_name":"stdout","time":48.662576687,"data":"  readers m02_openpool_tfidf distinct   0.8313    0.8306 -0.0007      [0.2, 0.4, 0.2, 0.2, 0.4]\n"}
+,{"stream_name":"stdout","time":48.662580814,"data":"  readers             l8_mid   argmax   0.6794    0.6783 -0.0011  [0.15, 0.05, 0.05, 0.0, 0.05]\n"}
+,{"stream_name":"stdout","time":48.66258516,"data":"  readers             l8_mid distinct   0.8313    0.8298 -0.0015     [0.1, 0.1, 0.1, 0.35, 0.2]\n"}
+,{"stream_name":"stdout","time":48.662589621,"data":"  readers             q8_mid   argmax   0.6794    0.6787 -0.0007  [0.05, 0.05, 0.05, 0.0, 0.05]\n"}
+,{"stream_name":"stdout","time":48.662594476,"data":"  readers             q8_mid distinct   0.8313    0.8306 -0.0007 [0.05, 0.25, 0.25, 0.25, 0.25]\n"}
+,{"stream_name":"stdout","time":48.662598064,"data":"  readers             native   argmax   0.6794    0.7009  0.0215     [0.5, 0.6, 0.55, 0.6, 0.6]\n"}
+,{"stream_name":"stdout","time":48.662602114,"data":"  readers             native distinct   0.8313    0.8417  0.0104   [0.25, 0.25, 0.25, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":48.662605332,"data":"stack_tbn m02_openpool_tfidf   argmax   0.7969    0.7966 -0.0004      [0.0, 0.1, 0.1, 0.1, 0.1]\n"}
+,{"stream_name":"stdout","time":48.6626079,"data":"stack_tbn m02_openpool_tfidf distinct   0.9363    0.9337 -0.0026      [0.2, 0.2, 0.0, 0.0, 0.0]\n"}
+,{"stream_name":"stdout","time":48.662610419,"data":"stack_tbn             l8_mid   argmax   0.7969    0.7954 -0.0015     [0.0, 0.05, 0.0, 0.0, 0.0]\n"}
+,{"stream_name":"stdout","time":48.66261705,"data":"stack_tbn             l8_mid distinct   0.9363    0.9341 -0.0022 [0.05, 0.05, 0.05, 0.15, 0.15]\n"}
+,{"stream_name":"stdout","time":48.66261972,"data":"stack_tbn             q8_mid   argmax   0.7969    0.7951 -0.0019     [0.0, 0.05, 0.0, 0.0, 0.0]\n"}
+,{"stream_name":"stdout","time":48.662622273,"data":"stack_tbn             q8_mid distinct   0.9363    0.9303 -0.0059    [0.0, 0.0, 0.15, 0.0, 0.35]\n"}
+,{"stream_name":"stdout","time":48.662624747,"data":"stack_tbn             native   argmax   0.7969    0.7951 -0.0019   [0.0, 0.05, 0.05, 0.0, 0.05]\n"}
+,{"stream_name":"stdout","time":48.662627241,"data":"stack_tbn             native distinct   0.9363    0.9355 -0.0007   [0.05, 0.1, 0.05, 0.05, 0.1]\n"}
+,{"stream_name":"stdout","time":48.662630256,"data":"stack_tbn            readers   argmax   0.7969    0.7943 -0.0026     [0.0, 0.05, 0.0, 0.0, 0.0]\n"}
+,{"stream_name":"stdout","time":48.662632841,"data":"stack_tbn            readers distinct   0.9363    0.9366  0.0004      [0.1, 0.2, 0.1, 0.1, 0.1]\n"}
+,{"stream_name":"stdout","time":48.662635346,"data":"stack_tbn              q38r4   argmax   0.7969    0.7947 -0.0022     [0.0, 0.05, 0.0, 0.0, 0.0]\n"}
+,{"stream_name":"stdout","time":48.66263829,"data":"stack_tbn              q38r4 distinct   0.9363    0.9348 -0.0015     [0.05, 0.0, 0.0, 0.0, 0.0]\n"}
+,{"stream_name":"stdout","time":48.662640828,"data":"\n"}
+,{"stream_name":"stdout","time":48.662643187,"data":"== 4. test-like draws (2-3 answers per prompt, uneven class mix), fixed w = median nested w\n"}
+,{"stream_name":"stdout","time":53.562607923,"data":"  readers + m02_openpool_tfidf (w=0.25) argmax: base 0.6762  gain +0.0068 [-0.0145, +0.0275]  n=172\n"}
+,{"stream_name":"stdout","time":53.562876087,"data":"  readers + m02_openpool_tfidf (w=0.25) distinct: base 0.6839  gain +0.0060 [-0.0171, +0.0275]  n=172\n"}
+,{"stream_name":"stdout","time":58.405040587,"data":"  readers + l8_mid (w=0.05) argmax: base 0.6787  gain +0.0009 [-0.0063, +0.0122]  n=175\n"}
+,{"stream_name":"stdout","time":58.405317491,"data":"  readers + l8_mid (w=0.05) distinct: base 0.6863  gain +0.0011 [-0.0079, +0.0125]  n=175\n"}
+,{"stream_name":"stdout","time":63.524412058,"data":"  stack_tbn + m02_openpool_tfidf (w=0.10) argmax: base 0.7958  gain +0.0014 [-0.0078, +0.0128]  n=187\n"}
+,{"stream_name":"stdout","time":63.524675827,"data":"  stack_tbn + m02_openpool_tfidf (w=0.10) distinct: base 0.8017  gain +0.0009 [-0.0101, +0.0125]  n=187\n"}
+,{"stream_name":"stdout","time":68.594855173,"data":"  stack_tbn + l8_mid (w=0.00) argmax: base 0.7974  gain +0.0000 [+0.0000, +0.0000]  n=177\n"}
+,{"stream_name":"stdout","time":68.5955615,"data":"  stack_tbn + l8_mid (w=0.00) distinct: base 0.8028  gain +0.0000 [+0.0000, +0.0000]  n=177\n"}
+,{"stream_name":"stdout","time":68.595591146,"data":"\n"}
+,{"stream_name":"stdout","time":68.595596255,"data":"== 5. readout vs E4 bar (member alone \u003e= 0.50, blend gain \u003e= +0.005)\n"}
+,{"stream_name":"stdout","time":68.601926455,"data":"  proxy m02_openpool_tfidf: alone 0.4815; gains readers/argmax +0.0052; readers/distinct -0.0007; stack_tbn/argmax -0.0004; stack_tbn/distinct -0.0026\n"}
+,{"stream_name":"stdout","time":68.604775352,"data":"  proxy l8_mid: alone 0.4979; gains readers/argmax -0.0011; readers/distinct -0.0015; stack_tbn/argmax -0.0015; stack_tbn/distinct -0.0022\n"}
+,{"stream_name":"stdout","time":68.610780951,"data":"\n"}
+,{"stream_name":"stdout","time":68.610817373,"data":"wrote e4_blend_gains.json (aggregates only)\n"}
+,{"stream_name":"stderr","time":71.95288455,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":71.952938601,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":72.302448971,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":72.302481349,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":74.509303103,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":75.974744243,"data":"[NbConvertApp] Writing 355024 bytes to __results__.html\n"}
+]
