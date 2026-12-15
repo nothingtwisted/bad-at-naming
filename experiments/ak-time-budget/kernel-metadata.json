@@ -1,0 +1,6 @@
+{"id": "akennedy1947/ak-glm-coverage", "title": "ak-glm-coverage", "code_file": "glm_cov.py",
+ "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": ["siddhantrajhans/name-that-llm-pipeline-code", "lumibee/ntl-prefixb-full-115",
+                     "kaushikkaushik/ntl-honest-oof-l24-readers", "darren2049/ntl-native-expert-oof"],
+ "kernel_sources": [], "competition_sources": ["name-that-llm"], "model_sources": []}
