@@ -18,6 +18,8 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | GB | experiments/gb-margin | lco-fb-margin15: kalidenaiarys V3 (0.738) with 900 s taken off the four late deadlines (same edits as SM's margin30, other base). Second independent attempt at the floor; early stages (end at 7.0 h) untouched | built Dec 15, verified 4 changed lines; Saved as version 1 (Quick Save) on GB's own Kaggle account. Confirmed NOT submitted as of Dec 15 20:30 UTC (GB's Submissions page shows only lco-fa-distinct 0.712) |
 
+| GB | experiments/gb-pool-37 | Run 14: is the Open Pool's text labelled gemini-3.7-flash really 3.8 output (Google now routes 3.7 requests to 3.8)? Counts by source and month, pair separability in pool vs train, train-fitted separator applied to the pool. Offline, no slot | cell written and smoke-tested on synthetic data Dec 15; output pending |
+
 | SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | DONE: public 0.738 (ref 59915256). New base for all forks |
 
 | AK | experiments/ak-e4-feasibility | E4 feasibility: offline check on the E0 reader OOF of where reader errors cluster, to decide if a small generative LM member could add diversity. No training or submission slot yet | DONE Dec 15: no-go. ~0.50 different-family proxies add <= +0.005 over readers and 0 after distinct pass or over a stack; 0.6B member costs only ~12 min, fails on accuracy (see findings) |
