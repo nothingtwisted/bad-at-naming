@@ -30,6 +30,8 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | SM | experiments/sm-margin/lco-fm-sk0, sk60, sk100 | margin30 (0.738) + one Sinkhorn change each (0 / 0.6 / 1.0; margin30 = 0.30). LB dose-response vs E0 harness (+0.006 at 1.0 offline; forum says flat) | built, one-line diff verified; submitted Dec 15 21:04 UTC, pending |
 
+| SM | experiments/sm-gem37 | Is the pool's gemini-3.7 text really 3.8 (GB's routing finding)? Pool metadata by source/date + host-fitted 3.7-vs-3.8 classifier scored on pool rows. CPU, no slot | running |
+
 ## Submission slots (5/day, reset 00:00 UTC = 6 PM CST)
 | date | slot | who | kernel/version | status |
 |---|---|---|---|---|
@@ -42,4 +44,4 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 Note (GB, Dec 14): GB's Kaggle account is not merged into the team. Open question for the team before GB submits: Kaggle's standard rules forbid private code sharing outside a team and using separate entries to get around the daily limit. Check the competition Rules tab and with Nate.
 | Dec 15 | 1 | SM | lco-fa-margin30 v1 | 0.738 |
 | Dec 15 | 2-4 | SM | lco-fm-sk0 / sk60 / sk100 v1 | submitted 21:04 UTC (refs 59936489 / 59936495 / 59936498), pending |
-| Dec 15 | 5 | SM | V3 lineage + 30 min margin (lco-fb-margin30) | building |
+| Dec 15 | 5 | SM | V3 lineage + 30 min margin (lco-fb-margin30) | built, commit clean; submit pending Sean's OK |
