@@ -20,6 +20,8 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | GB | experiments/gb-pool-37 | Run 14: is the Open Pool's text labelled gemini-3.7-flash really 3.8 output (Google now routes 3.7 requests to 3.8)? Counts by source and month, pair separability in pool vs train, train-fitted separator applied to the pool. Offline, no slot | DONE Dec 15: not confirmed. Pool has no dates; 3x fewer 3.7 rows, most API sources have none; pool 3.7 vs 3.8 separability 0.511 (train 0.563). No score action (see findings) |
 
+| GB | experiments/gb-flash-curve | Run 15: before generating new gemini-3.6/3.8 text on a free tier, does more pool text for the Flash trio help on train's 450 Flash rows (learning curve 300 to 10,000 per model; train + pool)? Offline, no slot, nothing generated | cell written and smoke-tested Dec 15; output pending |
+
 | SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | DONE: public 0.738 (ref 59915256). New base for all forks |
 
 | AK | experiments/ak-e4-feasibility | E4 feasibility: offline check on the E0 reader OOF of where reader errors cluster, to decide if a small generative LM member could add diversity. No training or submission slot yet | DONE Dec 15: no-go. ~0.50 different-family proxies add <= +0.005 over readers and 0 after distinct pass or over a stack; 0.6B member costs only ~12 min, fails on accuracy (see findings) |
