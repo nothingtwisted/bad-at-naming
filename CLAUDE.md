@@ -13,8 +13,11 @@ we can explain (keep `docs/findings.md` and `docs/ledger.md` current).
    (`kaggle competitions download` is off-limits). All code that touches data runs in Kaggle
    notebooks. Pulling back aggregates (scores, confusion matrices, logs) is fine. Local smoke
    tests use synthetic data only.
-2. **No paid data, API calls or compute.** Free public datasets and pretrained models only. Do not
-   generate training text from model APIs, even free tiers, unless the user says Nate approved it.
+2. **No paying for data, API calls or compute** (Nate's house rule). Free public datasets, pretrained
+   models and free API tiers are allowed, including generating training text on a free tier (Sean,
+   Dec 15: follow Nate's and Kaggle's rules, nothing stricter). No company-paid accounts or
+   subscriptions. Respect provider terms (no scripted bulk use of consumer chat apps). Kaggle's
+   external-data rule wants data reasonably accessible to all; log the generator and source.
 3. **Never submit a public notebook as-is.** Every submitted fork carries a real change of ours,
    logged in `docs/ledger.md`.
 4. **All our Kaggle notebooks and datasets are private** (`"is_private": true`). No code sharing

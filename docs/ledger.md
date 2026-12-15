@@ -15,6 +15,9 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | akennedy1947/ak-e4-timing (AK account) | 1 | ours (timing probe, T4) | Qwen3-0.6B 18-label likelihood cost; not a submission | n/a | no | | ~25 min (result: ~11-12 min per 4k test rows on 2 T4) |
 | akennedy1947/ak-glm-coverage (AK account) | 1 | ours (analysis, CPU) | GLM-stage replay on train at coverage 0-100% (time budget -> coverage); not a submission | n/a | no | | CPU, minutes |
 | lco-routing | 1 | ours (analysis, CPU) | routing feasibility on public OOF (L24 gate vs tbn12321 stack); not a submission | n/a | no | | ~1 min |
+| lco-fm-sk0 | 1 | lco-fa-margin30 (0.738) | `--sinkhorn 0.30 -> 0.0` | E0 offline -0.0014 vs 0.30; forum says flat | Dec 15 21:04 UTC, ref 59936489 | pending | |
+| lco-fm-sk60 | 1 | lco-fa-margin30 (0.738) | `--sinkhorn 0.30 -> 0.60` | E0 offline +0.0038 vs 0.30; forum says flat | Dec 15 21:04 UTC, ref 59936495 | pending | |
+| lco-fm-sk100 | 1 | lco-fa-margin30 (0.738) | `--sinkhorn 0.30 -> 1.0` | E0 offline +0.0061 vs 0.30; forum says flat | Dec 15 21:04 UTC, ref 59936498 | pending | |
 
 Notes
 - Forks also set `is_private: true`, `enable_internet: false` (banany338 source had internet on), `machine_shape: NvidiaTeslaT4` (= T4 x2). Not counted as "changes".

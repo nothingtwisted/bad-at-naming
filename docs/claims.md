@@ -28,7 +28,7 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | SM | experiments/sm-routing | Routing: confident rows skip later stages (Sean's idea). Offline only, no slot | DONE Dec 15: ~-0.001 at p>=0.99 (19% rows); time margin source, not accuracy (see findings) |
 
-| SM | experiments/sm-margin/lco-fm-sk0, sk60, sk100 | margin30 (0.738) + one Sinkhorn change each (0 / 0.6 / 1.0; margin30 = 0.30). LB dose-response vs E0 harness (+0.006 at 1.0 offline; forum says flat) | built, one-line diff verified; sk0 + sk60 commits pushed, sk100 waiting for a GPU session. Submits pending Sean's OK |
+| SM | experiments/sm-margin/lco-fm-sk0, sk60, sk100 | margin30 (0.738) + one Sinkhorn change each (0 / 0.6 / 1.0; margin30 = 0.30). LB dose-response vs E0 harness (+0.006 at 1.0 offline; forum says flat) | built, one-line diff verified; submitted Dec 15 21:04 UTC, pending |
 
 ## Submission slots (5/day, reset 00:00 UTC = 6 PM CST)
 | date | slot | who | kernel/version | status |
@@ -41,5 +41,5 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 Note (GB, Dec 14): GB's Kaggle account is not merged into the team. Open question for the team before GB submits: Kaggle's standard rules forbid private code sharing outside a team and using separate entries to get around the daily limit. Check the competition Rules tab and with Nate.
 | Dec 15 | 1 | SM | lco-fa-margin30 v1 | 0.738 |
-| Dec 15 | 2-4 | SM (tentative) | lco-fm-sk0 / sk60 / sk100 | pending Sean's OK |
-| Dec 15 | 5 | | | free (candidate: V3 margin15, GB) |
+| Dec 15 | 2-4 | SM | lco-fm-sk0 / sk60 / sk100 v1 | submitted 21:04 UTC (refs 59936489 / 59936495 / 59936498), pending |
+| Dec 15 | 5 | SM | V3 lineage + 30 min margin (lco-fb-margin30) | building |
