@@ -10,7 +10,7 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | lco-fa-sk60 | browser Quick Save | banany338 (0.738) | `--sinkhorn 0.30 -> 0.60` | offline +0.0038 vs w=0.30 (E0) | Dec 14 21:59 UTC, ref 59888834 | **ERROR: exceeded runtime** (status COMPLETE, blank score) | >9 h |
 | lco-fa-sk100 | 1 (pushed, batch-queued) | banany338 (0.738) | `--sinkhorn 0.30 -> 1.0` | offline +0.0061 vs w=0.30 (E0) | no | | |
 | lco-fa-distinct (GB's own Kaggle account, not nitramnaes) | 2 (browser) | banany338 (0.738) | one added cell: final distinct-label pass before the last `validate_submission(OUT)` | about 0.738, no change (run 11 + SM's scan: test groups small) | Dec 14 about 22:15 UTC | pending | |
-| lco-fa-margin30 | 1 (pushed Dec 15 early AM, batch-queued) | banany338 (0.738) | reserve 1800 s in all four stack deadlines (GLM V1 8.8->8.3 h; Kimi, CLM, ATLAS -1800 s) | ~0.735-0.738 if it fits in time | no | | |
+| lco-fa-margin30 | 1 (batch commit completed overnight) | banany338 (0.738) | reserve 1800 s in all four stack deadlines (GLM V1 8.8->8.3 h; Kimi, CLM, ATLAS -1800 s) | ~0.735-0.738 if it fits in time | Dec 15 10:56 UTC via CLI, ref 59915256 | pending | |
 
 Notes
 - Forks also set `is_private: true`, `enable_internet: false` (banany338 source had internet on), `machine_shape: NvidiaTeslaT4` (= T4 x2). Not counted as "changes".

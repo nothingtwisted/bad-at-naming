@@ -14,7 +14,7 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | SM | experiments/sm-cousin-lik, sm-cousin-eval | Cousin likelihood (gpt-oss, Gemma 4) | DONE: no-go. gpt-oss +0.000, Gemma +0.003 offline at 40-70 min runtime; not submitting (see findings) |
 
-| SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | pushed, proposed for a Dec 15 slot (needs user OK) |
+| SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | submitted Dec 15 10:56 UTC (ref 59915256), pending |
 
 ## Submission slots (5/day, reset 00:00 UTC = 6 PM CST)
 | date | slot | who | kernel/version | status |
@@ -26,3 +26,5 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 | Dec 14 | 5 | | | free |
 
 Note (GB, Dec 14): GB's Kaggle account is not merged into the team. Open question for the team before GB submits: Kaggle's standard rules forbid private code sharing outside a team and using separate entries to get around the daily limit. Check the competition Rules tab and with Nate.
+| Dec 15 | 1 | SM | lco-fa-margin30 v1 | submitted 10:56 UTC, pending |
+| Dec 15 | 2-5 | | | free |
