@@ -500,3 +500,17 @@ public full-stack OOF (tbn12321, 0.797). Gated rows keep the gate's answer inste
   3 decimals. Part of the stack's 9 h buys ~0 public score. Usable budget for new work: ~60 min
   (keep ~30 min safety for run-to-run variance). Next submission: poll every minute near the end to
   measure the true runtime.
+
+## Rules check: the API restriction is ours, not in Nate's house rules (GB, Dec 15)
+- GB pasted the official house rules. They say: do not submit a public notebook as-is; "free public
+  datasets and pretrained models are fair game"; keep code within the team; keep the data on Kaggle.
+  **Nothing about model APIs or generated data.**
+- "No paid data, API calls or compute ... even free tiers, unless Nate approved" is our own rule
+  (strategy note, `CLAUDE.md` rule 2), stricter than the house text.
+- Reading: paid generation is outside "free"; free-tier generation is not addressed either way.
+  Separately, Kaggle's own rule (secondary source, not read on the Rules tab) allows external data
+  only if freely and publicly available, so a generated set would have to be published as a public
+  dataset, which also conflicts with our "all datasets private" rule 4.
+- Why it matters: every offline add-on test is flat; new host-style text for the weak classes
+  (Gemini Flash trio, GPT-5.6 siblings) is the one untested lever with size. Team decision plus one
+  question to Nate. Nobody has generated anything.
