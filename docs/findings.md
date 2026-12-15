@@ -672,3 +672,26 @@ What GB's session will do with it: write `experiments/gb-edge-guard/` (one asser
 skip when `time.time() - NB_T0` is past that stage's latest safe start), smoke-test the skip logic on
 synthetic data, and hand back a built fork. No overlap intended with `ak-rebase-744`; if AK prefers to
 write the guard, say so in claims.md and GB's session will review instead.
+
+## gem37 follow-ups: a pool-trained 3.7-vs-3.8 member adds nothing to the stack (SM, Dec 15; `lco-gem37-member` v1)
+CPU kernel, `experiments/sm-gem37/member/gem37_member.py`, log in `output/`. Stack OOF (tbn12321) 0.7969; the
+stack calls 290 train rows 3.7 or 3.8. The stack's own 3.7-vs-3.8 log-odds already reach AUC **0.713** on true
+3.7/3.8 rows. A TF-IDF member (word 1-2 + char 2-5, LR) was added in log-odds on those rows, weight nested by prompt.
+| training set | rows 3.7/3.8 | member AUC on host | corr w/ stack | nested d bal acc [prompt boot] |
+|---|---|---|---|---|
+| pool c0nn1e (Vertex matched pairs) | 3418/3418 | 0.620 | +0.29 | +0.0000 [-0.004, +0.004] |
+| pool c0nn1e + davidpiln | 5425/5598 | 0.621 | +0.29 | +0.0004 [-0.004, +0.005] |
+| pool, Vertex routes only | 6000/5140 | 0.600 | +0.33 | -0.0015 |
+| pool, all 3.7/3.8 | 6000/6000 | 0.603 | +0.47 | 0.0000 (weight 0 picked) |
+| tongyuexiao, all | 6000/3572 | 0.608 | +0.41 | -0.0019 |
+| tongyuexiao, matched pairs only | 3129/3129 | 0.618 | +0.35 | -0.0011 |
+| c0nn1e + davidpiln + host rows in-fold (x5) | | 0.631 | | **+0.0022 [-0.002, +0.007]** |
+- **No-go** (bar +0.005). Best case +0.002 with an interval over zero; it lifts 3.7 recall 0.447 -> 0.507 but
+  costs 3.8 (0.707 -> 0.687), the same one-for-one trade as GB run 13 B.
+- `tongyuexiao/ntl-gemini-flash-37-38-collection` is 89% the same rows as the pool's 3.7/3.8 set, 99% Vertex; its
+  new part (alisheryusufov, 988 rows) does not change the picture. Matched pairs (topic held fixed) are not better
+  than unpaired text, so topic confounding is not what limits surface features on this pair.
+- **Reading:** public 3.7/3.8 text carries a weak, real signal (AUC ~0.62, consistent across sources and pairing),
+  but the stack already holds most of it (0.713) and what is left is correlated with it. With gem37 v1, the whole
+  Gemini-3.7 line (cousin Gemma +0.003, GB run 13 B, pool forensics, this) is closed for the deadline. For the
+  recap: the hardest pair is hard because the two models write almost alike, not because the data is mislabelled.

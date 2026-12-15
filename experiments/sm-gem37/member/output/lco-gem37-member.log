@@ -1,0 +1,44 @@
+[{"stream_name":"stdout","time":7.842078531,"data":"stack OOF bacc 0.7969  trio recall {'3.6': 0.853, '3.7': 0.447, '3.8': 0.707}\n"}
+,{"stream_name":"stdout","time":7.853226995,"data":"stack's own 3.7-vs-3.8 AUC on true 3.7/3.8 rows: 0.713\n"}
+,{"stream_name":"stdout","time":12.920324201,"data":"\n"}
+,{"stream_name":"stdout","time":12.920368233,"data":"== 2. tongyuexiao collection\n"}
+,{"stream_name":"stdout","time":12.920373933,"data":"passages cols ['id', 'text', 'model', 'pair_id'] | provenance cols ['id', 'source', 'source_id', 'route']\n"}
+,{"stream_name":"stdout","time":12.940116548,"data":"{'gemini-3.7-flash': 6067, 'gemini-3.8-flash': 3572} | pairs 3129\n"}
+,{"stream_name":"stdout","time":12.987233409,"data":"-- source\n"}
+,{"stream_name":"stdout","time":12.987271747,"data":" model           gemini-3.7-flash  gemini-3.8-flash\n"}
+,{"stream_name":"stdout","time":12.987277912,"data":"source                                            \n"}
+,{"stream_name":"stdout","time":12.987282016,"data":"adisak                      1849                 0\n"}
+,{"stream_name":"stdout","time":12.987286282,"data":"alisheryusufov               494               494\n"}
+,{"stream_name":"stdout","time":12.987290274,"data":"alperen5252525               138               140\n"}
+,{"stream_name":"stdout","time":12.987294125,"data":"c0nn1e                      2437              2612\n"}
+,{"stream_name":"stdout","time":12.987297832,"data":"coltondowning                 87                 0\n"}
+,{"stream_name":"stdout","time":12.987301863,"data":"davidpiln                    218               219\n"}
+,{"stream_name":"stdout","time":12.987304854,"data":"lxdlxdlxd                      5                 5\n"}
+,{"stream_name":"stdout","time":12.987307648,"data":"markbarney                   837                 0\n"}
+,{"stream_name":"stdout","time":12.987310146,"data":"prvsiyan                       2               102\n"}
+,{"stream_name":"stdout","time":12.992792282,"data":"-- route\n"}
+,{"stream_name":"stdout","time":12.992829026999999,"data":" model                  gemini-3.7-flash  gemini-3.8-flash\n"}
+,{"stream_name":"stdout","time":12.99283517,"data":"route                                                    \n"}
+,{"stream_name":"stdout","time":12.992839238,"data":"Google via OpenRouter                87                 0\n"}
+,{"stream_name":"stdout","time":12.992843328,"data":"Vertex via OpenRouter               837                 0\n"}
+,{"stream_name":"stdout","time":12.992847483,"data":"vertex                             5143              3572\n"}
+,{"stream_name":"stdout","time":16.136688337,"data":"overlap with pool 3.7/3.8 rows: 0.891;  with host train: 0 rows\n"}
+,{"stream_name":"stdout","time":16.165023869,"data":"\n"}
+,{"stream_name":"stdout","time":16.165059801,"data":"== 1. member on the stack's 3.7/3.8 rows (290 rows where the stack says 3.7 or 3.8)\n"}
+,{"stream_name":"stdout","time":16.165065284,"data":"set | train rows (3.7/3.8) | member host AUC | corr with stack log-odds | nested d_bacc [boot] | a picked | trio recall | oracle best a, d\n"}
+,{"stream_name":"stdout","time":53.424586531,"data":"pool:c0nn1e              | 3418/3418 | 0.620 | +0.29 | +0.0000 (np.float64(-0.0041), np.float64(0.0041)) | [0.2, 1.0, 1.0, 1.0, 1.0] | {'3.6': 0.853, '3.7': 0.467, '3.8': 0.687} | 1.0, +0.0026\n"}
+,{"stream_name":"stdout","time":117.770779154,"data":"pool:c0nn1e+davidpiln    | 5425/5598 | 0.621 | +0.29 | +0.0004 (np.float64(-0.0037), np.float64(0.0048)) | [0, 1.0, 1.0, 1.0, 1.0] | {'3.6': 0.853, '3.7': 0.453, '3.8': 0.707} | 1.0, +0.0022\n"}
+,{"stream_name":"stdout","time":182.335534355,"data":"pool:vertex routes       | 6000/5140 | 0.600 | +0.33 | -0.0015 (np.float64(-0.0048), np.float64(0.0015)) | [0, 0.5, 0, 0.3, 0.3] | {'3.6': 0.853, '3.7': 0.46, '3.8': 0.667} | 0.3, +0.0015\n"}
+,{"stream_name":"stdout","time":251.104982449,"data":"pool:all 3.7/3.8         | 6000/6000 | 0.603 | +0.47 | +0.0000 (np.float64(0.0), np.float64(0.0)) | [0, 0, 0, 0, 0] | {'3.6': 0.853, '3.7': 0.447, '3.8': 0.707} | 0, +0.0000\n"}
+,{"stream_name":"stdout","time":306.437140031,"data":"tyx:all                  | 6000/3572 | 0.608 | +0.41 | -0.0019 (np.float64(-0.0041), np.float64(0.0)) | [0, 0, 0, 0, 0.75] | {'3.6': 0.853, '3.7': 0.44, '3.8': 0.68} | 0, +0.0000\n"}
+,{"stream_name":"stdout","time":340.782499379,"data":"tyx:pairs only           | 3129/3129 | 0.618 | +0.35 | -0.0011 (np.float64(-0.0026), np.float64(0.0)) | [0, 0, 0, 0, 0.5] | {'3.6': 0.853, '3.7': 0.44, '3.8': 0.693} | 0, +0.0000\n"}
+,{"stream_name":"stdout","time":340.782570666,"data":"\n"}
+,{"stream_name":"stdout","time":340.782575826,"data":"with host 3.7/3.8 rows added in-fold (pool c0nn1e+davidpiln, host rows x5 weight by repetition)\n"}
+,{"stream_name":"stdout","time":668.730153383,"data":"  member host AUC 0.631  nested d_bacc +0.0022 (np.float64(-0.0022), np.float64(0.0074))  a [0.75, 1.0, 1.0, 1.0, 1.0]  trio {'3.6': 0.853, '3.7': 0.507, '3.8': 0.687}\n"}
+,{"stream_name":"stderr","time":672.936983688,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":672.937023172,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":673.489911336,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":673.489950089,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":676.787000446,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":678.492618695,"data":"[NbConvertApp] Writing 326315 bytes to __results__.html\n"}
+]

@@ -38,7 +38,7 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | AK | experiments/ak-rebase-744 | Rebase onto the newer public 0.743-0.744 notebooks (aikhmelnytskyy 0.744 qwen27b-kimi-paired-atlas-tiebreak; banany338 0.743 small-experiments) + margin edits as our one change. Diff vs the 0.738 source, check runtime and fast path first | started Dec 15; build only, no slot claimed yet (submit decision later) |
 
-| SM | experiments/sm-gem37/member | gem37 follow-ups: pool-trained 3.7-vs-3.8 member on the stack OOF's 3.7/3.8 rows (nested weight); tongyuexiao 37/38 collection + matched pairs. CPU, no slot | running |
+| SM | experiments/sm-gem37/member | gem37 follow-ups: pool-trained 3.7-vs-3.8 member on the stack OOF's 3.7/3.8 rows (nested weight); tongyuexiao 37/38 collection + matched pairs. CPU, no slot | DONE: no-go, best +0.002 [-0.002, +0.007] (see findings) |
 
 ## Submission slots (5/day, reset 00:00 UTC = 6 PM CST)
 | date | slot | who | kernel/version | status |

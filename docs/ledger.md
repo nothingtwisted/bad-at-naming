@@ -19,6 +19,7 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | lco-fm-sk60 | 1 | lco-fa-margin30 (0.738) | `--sinkhorn 0.30 -> 0.60` | E0 offline +0.0038 vs 0.30; forum says flat | Dec 15 21:04 UTC, ref 59936495 | pending | |
 | lco-fm-sk100 | 1 | lco-fa-margin30 (0.738) | `--sinkhorn 0.30 -> 1.0` | E0 offline +0.0061 vs 0.30; forum says flat | Dec 15 21:04 UTC, ref 59936498 | pending | |
 | lco-gem37 | 1 | ours (analysis, CPU) | pool gemini-3.7 provenance + host-fitted 3.7/3.8 classifier; not a submission | n/a | no | | ~3 min |
+| lco-gem37-member | 1 | ours (analysis, CPU) | pool-trained 3.7-vs-3.8 member on stack OOF, nested weight; tongyuexiao collection; not a submission | n/a | no | | ~5 min |
 
 Notes
 - Forks also set `is_private: true`, `enable_internet: false` (banany338 source had internet on), `machine_shape: NvidiaTeslaT4` (= T4 x2). Not counted as "changes".
