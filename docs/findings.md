@@ -353,6 +353,12 @@ So we measured proxies, blend weight picked nested (GroupKFold by prompt), on pu
 - Reader errors: 62% within-lab, truth is 2nd choice in 51% of errors and top-3 in 76%; fable+GLM is
   30% of reader errors but only 15% of the stack's (GLM likelihood stage fixes them); for the stack the
   largest share is the Gemini Flash trio (27%).
+- Note after GB's 0.712 (Dec 15): the distinct-label pass does not transfer to test, so read the
+  argmax columns and the test-like draws above, not the "after distinct" ones. The verdict rests on argmax.
+- For GB's run 13 (`gb-stack-oof`, same `tbn12321/ntl-stack-oof` file): blending any public member onto
+  that stack with a nested log-linear weight gave -0.006 to +0.0004 (m02 TF-IDF, Llama/Qwen mid-layer,
+  native, readers, q38r4; table in `experiments/ak-e4-feasibility/output/`). The nested weight mostly picked
+  0-0.1. The stack's errors: 27% Gemini Flash trio (largest), 20% GPT-5.6, 15% fable+GLM; 73% within-lab.
 - **Verdict: no-go on E4 as planned.** A 135M-0.6B generative member scoring 0.46-0.50 would need to be
   far less correlated than any proxy to clear +0.005, and the plan's 0.458 reference is below the proxies.
   A member would need to be reader-strength (~0.65+), i.e. a 4-8B model, which collides with the 9 h limit
