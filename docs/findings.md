@@ -595,3 +595,25 @@ Open Pool `crtproduction/name-that-llm-open-pool`: 478,404 rows, 84 sources, col
 - **No score action.** Fresh 3.7 text cannot be generated (endpoint routes to 3.8). For the recap: the
   hardest pair is hard for a data reason we can show: one model was retired mid-competition, most
   community generators have none of it, and where it exists it is hard to tell from its successor.
+
+## gemini-3.7 pool forensics: the routing hypothesis is not supported (SM, Dec 15; `lco-gem37` v1)
+CPU kernel, `experiments/sm-gem37/gem37.py`, log in `output/`. Open Pool v22 has rich provenance columns
+(`gen_route`, `gen_served_model`, `gen_date`, `gen_reasoning_raw`, and a builder flag `flag_gemini37_routing_risk`).
+- **Every dated pool 3.7 row is dated after Oct 8** (Oct 17, 27-28, Nov 28), yet 4,952 rows record the served
+  model as `gemini-3.7-flash`, and the builder's routing-risk flag is False on all 10,912. Most 3.7 rows came
+  through **Vertex** (~7k of 10.9k), not AI Studio; Google's routing note quoted by GB names AI Studio.
+- **Surface text cannot referee this.** A 3.7-vs-3.8 TF-IDF classifier fitted on host train rows has grouped-CV
+  AUC **0.568** (300 rows). On pool rows it scores 3.7 vs 3.8 at AUC 0.53, before vs after Oct 8 alike. Too
+  weak to tell "mislabelled" from "hard pair".
+- **Reverse test (fit on one pool source, test on host rows):** `c0nn1e/ntl-gemini-37-38-flash-matched-pairs`
+  (Vertex, API defaults, no system prompt, dated **Nov 28**) transfers best at host AUC **0.626**; the other
+  six sources with both labels give 0.51-0.57. A source dated seven weeks after the supposed routing date carries
+  the most real 3.7-vs-3.8 signal, so its "3.7" is not 3.8 text, at least on Vertex.
+- **Reading:** either the routing is AI-Studio-only (Vertex still served 3.7) or it happened later than the
+  third-party date. The pool's 3.7 weakness looks like few sources (9 vs 63 for 3.8) and settings mismatch, not
+  wholesale mislabelling. Contamination may still exist in the 2,083 undated/unknown-route 3.7 rows; untested.
+- **Consequences:** (1) no "clean the pool" lever worth a reader retrain. (2) If Vertex still serves 3.7, fresh 3.7
+  text is reachable, but Vertex needs billing (free-trial credits are a question for Nate's "no paying").
+  (3) Cheap follow-up: a 3.7-vs-3.8 member trained on c0nn1e (+ davidpiln) added to the stack's trio rows on
+  the stack OOF (as GB run 13 B). Expect small: 0.63 AUC surface member vs the stack's 3.7 recall 0.447.
+- `tongyuexiao/ntl-gemini-flash-37-38-collection` (9.6k rows, not in the pool) is attached but not yet analysed.

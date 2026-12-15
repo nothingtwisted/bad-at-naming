@@ -1,0 +1,373 @@
+[{"stream_name":"stdout","time":4.125814751,"data":"host rows {'gemini-3.8-flash': 150, 'gemini-3.7-flash': 150}\n"}
+,{"stream_name":"stdout","time":7.507952122,"data":"\n"}
+,{"stream_name":"stdout","time":7.507993241,"data":"== 1. pool columns\n"}
+,{"stream_name":"stdout","time":7.509032791,"data":"id                             object\n"}
+,{"stream_name":"stdout","time":7.509045841,"data":"text                           object\n"}
+,{"stream_name":"stdout","time":7.509049631,"data":"model                          object\n"}
+,{"stream_name":"stdout","time":7.509053301,"data":"lab                            object\n"}
+,{"stream_name":"stdout","time":7.509056941,"data":"prompt_group                   object\n"}
+,{"stream_name":"stdout","time":7.509060301,"data":"source_dataset                 object\n"}
+,{"stream_name":"stdout","time":7.509063601,"data":"source_file                    object\n"}
+,{"stream_name":"stdout","time":7.509067171,"data":"source_license                 object\n"}
+,{"stream_name":"stdout","time":7.509070481,"data":"origin_hint                    object\n"}
+,{"stream_name":"stdout","time":7.509073551,"data":"n_words                         int64\n"}
+,{"stream_name":"stdout","time":7.509076681,"data":"also_in                        object\n"}
+,{"stream_name":"stdout","time":7.509079761,"data":"n_sources                       int64\n"}
+,{"stream_name":"stdout","time":7.509083081,"data":"max_cos_train                 float64\n"}
+,{"stream_name":"stdout","time":7.509086601,"data":"max_sim_train_prompt          float64\n"}
+,{"stream_name":"stdout","time":7.509089441,"data":"style_score                   float64\n"}
+,{"stream_name":"stdout","time":7.5090922209999995,"data":"flag_kb_proxy                    bool\n"}
+,{"stream_name":"stdout","time":7.509095021,"data":"flag_gemini37_routing_risk       bool\n"}
+,{"stream_name":"stdout","time":7.509098081,"data":"flag_near_train_prompt           bool\n"}
+,{"stream_name":"stdout","time":7.509101301,"data":"flag_train_prompt_regen          bool\n"}
+,{"stream_name":"stdout","time":7.509104211,"data":"prompt_canon                   object\n"}
+,{"stream_name":"stdout","time":7.509107231,"data":"panel_labels                    int64\n"}
+,{"stream_name":"stdout","time":7.509109391,"data":"prompt_evidence                object\n"}
+,{"stream_name":"stdout","time":7.509111371,"data":"gen_reasoning                  object\n"}
+,{"stream_name":"stdout","time":7.5091132510000005,"data":"gen_reasoning_evidence         object\n"}
+,{"stream_name":"stdout","time":7.509115131,"data":"gen_reasoning_raw              object\n"}
+,{"stream_name":"stdout","time":7.509122531,"data":"gen_route                      object\n"}
+,{"stream_name":"stdout","time":7.509124491,"data":"gen_served_model               object\n"}
+,{"stream_name":"stdout","time":7.509126341,"data":"gen_date                       object\n"}
+,{"stream_name":"stdout","time":7.509128211,"data":"flag_kb_proxy_after_ruling       bool\n"}
+,{"stream_name":"stdout","time":7.5091300709999995,"data":"match_weight                  float64\n"}
+,{"stream_name":"stdout","time":7.509132001,"data":"w_both                        float64\n"}
+,{"stream_name":"stdout","time":7.509133881,"data":"src_w                         float64\n"}
+,{"stream_name":"stdout","time":7.509135741,"data":"panel_w                       float64\n"}
+,{"stream_name":"stdout","time":7.509137641,"data":"w                             float64\n"}
+,{"stream_name":"stdout","time":7.541252881,"data":"\n"}
+,{"stream_name":"stdout","time":7.541307951,"data":"pool 3.7/3.8 rows {'gemini-3.8-flash': 31248, 'gemini-3.7-flash': 10912}\n"}
+,{"stream_name":"stdout","time":7.5413362809999995,"data":"\n"}
+,{"stream_name":"stdout","time":7.54134065,"data":"by source (rows per label)\n"}
+,{"stream_name":"stdout","time":7.566533353,"data":"model                                                    gemini-3.7-flash  gemini-3.8-flash\n"}
+,{"stream_name":"stdout","time":7.566564593,"data":"source_dataset                                                                             \n"}
+,{"stream_name":"stdout","time":7.566568303,"data":"c0nn1e/ntl-gemini-37-38-flash-matched-pairs                          3418              3418\n"}
+,{"stream_name":"stdout","time":7.566571053,"data":"adisak/name-that-llm-generated-passages-18-models                    2645               130\n"}
+,{"stream_name":"stdout","time":7.566573503,"data":"davidpiln/ntl-vertex-gemini-gen                                      2007              2180\n"}
+,{"stream_name":"stdout","time":7.566576152,"data":"markbarney/ntl-matched-passages-five-models-1k                        999                 0\n"}
+,{"stream_name":"stdout","time":7.566578632,"data":"alperen5252525/ntl-vertex-gemini-proxy-gpt-generations                704               763\n"}
+,{"stream_name":"stdout","time":7.566581063,"data":"prvsiyan/prvsiyans-extended-name-that-llm-dataset                     342               245\n"}
+,{"stream_name":"stdout","time":7.566583503,"data":"lxdlxdlxd/ntl-synth-generations-v1                                    301               323\n"}
+,{"stream_name":"stdout","time":7.566585923,"data":"zeminglii/ntl-own-exact-route-generations                             263               374\n"}
+,{"stream_name":"stdout","time":7.566588343,"data":"coltondowning/ntl-panel-completion                                    233                 0\n"}
+,{"stream_name":"stdout","time":7.566590763,"data":"abdullah1afify/ntl-generations                                          0               826\n"}
+,{"stream_name":"stdout","time":7.566593152,"data":"arxitekton/ntl-claude-gen-v1                                            0               636\n"}
+,{"stream_name":"stdout","time":7.566595552,"data":"asiralabi/ntl-src                                                       0               101\n"}
+,{"stream_name":"stdout","time":7.566598312,"data":"arxitekton/ntl-claude-gen-v2                                            0                36\n"}
+,{"stream_name":"stdout","time":7.566600852,"data":"aniruduh9/ntl-hard-supplement                                           0               107\n"}
+,{"stream_name":"stdout","time":7.566603292,"data":"alessandrolair/ntl-kaggle-benchmarks-generated-passages                 0               295\n"}
+,{"stream_name":"stdout","time":7.566605712,"data":"aitahmednasser/ntl-kaggle-ai-gen                                        0                18\n"}
+,{"stream_name":"stdout","time":7.566608163,"data":"adurey/ntl-proxy-gen-20261031                                           0               391\n"}
+,{"stream_name":"stdout","time":7.566610583,"data":"bingli283/ntl-gen-pilot-v1                                              0               151\n"}
+,{"stream_name":"stdout","time":7.566613012,"data":"beroli/ntl-benchmark-c2-generated-panels                                0                37\n"}
+,{"stream_name":"stdout","time":7.566615432,"data":"coiland1/ntl-newauth-cg                                                 0              2107\n"}
+,{"stream_name":"stdout","time":7.566621983,"data":"chosunghwan/ntl-gemini-new-prompts                                      0               463\n"}
+,{"stream_name":"stdout","time":7.566626123,"data":"darragh1walsh/ntl-kaggle-ai-gen-run-1                                   0               250\n"}
+,{"stream_name":"stdout","time":7.566643272,"data":"dedruck/ntl-proxy-gen                                                   0               159\n"}
+,{"stream_name":"stdout","time":7.566645963,"data":"dhananjayk2609/ntl-panel-gap-passages-kaggle-benchmarks                 0               326\n"}
+,{"stream_name":"stdout","time":7.566648463,"data":"dominicjamil/ntl-pools                                                  0                 1\n"}
+,{"stream_name":"stdout","time":7.566650932,"data":"dophuchung/ntl-proxy-generations                                        0               174\n"}
+,{"stream_name":"stdout","time":7.566654063,"data":"drjcfmd/ntl-generated-v2                                                0               859\n"}
+,{"stream_name":"stdout","time":7.566657952,"data":"earthmaker/ntl-own-prompt-generations                                   0                50\n"}
+,{"stream_name":"stdout","time":7.566662052,"data":"elliotthankinson/ntl-exact-gens-v3                                      0               192\n"}
+,{"stream_name":"stdout","time":7.566666152,"data":"aswathvanan/ntl-proxy-passages                                          0               477\n"}
+,{"stream_name":"stdout","time":7.566669792,"data":"beroli/ntl-benchmark-c1-generated-panels                                0                22\n"}
+,{"stream_name":"stdout","time":7.566673992,"data":"alperen5252525/ntl-public-passage-pool-v1                               0                82\n"}
+,{"stream_name":"stdout","time":7.5666784719999995,"data":"abhinavsaipodugu/ntl-proxy-gpt-gemini-passages                          0               471\n"}
+,{"stream_name":"stdout","time":7.566682703,"data":"jadkutbi/ntl-own-proxy-generations                                      0               106\n"}
+,{"stream_name":"stdout","time":7.566687023,"data":"illiadolenko/ntl-generated-corpus-v1                                    0               194\n"}
+,{"stream_name":"stdout","time":7.566691592,"data":"harshitkmr/ntl-google-gen-v1                                            0              7371\n"}
+,{"stream_name":"stdout","time":7.5666958829999995,"data":"haileycheng/name-that-llm-same-prompt-passages                          0                81\n"}
+,{"stream_name":"stdout","time":7.566700372,"data":"kirderf/ntl-stage1-proxy                                                0               799\n"}
+,{"stream_name":"stdout","time":7.566704092,"data":"kirderf/ntl-proxy-gens                                                  0               734\n"}
+,{"stream_name":"stdout","time":7.566707683,"data":"kenandemirci/ntl-glm-gemini-generations                                 0                72\n"}
+,{"stream_name":"stdout","time":7.5667113520000004,"data":"kilupy/ntl-18-model-corpus                                              0               230\n"}
+,{"stream_name":"stdout","time":7.5667155919999995,"data":"michaelsemenoff/ntl-own-extra-v1                                        0                61\n"}
+,{"stream_name":"stdout","time":7.566719912,"data":"michaelsemenoff/ntl-pool-v3                                             0                55\n"}
+,{"stream_name":"stdout","time":7.566723672,"data":"mrralphie/ntl-pool-b2m                                                  0                10\n"}
+,{"stream_name":"stdout","time":7.5667275830000005,"data":"nimithashreea/ntl-proxy-candidate-generations-20261110                  0                 5\n"}
+,{"stream_name":"stdout","time":7.566731503,"data":"nischaydnk/ntl-topic-synthetic-18llms                                   0               214\n"}
+,{"stream_name":"stdout","time":7.566735563,"data":"nuridudak/ntl-130k-clean-passages                                       0               171\n"}
+,{"stream_name":"stdout","time":7.566738292,"data":"lucasboesen/ntl-free-proxy-generations                                  0               484\n"}
+,{"stream_name":"stdout","time":7.566746032,"data":"mathleteutd/ntl-12-model-proxy-passages                                 0               192\n"}
+,{"stream_name":"stdout","time":7.566748543,"data":"parkjinsu1/ntl-kb-proxy-panels                                          0               232\n"}
+,{"stream_name":"stdout","time":7.566751003,"data":"pardheev/ntl-proxy-extra-passages                                       0               247\n"}
+,{"stream_name":"stdout","time":7.566753443,"data":"rainycloudss/ntl-free-proxy-fresh-prompts                               0                40\n"}
+,{"stream_name":"stdout","time":7.566755892,"data":"prvsiyan/ntl-own-prompt-generations-v1                                  0                59\n"}
+,{"stream_name":"stdout","time":7.566758683,"data":"swaroopmeher/ntl-public-data-sub1020                                    0                 1\n"}
+,{"stream_name":"stdout","time":7.566763003,"data":"tamerlanomralinov/ntl-matched-bench-gen-r1                              0                 3\n"}
+,{"stream_name":"stdout","time":7.566766843,"data":"toanplam/ntl-fresh-generation-pilot-nov08                               0                 9\n"}
+,{"stream_name":"stdout","time":7.5667708430000005,"data":"simonrba/ntl-pool-extra                                                 0                82\n"}
+,{"stream_name":"stdout","time":7.566774812,"data":"trnhip/ntl-api-gen                                                      0              1572\n"}
+,{"stream_name":"stdout","time":7.566779252,"data":"trnhip/ntl-proxy-gen                                                    0               269\n"}
+,{"stream_name":"stdout","time":7.566783723,"data":"vidhikishorwaghela/ntl-own-proxy-generations                            0               159\n"}
+,{"stream_name":"stdout","time":7.5667882429999995,"data":"vbandaru/ntl-extra-passages-w05                                         0               268\n"}
+,{"stream_name":"stdout","time":7.566792712,"data":"willrice/name-that-llm-openrouter-harvest                               0              1207\n"}
+,{"stream_name":"stdout","time":7.566796992,"data":"zbigniewkirchner/ntl-extra-gpt-passages                                 0               263\n"}
+,{"stream_name":"stdout","time":7.566801152,"data":"zitaoxu2002/ntl-proxy-passages-pre-ruling                               0                63\n"}
+,{"stream_name":"stdout","time":7.566805212,"data":"ziyuzhou1207/ntl-zz-proxy-generations                                   0               331\n"}
+,{"stream_name":"stdout","time":7.566821872,"data":"\n"}
+,{"stream_name":"stdout","time":7.566826932,"data":"metadata-like columns: ['flag_kb_proxy', 'flag_gemini37_routing_risk', 'flag_near_train_prompt', 'flag_train_prompt_regen', 'gen_reasoning', 'gen_reasoning_evidence', 'gen_reasoning_raw', 'gen_route', 'gen_served_model', 'gen_date', 'flag_kb_proxy_after_ruling']\n"}
+,{"stream_name":"stdout","time":7.57517317,"data":"\n"}
+,{"stream_name":"stdout","time":7.57519019,"data":"-- flag_kb_proxy by label\n"}
+,{"stream_name":"stdout","time":7.57519381,"data":" model          gemini-3.7-flash  gemini-3.8-flash\n"}
+,{"stream_name":"stdout","time":7.57519731,"data":"flag_kb_proxy                                    \n"}
+,{"stream_name":"stdout","time":7.57520034,"data":"False                     10912             23511\n"}
+,{"stream_name":"stdout","time":7.57520347,"data":"True                          0              7737\n"}
+,{"stream_name":"stdout","time":7.580785648,"data":"\n"}
+,{"stream_name":"stdout","time":7.580799288,"data":"-- flag_gemini37_routing_risk by label\n"}
+,{"stream_name":"stdout","time":7.580813028,"data":" model                       gemini-3.7-flash  gemini-3.8-flash\n"}
+,{"stream_name":"stdout","time":7.580816858,"data":"flag_gemini37_routing_risk                                    \n"}
+,{"stream_name":"stdout","time":7.580820298,"data":"False                                  10912             31248\n"}
+,{"stream_name":"stdout","time":7.586354136,"data":"\n"}
+,{"stream_name":"stdout","time":7.586367636,"data":"-- flag_near_train_prompt by label\n"}
+,{"stream_name":"stdout","time":7.586371096,"data":" model                   gemini-3.7-flash  gemini-3.8-flash\n"}
+,{"stream_name":"stdout","time":7.586374216,"data":"flag_near_train_prompt                                    \n"}
+,{"stream_name":"stdout","time":7.586377666,"data":"False                              10912             31232\n"}
+,{"stream_name":"stdout","time":7.5863810659999995,"data":"True                                   0                16\n"}
+,{"stream_name":"stdout","time":7.591723864,"data":"\n"}
+,{"stream_name":"stdout","time":7.591738675,"data":"-- flag_train_prompt_regen by label\n"}
+,{"stream_name":"stdout","time":7.591742395,"data":" model                    gemini-3.7-flash  gemini-3.8-flash\n"}
+,{"stream_name":"stdout","time":7.591745744,"data":"flag_train_prompt_regen                                    \n"}
+,{"stream_name":"stdout","time":7.591749135,"data":"False                               10912             31248\n"}
+,{"stream_name":"stdout","time":7.601605141,"data":"\n"}
+,{"stream_name":"stdout","time":7.601625481,"data":"-- gen_reasoning by label\n"}
+,{"stream_name":"stdout","time":7.601629991,"data":" model             gemini-3.7-flash  gemini-3.8-flash\n"}
+,{"stream_name":"stdout","time":7.601634231,"data":"gen_reasoning                                       \n"}
+,{"stream_name":"stdout","time":7.601638311,"data":"                               309               245\n"}
+,{"stream_name":"stdout","time":7.601642441,"data":"default                       6649             14945\n"}
+,{"stream_name":"stdout","time":7.601646261,"data":"high                             0               358\n"}
+,{"stream_name":"stdout","time":7.601650521,"data":"low                             25               852\n"}
+,{"stream_name":"stdout","time":7.601654621,"data":"medium                           0               698\n"}
+,{"stream_name":"stdout","time":7.601658761,"data":"minimal                          0                68\n"}
+,{"stream_name":"stdout","time":7.601663241,"data":"off                             19                92\n"}
+,{"stream_name":"stdout","time":7.6016676709999995,"data":"other                          266               145\n"}
+,{"stream_name":"stdout","time":7.601671931,"data":"provider default              3644               130\n"}
+,{"stream_name":"stdout","time":7.601675641,"data":"unknown                          0             13715\n"}
+,{"stream_name":"stdout","time":7.611526318,"data":"\n"}
+,{"stream_name":"stdout","time":7.611540608,"data":"-- gen_reasoning_evidence by label\n"}
+,{"stream_name":"stdout","time":7.611544428,"data":" model                   gemini-3.7-flash  gemini-3.8-flash\n"}
+,{"stream_name":"stdout","time":7.611547738,"data":"gen_reasoning_evidence                                    \n"}
+,{"stream_name":"stdout","time":7.611550698,"data":"                                    3953               375\n"}
+,{"stream_name":"stdout","time":7.611553598,"data":"row                                 1271              7923\n"}
+,{"stream_name":"stdout","time":7.611556508,"data":"source                                 0              2107\n"}
+,{"stream_name":"stdout","time":7.611581788,"data":"source_docs                         5688              7128\n"}
+,{"stream_name":"stdout","time":7.611585548,"data":"unknown                                0             13715\n"}
+,{"stream_name":"stdout","time":7.621574545,"data":"\n"}
+,{"stream_name":"stdout","time":7.621590865,"data":"-- gen_reasoning_raw by label\n"}
+,{"stream_name":"stdout","time":7.6215942850000005,"data":" model                                                                             gemini-3.7-flash  gemini-3.8-flash\n"}
+,{"stream_name":"stdout","time":7.621597335,"data":"gen_reasoning_raw                                                                                                   \n"}
+,{"stream_name":"stdout","time":7.621600315,"data":"                                                                                              6223             19907\n"}
+,{"stream_name":"stdout","time":7.621603635,"data":"about                                                                                            0                17\n"}
+,{"stream_name":"stdout","time":7.621606295,"data":"api_defaults; default thinking; no generationConfig; no system prompt                         3418              3418\n"}
+,{"stream_name":"stdout","time":7.621608325,"data":"calm                                                                                             0                 5\n"}
+,{"stream_name":"stdout","time":7.621610335,"data":"default                                                                                        961              5109\n"}
+,{"stream_name":"stdout","time":7.621612335,"data":"high                                                                                             0               358\n"}
+,{"stream_name":"stdout","time":7.621614325,"data":"host                                                                                             0               176\n"}
+,{"stream_name":"stdout","time":7.621616695,"data":"low                                                                                              0               752\n"}
+,{"stream_name":"stdout","time":7.621619925,"data":"medium                                                                                           0                62\n"}
+,{"stream_name":"stdout","time":7.621623155,"data":"minimal                                                                                          0                68\n"}
+,{"stream_name":"stdout","time":7.621625185,"data":"mt2                                                                                              0                11\n"}
+,{"stream_name":"stdout","time":7.621627205,"data":"none                                                                                             0                69\n"}
+,{"stream_name":"stdout","time":7.621629205,"data":"provider defaults (no reasoning_effort / max_tokens / temperature)                               0                75\n"}
+,{"stream_name":"stdout","time":7.621631185,"data":"provider_default                                                                                 0               247\n"}
+,{"stream_name":"stdout","time":7.621633775,"data":"proxy_default                                                                                    0                36\n"}
+,{"stream_name":"stdout","time":7.621637985,"data":"rlow_t1_cap1024                                                                                  0                 5\n"}
+,{"stream_name":"stdout","time":7.621641615,"data":"t06                                                                                              0                74\n"}
+,{"stream_name":"stdout","time":7.621645015,"data":"think_low                                                                                       25                23\n"}
+,{"stream_name":"stdout","time":7.621658195,"data":"think_off                                                                                       19                23\n"}
+,{"stream_name":"stdout","time":7.621661845,"data":"variant A; max_tokens 2500; reasoning_effort None; temperature default                           0                24\n"}
+,{"stream_name":"stdout","time":7.621665565,"data":"variant B; max_tokens 2500; reasoning_effort None; temperature default                           0                25\n"}
+,{"stream_name":"stdout","time":7.621669325,"data":"variant C; max_tokens 600; reasoning_effort none; temperature default                            0                22\n"}
+,{"stream_name":"stdout","time":7.621672605,"data":"vertex                                                                                           0                38\n"}
+,{"stream_name":"stdout","time":7.621675655,"data":"vertex_medium                                                                                    0               636\n"}
+,{"stream_name":"stdout","time":7.621678815,"data":"{'route': 'Kaggle Benchmarks hosted task run (kaggle benchmarks tasks push/run),                 0                59\n"}
+,{"stream_name":"stdout","time":7.621681925,"data":"{'temperature': 'not sent', 'top_p': 'not sent', 'top_k': 'not sent', 'seed': 'n               266                 0\n"}
+,{"stream_name":"stdout","time":7.621685055,"data":"{'temperature_requested': 0.8, 'temperature_sent': None, 'seed_requested': 42, '                 0                 9\n"}
+,{"stream_name":"stdout","time":7.630982992,"data":"\n"}
+,{"stream_name":"stdout","time":7.630996322,"data":"-- gen_route by label\n"}
+,{"stream_name":"stdout","time":7.630999822,"data":" model                          gemini-3.7-flash  gemini-3.8-flash\n"}
+,{"stream_name":"stdout","time":7.631002812,"data":"gen_route                                                        \n"}
+,{"stream_name":"stdout","time":7.631005772,"data":"                                           2083             18315\n"}
+,{"stream_name":"stdout","time":7.631009132,"data":"Google                                      999                38\n"}
+,{"stream_name":"stdout","time":7.631012162,"data":"Google AI Studio                              0              1169\n"}
+,{"stream_name":"stdout","time":7.631014122,"data":"Google AI Studio (free tier)                  0                72\n"}
+,{"stream_name":"stdout","time":7.6310160719999995,"data":"dify                                          0              1572\n"}
+,{"stream_name":"stdout","time":7.631017992,"data":"google                                      266                 0\n"}
+,{"stream_name":"stdout","time":7.631019902,"data":"google-vertex                                 0                53\n"}
+,{"stream_name":"stdout","time":7.631021812,"data":"google-vertex/global/flex                     0               583\n"}
+,{"stream_name":"stdout","time":7.631023712,"data":"kaggle-benchmarks-model-proxy                 0               322\n"}
+,{"stream_name":"stdout","time":7.631025612,"data":"kaggle-proxy                                  0                 9\n"}
+,{"stream_name":"stdout","time":7.631040282,"data":"kaggle_benchmarks_free                        0                55\n"}
+,{"stream_name":"stdout","time":7.631043772,"data":"kaggle_benchmarks_model_proxy                 0                50\n"}
+,{"stream_name":"stdout","time":7.631047062,"data":"kaggle_proxy                                  0               517\n"}
+,{"stream_name":"stdout","time":7.631050842,"data":"openrouter                                  496               130\n"}
+,{"stream_name":"stdout","time":7.631062412,"data":"proxy                                         0               739\n"}
+,{"stream_name":"stdout","time":7.631065922,"data":"unknown                                       0              3120\n"}
+,{"stream_name":"stdout","time":7.6310691120000005,"data":"vertex                                     3349               763\n"}
+,{"stream_name":"stdout","time":7.631072602,"data":"vertex-ai                                  3418              3418\n"}
+,{"stream_name":"stdout","time":7.631076052,"data":"vertex_gemini                               301               323\n"}
+,{"stream_name":"stdout","time":7.640787349,"data":"\n"}
+,{"stream_name":"stdout","time":7.640801909,"data":"-- gen_served_model by label\n"}
+,{"stream_name":"stdout","time":7.640805259,"data":" model                    gemini-3.7-flash  gemini-3.8-flash\n"}
+,{"stream_name":"stdout","time":7.640808159,"data":"gen_served_model                                           \n"}
+,{"stream_name":"stdout","time":7.640811119,"data":"                                     5960             16999\n"}
+,{"stream_name":"stdout","time":7.640814299,"data":"gemini-3.7-flash                     4689                 0\n"}
+,{"stream_name":"stdout","time":7.640817569,"data":"gemini-3.8-flash                        0              8363\n"}
+,{"stream_name":"stdout","time":7.640821069,"data":"google/gemini-3.7-flash               263                 0\n"}
+,{"stream_name":"stdout","time":7.640823849,"data":"google/gemini-3.8-flash                 0              5886\n"}
+,{"stream_name":"stdout","time":7.650177935,"data":"\n"}
+,{"stream_name":"stdout","time":7.650194755,"data":"-- gen_date by label\n"}
+,{"stream_name":"stdout","time":7.650198266,"data":" model       gemini-3.7-flash  gemini-3.8-flash\n"}
+,{"stream_name":"stdout","time":7.650201395,"data":"gen_date                                      \n"}
+,{"stream_name":"stdout","time":7.650204615,"data":"                        4482             22413\n"}
+,{"stream_name":"stdout","time":7.650207966,"data":"2026-10-16                 0                59\n"}
+,{"stream_name":"stdout","time":7.650210175,"data":"2026-10-17              1005              1086\n"}
+,{"stream_name":"stdout","time":7.650212375,"data":"2026-10-22                 0                43\n"}
+,{"stream_name":"stdout","time":7.650214355,"data":"2026-10-25                 0                47\n"}
+,{"stream_name":"stdout","time":7.650216215,"data":"2026-10-26                 0                21\n"}
+,{"stream_name":"stdout","time":7.650218275,"data":"2026-10-27               370               484\n"}
+,{"stream_name":"stdout","time":7.650220286,"data":"2026-10-28              1637              1868\n"}
+,{"stream_name":"stdout","time":7.650222166,"data":"2026-10-29                 0               117\n"}
+,{"stream_name":"stdout","time":7.650224046,"data":"2026-10-30                 0                 4\n"}
+,{"stream_name":"stdout","time":7.650225935,"data":"2026-10-31                 0               230\n"}
+,{"stream_name":"stdout","time":7.650227815,"data":"2026-11-01                 0               202\n"}
+,{"stream_name":"stdout","time":7.650229726,"data":"2026-11-02                 0               331\n"}
+,{"stream_name":"stdout","time":7.650232806,"data":"2026-11-03                 0               207\n"}
+,{"stream_name":"stdout","time":7.650235875,"data":"2026-11-04                 0                72\n"}
+,{"stream_name":"stdout","time":7.650239306,"data":"2026-11-05                 0                43\n"}
+,{"stream_name":"stdout","time":7.650242295,"data":"2026-11-06                 0                66\n"}
+,{"stream_name":"stdout","time":7.650257206,"data":"2026-11-07                 0                60\n"}
+,{"stream_name":"stdout","time":7.650260835,"data":"2026-11-08                 0                74\n"}
+,{"stream_name":"stdout","time":7.650263915,"data":"2026-11-09                 0                80\n"}
+,{"stream_name":"stdout","time":7.650267155,"data":"2026-11-10                 0                90\n"}
+,{"stream_name":"stdout","time":7.650301526,"data":"2026-11-11                 0               106\n"}
+,{"stream_name":"stdout","time":7.650305226,"data":"2026-11-13                 0                68\n"}
+,{"stream_name":"stdout","time":7.650308236,"data":"2026-11-22                 0                59\n"}
+,{"stream_name":"stdout","time":7.650311176,"data":"2026-11-28              3418              3418\n"}
+,{"stream_name":"stdout","time":7.656437154,"data":"\n"}
+,{"stream_name":"stdout","time":7.656450414,"data":"-- flag_kb_proxy_after_ruling by label\n"}
+,{"stream_name":"stdout","time":7.656453944,"data":" model                       gemini-3.7-flash  gemini-3.8-flash\n"}
+,{"stream_name":"stdout","time":7.656457474,"data":"flag_kb_proxy_after_ruling                                    \n"}
+,{"stream_name":"stdout","time":7.656460664,"data":"False                                  10912             28969\n"}
+,{"stream_name":"stdout","time":7.656463754,"data":"True                                       0              2279\n"}
+,{"stream_name":"stdout","time":7.664328101,"data":"\n"}
+,{"stream_name":"stdout","time":7.664344871,"data":"date column gen_date: parsed 0.36\n"}
+,{"stream_name":"stderr","time":7.664845521,"data":"/kaggle/src/script.py:57: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.\n"}
+,{"stream_name":"stderr","time":7.6648624309999995,"data":"  print(gp.assign(m=gp._d.dt.to_period(\"W\").astype(str)).groupby([\"m\", \"model\"]).size().unstack(fill_value=0).to_string())\n"}
+,{"stream_name":"stdout","time":7.6969039200000005,"data":"model                  gemini-3.7-flash  gemini-3.8-flash\n"}
+,{"stream_name":"stdout","time":7.69693454,"data":"m                                                        \n"}
+,{"stream_name":"stdout","time":7.6969378200000005,"data":"2026-10-12/2026-10-18              1005              1145\n"}
+,{"stream_name":"stdout","time":7.696940811,"data":"2026-10-19/2026-10-25                 0                90\n"}
+,{"stream_name":"stdout","time":7.6969438,"data":"2026-10-26/2026-11-01              2007              2926\n"}
+,{"stream_name":"stdout","time":7.696946891,"data":"2026-11-02/2026-11-08                 0               853\n"}
+,{"stream_name":"stdout","time":7.69694984,"data":"2026-11-09/2026-11-15                 0               344\n"}
+,{"stream_name":"stdout","time":7.696953251,"data":"2026-11-16/2026-11-22                 0                59\n"}
+,{"stream_name":"stdout","time":7.69695608,"data":"2026-11-23/2026-11-29              3418              3418\n"}
+,{"stream_name":"stdout","time":7.69695884,"data":"NaT                                4482             22413\n"}
+,{"stream_name":"stdout","time":7.696962031,"data":"\n"}
+,{"stream_name":"stdout","time":7.696965571,"data":"== 2. host-fitted 3.7-vs-3.8 classifier\n"}
+,{"stream_name":"stdout","time":13.903926901,"data":"host grouped-CV AUC 0.568  acc 0.527\n"}
+,{"stream_name":"stdout","time":62.69914111,"data":"\n"}
+,{"stream_name":"stdout","time":62.69918162,"data":"mean P(3.7 | host model) on pool rows, by label (host OOF reference: true 3.7 0.525, true 3.8 0.503)\n"}
+,{"stream_name":"stdout","time":62.707740333,"data":"                    count      mean       std       min       25%       50%       75%       max\n"}
+,{"stream_name":"stdout","time":62.707773373,"data":"model                                                                                          \n"}
+,{"stream_name":"stdout","time":62.707777703,"data":"gemini-3.7-flash  10912.0  0.508446  0.095123  0.207703  0.440618  0.507600  0.574705  0.825519\n"}
+,{"stream_name":"stdout","time":62.707781013,"data":"gemini-3.8-flash  31248.0  0.498329  0.093351  0.171346  0.432648  0.497125  0.562774  0.858492\n"}
+,{"stream_name":"stdout","time":62.707784323,"data":"\n"}
+,{"stream_name":"stdout","time":62.707787273,"data":"by source and label (sources with \u003e= 50 rows of a label)\n"}
+,{"stream_name":"stdout","time":62.725629199,"data":"                                                                    size                              mean                 \n"}
+,{"stream_name":"stdout","time":62.725660439,"data":"model                                                   gemini-3.7-flash gemini-3.8-flash gemini-3.7-flash gemini-3.8-flash\n"}
+,{"stream_name":"stdout","time":62.72566535,"data":"source_dataset                                                                                                             \n"}
+,{"stream_name":"stdout","time":62.725669159,"data":"abdullah1afify/ntl-generations                                       NaN            826.0              NaN            0.489\n"}
+,{"stream_name":"stdout","time":62.725672659,"data":"abhinavsaipodugu/ntl-proxy-gpt-gemini-passages                       NaN            471.0              NaN            0.495\n"}
+,{"stream_name":"stdout","time":62.72567637,"data":"adisak/name-that-llm-generated-passages-18-models                 2645.0            130.0            0.498            0.482\n"}
+,{"stream_name":"stdout","time":62.725680079,"data":"adurey/ntl-proxy-gen-20261031                                        NaN            391.0              NaN            0.516\n"}
+,{"stream_name":"stdout","time":62.725683159,"data":"alessandrolair/ntl-kaggle-benchmarks-generated-passages              NaN            295.0              NaN            0.483\n"}
+,{"stream_name":"stdout","time":62.725686579,"data":"alperen5252525/ntl-public-passage-pool-v1                            NaN             82.0              NaN            0.505\n"}
+,{"stream_name":"stdout","time":62.725689919,"data":"alperen5252525/ntl-vertex-gemini-proxy-gpt-generations             704.0            763.0            0.511            0.505\n"}
+,{"stream_name":"stdout","time":62.725693419,"data":"aniruduh9/ntl-hard-supplement                                        NaN            107.0              NaN            0.498\n"}
+,{"stream_name":"stdout","time":62.725696879,"data":"arxitekton/ntl-claude-gen-v1                                         NaN            636.0              NaN            0.490\n"}
+,{"stream_name":"stdout","time":62.725708239,"data":"asiralabi/ntl-src                                                    NaN            101.0              NaN            0.502\n"}
+,{"stream_name":"stdout","time":62.725711559,"data":"aswathvanan/ntl-proxy-passages                                       NaN            477.0              NaN            0.497\n"}
+,{"stream_name":"stdout","time":62.72571497,"data":"bingli283/ntl-gen-pilot-v1                                           NaN            151.0              NaN            0.501\n"}
+,{"stream_name":"stdout","time":62.72571845,"data":"c0nn1e/ntl-gemini-37-38-flash-matched-pairs                       3418.0           3418.0            0.504            0.492\n"}
+,{"stream_name":"stdout","time":62.72572273,"data":"chosunghwan/ntl-gemini-new-prompts                                   NaN            463.0              NaN            0.474\n"}
+,{"stream_name":"stdout","time":62.725741999,"data":"coiland1/ntl-newauth-cg                                              NaN           2107.0              NaN            0.539\n"}
+,{"stream_name":"stdout","time":62.725745379,"data":"coltondowning/ntl-panel-completion                                 233.0              NaN            0.534              NaN\n"}
+,{"stream_name":"stdout","time":62.72574863,"data":"darragh1walsh/ntl-kaggle-ai-gen-run-1                                NaN            250.0              NaN            0.466\n"}
+,{"stream_name":"stdout","time":62.725751259,"data":"davidpiln/ntl-vertex-gemini-gen                                   2007.0           2180.0            0.523            0.516\n"}
+,{"stream_name":"stdout","time":62.72575327,"data":"dedruck/ntl-proxy-gen                                                NaN            159.0              NaN            0.494\n"}
+,{"stream_name":"stdout","time":62.725755259,"data":"dhananjayk2609/ntl-panel-gap-passages-kaggle-benchmarks              NaN            326.0              NaN            0.505\n"}
+,{"stream_name":"stdout","time":62.72575727,"data":"dophuchung/ntl-proxy-generations                                     NaN            174.0              NaN            0.525\n"}
+,{"stream_name":"stdout","time":62.725759279,"data":"drjcfmd/ntl-generated-v2                                             NaN            859.0              NaN            0.496\n"}
+,{"stream_name":"stdout","time":62.725761299,"data":"earthmaker/ntl-own-prompt-generations                                NaN             50.0              NaN            0.539\n"}
+,{"stream_name":"stdout","time":62.725763339,"data":"elliotthankinson/ntl-exact-gens-v3                                   NaN            192.0              NaN            0.462\n"}
+,{"stream_name":"stdout","time":62.72576537,"data":"haileycheng/name-that-llm-same-prompt-passages                       NaN             81.0              NaN            0.476\n"}
+,{"stream_name":"stdout","time":62.72576737,"data":"harshitkmr/ntl-google-gen-v1                                         NaN           7371.0              NaN            0.498\n"}
+,{"stream_name":"stdout","time":62.725769459,"data":"illiadolenko/ntl-generated-corpus-v1                                 NaN            194.0              NaN            0.506\n"}
+,{"stream_name":"stdout","time":62.725771459,"data":"jadkutbi/ntl-own-proxy-generations                                   NaN            106.0              NaN            0.501\n"}
+,{"stream_name":"stdout","time":62.72577345,"data":"kenandemirci/ntl-glm-gemini-generations                              NaN             72.0              NaN            0.510\n"}
+,{"stream_name":"stdout","time":62.72577547,"data":"kilupy/ntl-18-model-corpus                                           NaN            230.0              NaN            0.541\n"}
+,{"stream_name":"stdout","time":62.725777779,"data":"kirderf/ntl-proxy-gens                                               NaN            734.0              NaN            0.478\n"}
+,{"stream_name":"stdout","time":62.72577987,"data":"kirderf/ntl-stage1-proxy                                             NaN            799.0              NaN            0.451\n"}
+,{"stream_name":"stdout","time":62.725782719,"data":"lucasboesen/ntl-free-proxy-generations                               NaN            484.0              NaN            0.487\n"}
+,{"stream_name":"stdout","time":62.725786239,"data":"lxdlxdlxd/ntl-synth-generations-v1                                 301.0            323.0            0.514            0.501\n"}
+,{"stream_name":"stdout","time":62.72578967,"data":"markbarney/ntl-matched-passages-five-models-1k                     999.0              NaN            0.527              NaN\n"}
+,{"stream_name":"stdout","time":62.72579823,"data":"mathleteutd/ntl-12-model-proxy-passages                              NaN            192.0              NaN            0.488\n"}
+,{"stream_name":"stdout","time":62.725802219,"data":"michaelsemenoff/ntl-own-extra-v1                                     NaN             61.0              NaN            0.496\n"}
+,{"stream_name":"stdout","time":62.725805599,"data":"michaelsemenoff/ntl-pool-v3                                          NaN             55.0              NaN            0.509\n"}
+,{"stream_name":"stdout","time":62.72580909,"data":"nischaydnk/ntl-topic-synthetic-18llms                                NaN            214.0              NaN            0.474\n"}
+,{"stream_name":"stdout","time":62.725812579,"data":"nuridudak/ntl-130k-clean-passages                                    NaN            171.0              NaN            0.519\n"}
+,{"stream_name":"stdout","time":62.72581569,"data":"pardheev/ntl-proxy-extra-passages                                    NaN            247.0              NaN            0.491\n"}
+,{"stream_name":"stdout","time":62.72581871,"data":"parkjinsu1/ntl-kb-proxy-panels                                       NaN            232.0              NaN            0.491\n"}
+,{"stream_name":"stdout","time":62.72582169,"data":"prvsiyan/ntl-own-prompt-generations-v1                               NaN             59.0              NaN            0.467\n"}
+,{"stream_name":"stdout","time":62.72582473,"data":"prvsiyan/prvsiyans-extended-name-that-llm-dataset                  342.0            245.0            0.477            0.475\n"}
+,{"stream_name":"stdout","time":62.725827659,"data":"simonrba/ntl-pool-extra                                              NaN             82.0              NaN            0.482\n"}
+,{"stream_name":"stdout","time":62.72583065,"data":"trnhip/ntl-api-gen                                                   NaN           1572.0              NaN            0.494\n"}
+,{"stream_name":"stdout","time":62.725834139,"data":"trnhip/ntl-proxy-gen                                                 NaN            269.0              NaN            0.482\n"}
+,{"stream_name":"stdout","time":62.725837219,"data":"vbandaru/ntl-extra-passages-w05                                      NaN            268.0              NaN            0.497\n"}
+,{"stream_name":"stdout","time":62.725840159,"data":"vidhikishorwaghela/ntl-own-proxy-generations                         NaN            159.0              NaN            0.506\n"}
+,{"stream_name":"stdout","time":62.725843159,"data":"willrice/name-that-llm-openrouter-harvest                            NaN           1207.0              NaN            0.501\n"}
+,{"stream_name":"stdout","time":62.72584611,"data":"zbigniewkirchner/ntl-extra-gpt-passages                              NaN            263.0              NaN            0.502\n"}
+,{"stream_name":"stdout","time":62.725849119,"data":"zeminglii/ntl-own-exact-route-generations                          263.0            374.0            0.503            0.497\n"}
+,{"stream_name":"stdout","time":62.72585213,"data":"zitaoxu2002/ntl-proxy-passages-pre-ruling                            NaN             63.0              NaN            0.479\n"}
+,{"stream_name":"stdout","time":62.725855639,"data":"ziyuzhou1207/ntl-zz-proxy-generations                                NaN            331.0              NaN            0.497\n"}
+,{"stream_name":"stdout","time":62.742352035,"data":"\n"}
+,{"stream_name":"stdout","time":62.742385155,"data":"pool AUC of host classifier (3.7 vs 3.8 labels): 0.530\n"}
+,{"stream_name":"stdout","time":62.760337001,"data":"  on/after           rows  15265  AUC 0.536  mean p37: 3.7 0.511  3.8 0.499\n"}
+,{"stream_name":"stdout","time":62.772150316,"data":"  no date            rows  26895  AUC 0.519  mean p37: 3.7 0.505  3.8 0.498\n"}
+,{"stream_name":"stdout","time":62.772738126,"data":"\n"}
+,{"stream_name":"stdout","time":62.772754246,"data":"== 3. reverse: fit on each pool source's 3.7-vs-3.8 rows, test on host rows\n"}
+,{"stream_name":"stderr","time":62.789760442,"data":"/kaggle/src/script.py:98: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":62.789796002,"data":"  sub = sub.groupby(\"model\", group_keys=False).apply(lambda d: d.sample(min(len(d), 3000), random_state=0))\n"}
+,{"stream_name":"stdout","time":72.213352165,"data":"  adisak/name-that-llm-generated-passages-18-models       3.7  2645 / 3.8   130  -\u003e host AUC 0.545\n"}
+,{"stream_name":"stderr","time":72.218166596,"data":"/kaggle/src/script.py:98: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":72.218186316,"data":"  sub = sub.groupby(\"model\", group_keys=False).apply(lambda d: d.sample(min(len(d), 3000), random_state=0))\n"}
+,{"stream_name":"stdout","time":78.02689825,"data":"  alperen5252525/ntl-vertex-gemini-proxy-gpt-generations  3.7   704 / 3.8   763  -\u003e host AUC 0.525\n"}
+,{"stream_name":"stderr","time":78.035631943,"data":"/kaggle/src/script.py:98: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":78.035654013,"data":"  sub = sub.groupby(\"model\", group_keys=False).apply(lambda d: d.sample(min(len(d), 3000), random_state=0))\n"}
+,{"stream_name":"stdout","time":95.458127512,"data":"  c0nn1e/ntl-gemini-37-38-flash-matched-pairs             3.7  3418 / 3.8  3418  -\u003e host AUC 0.626\n"}
+,{"stream_name":"stderr","time":95.464698755,"data":"/kaggle/src/script.py:98: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":95.464728295,"data":"  sub = sub.groupby(\"model\", group_keys=False).apply(lambda d: d.sample(min(len(d), 3000), random_state=0))\n"}
+,{"stream_name":"stdout","time":111.242952911,"data":"  davidpiln/ntl-vertex-gemini-gen                         3.7  2007 / 3.8  2180  -\u003e host AUC 0.568\n"}
+,{"stream_name":"stderr","time":111.250262614,"data":"/kaggle/src/script.py:98: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":111.250321794,"data":"  sub = sub.groupby(\"model\", group_keys=False).apply(lambda d: d.sample(min(len(d), 3000), random_state=0))\n"}
+,{"stream_name":"stdout","time":113.666034905,"data":"  lxdlxdlxd/ntl-synth-generations-v1                      3.7   301 / 3.8   323  -\u003e host AUC 0.567\n"}
+,{"stream_name":"stderr","time":113.671761177,"data":"/kaggle/src/script.py:98: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":113.671783737,"data":"  sub = sub.groupby(\"model\", group_keys=False).apply(lambda d: d.sample(min(len(d), 3000), random_state=0))\n"}
+,{"stream_name":"stdout","time":115.724768612,"data":"  prvsiyan/prvsiyans-extended-name-that-llm-dataset       3.7   342 / 3.8   245  -\u003e host AUC 0.540\n"}
+,{"stream_name":"stderr","time":115.730657315,"data":"/kaggle/src/script.py:98: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":115.730683224,"data":"  sub = sub.groupby(\"model\", group_keys=False).apply(lambda d: d.sample(min(len(d), 3000), random_state=0))\n"}
+,{"stream_name":"stdout","time":117.945214562,"data":"  zeminglii/ntl-own-exact-route-generations               3.7   263 / 3.8   374  -\u003e host AUC 0.511\n"}
+,{"stream_name":"stdout","time":117.95638417,"data":"\n"}
+,{"stream_name":"stdout","time":117.95642339,"data":"extra file found: /kaggle/input/datasets/tongyuexiao/ntl-gemini-flash-37-38-collection\n"}
+,{"stream_name":"stdout","time":117.95642905,"data":"\n"}
+,{"stream_name":"stdout","time":117.95643247,"data":"extra file found: /kaggle/input/datasets/tongyuexiao/ntl-gemini-flash-37-38-collection\n"}
+,{"stream_name":"stderr","time":120.322197545,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":120.322230775,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":120.551585042,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":120.551617702,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":121.961233236,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":122.865969816,"data":"[NbConvertApp] Writing 309202 bytes to __results__.html\n"}
+]
