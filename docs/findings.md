@@ -408,3 +408,12 @@ Public full-stack OOF `tbn12321/ntl-stack-oof` (keys lp, y, folds, ids, labels),
   we have tested offline is flat or negative. For the recap: the public stack has already
   absorbed what 2,699 labelled rows can teach; gains need new information (the labelled
   model's own weights, or more host-style text), not another layer.
+
+## Note from the V3 notebook's own header, relevant to the 0.712 reading (GB, Dec 15)
+- kalidenaiarys V3 states: an earlier revision (D, V2, 0.734) "penalized repeated authors after
+  blending. Its score fell by 0.003", and the penalty is disabled in the 0.738 version. Also: "If
+  the cluster mixes two unrelated prompts, the same rule can force an error."
+- So the author measured the LB cost of a late repeated-author rule at about -0.003 (soft penalty).
+  Our hard final pass is the same idea; -0.003 is the right order for its harm. It does not by
+  itself explain our -0.026, which keeps the run-speed explanation open. SM's margin30 and GB's
+  lco-fb-margin15 (no cell) will show.
