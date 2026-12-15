@@ -32,6 +32,8 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | SM | experiments/sm-gem37 | Is the pool's gemini-3.7 text really 3.8 (GB's routing finding)? Pool metadata by source/date + host-fitted 3.7-vs-3.8 classifier scored on pool rows. CPU, no slot | running |
 
+| AK | experiments/ak-rebase-744 | Rebase onto the newer public 0.743-0.744 notebooks (aikhmelnytskyy 0.744 qwen27b-kimi-paired-atlas-tiebreak; banany338 0.743 small-experiments) + margin edits as our one change. Diff vs the 0.738 source, check runtime and fast path first | started Dec 15; build only, no slot claimed yet (submit decision later) |
+
 ## Submission slots (5/day, reset 00:00 UTC = 6 PM CST)
 | date | slot | who | kernel/version | status |
 |---|---|---|---|---|
