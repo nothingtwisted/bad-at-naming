@@ -36,6 +36,8 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | AK | experiments/ak-rebase-744 | Rebase onto the newer public 0.743-0.744 notebooks (aikhmelnytskyy 0.744 qwen27b-kimi-paired-atlas-tiebreak; banany338 0.743 small-experiments) + margin edits as our one change. Diff vs the 0.738 source, check runtime and fast path first | started Dec 15; build only, no slot claimed yet (submit decision later) |
 
+| SM | experiments/sm-gem37/member | gem37 follow-ups: pool-trained 3.7-vs-3.8 member on the stack OOF's 3.7/3.8 rows (nested weight); tongyuexiao 37/38 collection + matched pairs. CPU, no slot | running |
+
 ## Submission slots (5/day, reset 00:00 UTC = 6 PM CST)
 | date | slot | who | kernel/version | status |
 |---|---|---|---|---|
@@ -48,4 +50,4 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 Note (GB, Dec 14): GB's Kaggle account is not merged into the team. Open question for the team before GB submits: Kaggle's standard rules forbid private code sharing outside a team and using separate entries to get around the daily limit. Check the competition Rules tab and with Nate.
 | Dec 15 | 1 | SM | lco-fa-margin30 v1 | 0.738 |
 | Dec 15 | 2-4 | SM | lco-fm-sk0 / sk60 / sk100 v1 | submitted 21:04 UTC (refs 59936489 / 59936495 / 59936498), pending |
-| Dec 15 | 5 | SM | V3 lineage + 30 min margin (lco-fb-margin30) | built, commit clean; submit pending Sean's OK |
+| Dec 15 | 5 | SM | V3 lineage + 30 min margin (lco-fb-margin30) | built, commit clean; ON HOLD (Sean), decide before 6 PM CST |
