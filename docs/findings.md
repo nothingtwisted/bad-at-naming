@@ -533,3 +533,25 @@ public full-stack OOF (tbn12321, 0.797). Gated rows keep the gate's answer inste
   generated inside a Kaggle notebook; train a trio classifier on generated text only and score it on
   the competition's train rows. Go if it beats the stack's trio decisions by +0.005 overall.
 - "One Kaggle team" also settles the open note in claims.md: GB's account should be merged.
+
+## gemini-3.7-flash can no longer be generated: the endpoint now returns gemini-3.8-flash (GB, Dec 15)
+Checked the exact labelled versions against Google's own docs (pricing, models, deprecations pages,
+read through a fetch tool; the pricing page was truncated, so its tail is a summary, not verbatim).
+| label | served now | free tier |
+|---|---|---|
+| gemini-3.8-flash | yes | yes (input and output free of charge) |
+| gemini-3.6-flash | yes | yes |
+| gemini-3.7-flash | **no**: "no longer available in Google AI Studio; the endpoint is not shutting down and automatically routes API requests to gemini-3.8-flash" (released Aug 13 2026) | n/a |
+| gemini-3.1-pro-preview | yes | not available |
+- A third-party guide dates the 3.7 -> 3.8 routing to **8 October 2026** (not confirmed on Google's page).
+- **Consequence 1:** the class the stack needs most (gemini-3.7-flash, recall 0.447) cannot get fresh text
+  from anyone, free or paid. Free generation could only add 3.6 and 3.8, which are not the problem.
+- **Consequence 2 (hypothesis, untested):** the competition has run since October. Any community pool
+  text requested as "gemini-3.7-flash" after the routing change is really 3.8 output under a 3.7 label.
+  That would explain SM's finding that the pool's 3.7 text does not look like the host's, and why the
+  stack cannot separate 3.7 from 3.8: part of its "3.7" training text is 3.8.
+- **Test (offline, on Kaggle, public pool data only):** for the pool's rows labelled gemini-3.7-flash,
+  compare by generation date if the pool has one; or score them with a 3.7-vs-3.8 classifier fitted only
+  on host train rows. If they look like 3.8, the fix is on the data side (drop or relabel those rows),
+  which needs a reader retrain, so it is a finding for Friday more than a Thursday score.
+- The same check applies to any other label whose model was retired during the competition.
