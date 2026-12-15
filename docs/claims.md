@@ -22,7 +22,7 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | GB | experiments/gb-flash-curve | Run 15: before generating new gemini-3.6/3.8 text on a free tier, does more pool text for the Flash trio help on train's 450 Flash rows (learning curve 300 to 10,000 per model; train + pool)? Offline, no slot, nothing generated | DONE Dec 15: curve still rising at 10k per model (0.400 -> 0.542), all of it 3.6 and 3.8; 3.7 flat near 0.53. Not generating 3.6/3.8 (pool already has 3x that); see findings |
 
-| GB | experiments/gb-edge-guard | Edge guard for the public 0.743 / 0.744 (skip a late stage only when it can no longer finish; no margin). Built from AK's copies and stage map: `lco-744-edge` (1 inserted cell + 4 edits) | BUILT Dec 15, local smoke test passed; not on Kaggle, not submitted; AK to review |
+| GB | experiments/gb-edge-guard | Edge guard for the public 0.743 / 0.744 (skip a late stage only when it can no longer finish; no margin). Built from AK's copies and stage map: `lco-744-edge` (1 inserted cell + 4 edits) | BUILT Dec 15, local smoke test passed; kill check passed on Kaggle (GB, about 21:55 UTC); fork itself not yet run on Kaggle, not submitted; AK to review |
 
 | SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | DONE: public 0.738 (ref 59915256). New base for all forks |
 

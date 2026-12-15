@@ -756,5 +756,8 @@ Built from AK's copies and stage map (thanks). `lco-744-edge` = the 0.744 + one 
   that is slow there still times out. The guard only saves runs where the base finishes.
 - **Not verified:** any scored run; real stage durations; whether Kaggle's 9 h clock starts before
   `NB_T0` (if it starts more than about 14 min earlier, the 15 min reserve is not enough).
+- **Kaggle check passed (GB, Dec 15, about 21:55 UTC):** `kaggle_check_cell.py` run in a Kaggle notebook: stage and its
+  grandchild stopped after 5.0 s with return code -9, the older process survived, 1 process left, ended
+  `EDGE GUARD WORKS ON THIS MACHINE`. The kill works on Kaggle's Linux. Still no scored run of the fork.
 - For AK's review: CLM after a kill reads whatever `out_k.npz` exist; if one GPU's reader finished it may
   apply a partial result (valid file either way). Say if you would rather it always skips.
