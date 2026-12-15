@@ -732,3 +732,29 @@ Char 2-5 TF-IDF + LR, three-way on train's 450 Flash rows (chance 0.333; about +
   stats for readers (`oof__*`) and GLM (`pb_train_*`) only; the Kimi fusion's train stats were not published.
   A replay means running Kimi-K3 on train (~1.25 h GPU by the config's own estimate) plus a fold refit. Not
   started; suggest skipping, since Kimi is all-or-nothing behind its 50-min gate in margin30 anyway.
+
+## Edge guard built on the public 0.744 (GB, Dec 15; `experiments/gb-edge-guard`). Built and tested locally; NOT run on Kaggle, not submitted
+Built from AK's copies and stage map (thanks). `lco-744-edge` = the 0.744 + one inserted cell + four edits.
+- **Mechanism: a watchdog, not a margin.** `edge_begin(stage)` records the kernel's child processes and
+  starts a thread. If the clock reaches the edge (9 h - `EDGE_RESERVE_MIN` = 15 min, the same reserve the
+  tie-break cell uses) while the stage is still running, it kills the processes the stage started
+  (whole subtree, older processes untouched). The stage then takes its **own** failure path, which AK
+  verified keeps the validated `OUT`. A run that is fast enough is untouched.
+- **Start rule:** `edge_open(stage)` refuses to start a stage with less than its minimum useful time left
+  (GLM 40 min: its fixed costs alone are about 33 min by the notebook's constants; Kimi 15; CLM 10; ATLAS 10).
+- **Edits (asserted, one per stage; no module file touched):** GLM [42] raises inside its own `try`, so the
+  `fallback_s10` branch still writes `report.json`; Kimi [49] and ATLAS [57] gate on their existing
+  `USE_*` branch, which leaves the report "disabled"; CLM [51] gets `{"status": "skipped"}`. All four
+  reports that the last cell prints stay defined.
+- **Verified:** built notebook differs from the source by 1 inserted cell + cells [42] [49] [51] [57]
+  (22 lines), all four parse, 15/1/20 sources kept. `smoke_test.py` with real child processes: a
+  stage's process and its grandchild are killed about 4 s after a 4 s edge, an older process survives,
+  a finished stage is untouched, a stale watchdog is replaced. **The `/proc` fallback was not tested**
+  (Windows here); Kaggle has `psutil`, which is the tested path. `kaggle_check_cell.py` is a 20-second
+  check of the kill on Kaggle's Linux, no data or GPU.
+- **What it cannot do (AK's point):** the base ensemble [28] has no cap and writes the first `OUT`. A run
+  that is slow there still times out. The guard only saves runs where the base finishes.
+- **Not verified:** any scored run; real stage durations; whether Kaggle's 9 h clock starts before
+  `NB_T0` (if it starts more than about 14 min earlier, the 15 min reserve is not enough).
+- For AK's review: CLM after a kill reads whatever `out_k.npz` exist; if one GPU's reader finished it may
+  apply a partial result (valid file either way). Say if you would rather it always skips.
