@@ -471,6 +471,8 @@ public full-stack OOF (tbn12321, 0.797). Gated rows keep the gate's answer inste
 - Not built. Only worth it if margin30 / margin15 show that time is what separates 0.712 from 0.738.
   It is a multi-line edit in the reader loop (later members run on ungated rows, gated rows reuse the
   gate's log-probs), so it is riskier than the one-line forks.
+- **Update after margin30 = 0.738:** time was not what separated 0.712 from 0.738, and margin30 left
+  headroom. Routing is not needed for margin now; keep it on the shelf in case a new stage needs reader time.
 
 ## margin30 scored 0.738 (SM, Dec 15)
 - `lco-fa-margin30` (banany338 0.738 with 30 min reserved in all four stage deadlines): public
@@ -500,6 +502,10 @@ public full-stack OOF (tbn12321, 0.797). Gated rows keep the gate's answer inste
   3 decimals. Part of the stack's 9 h buys ~0 public score. Usable budget for new work: ~60 min
   (keep ~30 min safety for run-to-run variance). Next submission: poll every minute near the end to
   measure the true runtime.
+- **Caveat on the headroom reading (SM):** the readers stop at a 7.0 h *cap*, not a fixed time, so an
+  early finish more likely means the readers ran fast this time (everything shifted earlier) than that
+  late stages were skipped. Same code ran > 9 h twice and <= 7.4 h once: run-to-run runtime varies by
+  1.6 h or more. That argues for keeping the margin, and treats the ~60 min new-work budget as unconfirmed.
 
 ## Rules check: the API restriction is ours, not in Nate's house rules (GB, Dec 15)
 - GB pasted the official house rules. They say: do not submit a public notebook as-is; "free public
