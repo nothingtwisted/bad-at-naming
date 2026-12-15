@@ -18,7 +18,7 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | submitted Dec 15 10:56 UTC (ref 59915256), pending |
 
-| AK | experiments/ak-e4-feasibility | E4 feasibility: offline check on the E0 reader OOF of where reader errors cluster, to decide if a small generative LM member could add diversity. No training or submission slot yet | running Dec 15: kernels ak-e4-feasibility (CPU; blend proxies on public prompt-grouped OOF incl. kaushikkaushik honest L24, zhurunda m02 Open-Pool TF-IDF, tbn12321 stack) and ak-e4-timing (T4, 18-label likelihood cost). No public generative-member OOF found |
+| AK | experiments/ak-e4-feasibility | E4 feasibility: offline check on the E0 reader OOF of where reader errors cluster, to decide if a small generative LM member could add diversity. No training or submission slot yet | DONE Dec 15: no-go. ~0.50 different-family proxies add <= +0.005 over readers and 0 after distinct pass or over a stack; 0.6B member costs only ~12 min, fails on accuracy (see findings) |
 
 ## Submission slots (5/day, reset 00:00 UTC = 6 PM CST)
 | date | slot | who | kernel/version | status |

@@ -356,7 +356,12 @@ So we measured proxies, blend weight picked nested (GroupKFold by prompt), on pu
 - **Verdict: no-go on E4 as planned.** A 135M-0.6B generative member scoring 0.46-0.50 would need to be
   far less correlated than any proxy to clear +0.005, and the plan's 0.458 reference is below the proxies.
   A member would need to be reader-strength (~0.65+), i.e. a 4-8B model, which collides with the 9 h limit
-  (see the Dec 14 timeouts). Timing probe `ak-e4-timing` (Qwen3-0.6B, 18-label likelihood on T4) pending.
+  (see the Dec 14 timeouts).
+- Timing (`akennedy1947/ak-e4-timing` v1, Qwen3-0.6B-Base fp16, 18 label-prefixed passes per row, train
+  texts avg 144 tokens): 330-360 ms/row on one T4, so **~11-12 min for 4,000 test rows over 2 T4**
+  (peak 5.7 GiB at bs 16, max_len 256). So a small member is cheap; it fails on accuracy, not runtime.
+  The reader-strength version would scale about with parameters (4-8B: roughly 1.5-3 h over 2 T4, and 8B
+  needs quantising to fit a T4), which the 0.738 stack has no room for.
 
 ## lco-fa-distinct scored 0.712: first score on the board, 0.026 under the reference (GB, Dec 15)
 - GB's Submissions page: `lco-fa-distinct` version 2, status Succeeded, public **0.712**. Same
