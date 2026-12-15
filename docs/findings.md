@@ -494,3 +494,9 @@ public full-stack OOF (tbn12321, 0.797). Gated rows keep the gate's answer inste
   15 min) was saved as version 1 on GB's account on Dec 15; whether the submit went through is unconfirmed.
 - Recap line: forcing the "one author per prompt" rule at the end cost up to 0.026 on test, after being
   worth +0.13 on train. The rule is true; the guessed groups are not good enough to enforce it hard.
+- **Headroom (SM):** the unmodified source ran past 9 h twice; margin30 was done <= 7.4 h after
+  submission (15-min polling, includes any wait). A 30 min deadline cut bought >= 1.6 h, so the
+  optional late stages (GLM coverage, Kimi/CLM/ATLAS gates) were cut or skipped, with no change at
+  3 decimals. Part of the stack's 9 h buys ~0 public score. Usable budget for new work: ~60 min
+  (keep ~30 min safety for run-to-run variance). Next submission: poll every minute near the end to
+  measure the true runtime.
