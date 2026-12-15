@@ -514,3 +514,22 @@ public full-stack OOF (tbn12321, 0.797). Gated rows keep the gate's answer inste
 - Why it matters: every offline add-on test is flat; new host-style text for the weak classes
   (Gemini Flash trio, GPT-5.6 siblings) is the one untested lever with size. Team decision plus one
   question to Nate. Nobody has generated anything.
+
+## Rules check, part 2: the house rule is "no paying"; free tiers are not addressed as banned (GB, Dec 15)
+- GB pasted the rest of the house rules: "Free, public data only: No paying for extra training data,
+  API calls or compute. Free, publicly available data and models are fair game." Also: "Each team
+  will form one Kaggle team ... name must include LCO."
+- So our rule 2 came from this line; "even free tiers" is our own addition. A free tier is not
+  "paying", but "free, publicly available data" suggests anything we generate should be published.
+  One question to Nate settles it. **No generation has been done; rule 2 stands until GB says Nate approved.**
+- Free-tier picture from a web search (aggregator blogs, late 2026, they disagree; verify on provider
+  pages): Google Gemini has a standing free tier (limits shown in AI Studio); Zhipu has free Flash
+  models; OpenAI and Anthropic have none (credits only); Moonshot none; Qwen signup credits.
+  **Not checked: whether the exact labelled versions (gemini-3.6/3.7/3.8-flash) are served free.**
+- Fit: the Gemini Flash trio is the stack's largest error block (27%) and the public pool's gemini-3.7
+  text does not match the host's (SM). Fresh, correctly labelled Flash text is the one lever aimed there.
+  The GPT-5.6 siblings (20% of errors) have no free route.
+- Proposed go/no-go before any build (needs Nate's OK first): about 300 passages per Flash model,
+  generated inside a Kaggle notebook; train a trio classifier on generated text only and score it on
+  the competition's train rows. Go if it beats the stack's trio decisions by +0.005 overall.
+- "One Kaggle team" also settles the open note in claims.md: GB's account should be merged.
