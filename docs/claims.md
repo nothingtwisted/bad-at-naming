@@ -18,11 +18,13 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | GB | experiments/gb-margin | lco-fb-margin15: kalidenaiarys V3 (0.738) with 900 s taken off the four late deadlines (same edits as SM's margin30, other base). Second independent attempt at the floor; early stages (end at 7.0 h) untouched | built Dec 15, verified 4 changed lines; GB will submit it from GB's own Kaggle account (browser import), so it uses no team slot; not submitted yet |
 
-| SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | submitted Dec 15 10:56 UTC (ref 59915256), pending |
+| SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | DONE: public 0.738 (ref 59915256). New base for all forks |
 
 | AK | experiments/ak-e4-feasibility | E4 feasibility: offline check on the E0 reader OOF of where reader errors cluster, to decide if a small generative LM member could add diversity. No training or submission slot yet | DONE Dec 15: no-go. ~0.50 different-family proxies add <= +0.005 over readers and 0 after distinct pass or over a stack; 0.6B member costs only ~12 min, fails on accuracy (see findings) |
 
 | AK | experiments/ak-time-budget | Time budget -> GLM coverage: which stack stages/readers carry little weight (public stack OOF + per-stage runtimes from the 0.738 source), and whether moving their time to GLM coverage (now 30-60% of rows) gains offline while also adding timeout margin. Offline first, no slot | DONE Dec 15: no-go. GLM gain saturates at ~23% coverage (where time binds); 23->32% +0.003, 32->40% 0.000. Side result: margin30 cuts GLM coverage hard (see findings) |
+
+| SM | experiments/sm-routing | Routing: confident rows skip later stages (Sean's idea). Offline only, no slot | DONE Dec 15: ~-0.001 at p>=0.99 (19% rows); time margin source, not accuracy (see findings) |
 
 ## Submission slots (5/day, reset 00:00 UTC = 6 PM CST)
 | date | slot | who | kernel/version | status |
@@ -34,5 +36,5 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 | Dec 14 | 5 | | | free |
 
 Note (GB, Dec 14): GB's Kaggle account is not merged into the team. Open question for the team before GB submits: Kaggle's standard rules forbid private code sharing outside a team and using separate entries to get around the daily limit. Check the competition Rules tab and with Nate.
-| Dec 15 | 1 | SM | lco-fa-margin30 v1 | submitted 10:56 UTC, pending |
+| Dec 15 | 1 | SM | lco-fa-margin30 v1 | 0.738 |
 | Dec 15 | 2-5 | | | free |

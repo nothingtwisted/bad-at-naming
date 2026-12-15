@@ -448,3 +448,33 @@ Kernel `akennedy1947/ak-glm-coverage` v1 (CPU, `experiments/ak-time-budget/glm_c
   Caveat: proxies are weaker than the real pre-GLM logits (prompt DP, Gaussian evidence), so real costs are likely smaller.
 - For the recap: the GLM stage is a targeted fix, not a coverage game. It works because the readers already
   put the GLM/fable confusions at the top of its queue.
+
+## Routing: confident rows can skip later stages for ~-0.001; it buys time margin, not accuracy (SM, Dec 15)
+Kernel `nitramnaes/lco-routing` v1 (CPU, `experiments/sm-routing/routing.py`, log in `output/`). Question (from Sean):
+if a cheap early signal is confident, assign the label and drop the row from expensive later stages.
+Gate = first three stage-1 readers (q14v5/q8v5/ll8v5, honest OOF, 3/2/1 blend, 0.643 alone). Reference =
+public full-stack OOF (tbn12321, 0.797). Gated rows keep the gate's answer instead of the stack's.
+| gate | coverage | gate acc / stack acc on gated | d bal acc [95% prompt bootstrap] |
+|---|---|---|---|
+| p >= 0.90 | 0.34 | 0.913 / 0.937 | -0.008 [-0.013, -0.004] |
+| p >= 0.95 | 0.28 | 0.948 / 0.963 | -0.004 [-0.008, -0.001] |
+| p >= 0.98 | 0.22 | 0.970 / 0.977 | -0.0015 [-0.004, +0.000] |
+| p >= 0.99 | 0.19 | 0.980 / 0.984 | -0.0007 [-0.003, +0.001] |
+- Requiring all three readers to agree, or protecting fable/GLM rows, changes almost nothing at >= 0.98
+  (the confident rows are already non-GLM: fable, gemini-3.7/3.8 and GLM are each ~1-3% gated).
+- Gated rows skew long (40% of >160-word rows vs 14% of <60), so the token (= time) share saved is
+  larger than the 19-22% row share.
+- With AK's GLM coverage result (saturates near 23%): routing cannot raise accuracy through more GLM
+  coverage. **Its use is as the cheap source of time margin** AK points to: skipping ~20% of rows in the
+  later stage-1 members (n14b_clean, q25_14, DeBERTa, embedding experts) costs ~0.001, vs ~0.01 for
+  margin30's cut to the GLM window. Size of the saving is unverified (no per-member timings from a scored run).
+- Not built. Only worth it if margin30 / margin15 show that time is what separates 0.712 from 0.738.
+  It is a multi-line edit in the reader loop (later members run on ungated rows, gated rows reuse the
+  gate's log-probs), so it is riskier than the one-line forks.
+
+## margin30 scored 0.738 (SM, Dec 15)
+- `lco-fa-margin30` (banany338 0.738 with 30 min reserved in all four stage deadlines): public
+  **0.738**, the same as the source, and it finished well inside the limit (submitted 10:56 UTC,
+  done by ~18:20 UTC). The time margin costs nothing measurable at 3 decimals.
+- So the Dec 14 timeouts were runtime fragility, not our Sinkhorn edits. **All future forks start
+  from margin30**, not the raw source.

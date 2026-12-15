@@ -1,0 +1,58 @@
+[{"stream_name":"stdout","time":6.168355408,"data":"n 2699  gate (L24 3/2/1) 0.6428  stack 0.7969  stack-gate agreement 0.711\n"}
+,{"stream_name":"stdout","time":6.168440146,"data":"\n"}
+,{"stream_name":"stdout","time":6.168448259,"data":"rule | thr | coverage | gate acc on gated | stack acc on gated | disagree | d_bacc [95% prompt boot]\n"}
+,{"stream_name":"stdout","time":7.065832852,"data":"conf                   0.80 | 0.449 | 0.8737 | 0.9141 | 0.065 | -0.0182 [-0.0252, -0.0117]\n"}
+,{"stream_name":"stdout","time":8.000899664,"data":"conf                   0.90 | 0.342 | 0.9134 | 0.9372 | 0.043 | -0.0082 [-0.0133, -0.0044]\n"}
+,{"stream_name":"stdout","time":8.888799122,"data":"conf                   0.95 | 0.280 | 0.9484 | 0.9630 | 0.025 | -0.0041 [-0.0078, -0.0011]\n"}
+,{"stream_name":"stdout","time":9.793334578,"data":"conf                   0.98 | 0.223 | 0.9700 | 0.9767 | 0.013 | -0.0015 [-0.0037, +0.0004]\n"}
+,{"stream_name":"stdout","time":10.700572170000001,"data":"conf                   0.99 | 0.187 | 0.9802 | 0.9842 | 0.012 | -0.0007 [-0.0026, +0.0007]\n"}
+,{"stream_name":"stdout","time":11.701145022,"data":"conf+agree3            0.80 | 0.418 | 0.8822 | 0.9150 | 0.058 | -0.0137 [-0.0196, -0.0085]\n"}
+,{"stream_name":"stdout","time":12.631677394,"data":"conf+agree3            0.90 | 0.332 | 0.9173 | 0.9397 | 0.041 | -0.0074 [-0.0115, -0.0033]\n"}
+,{"stream_name":"stdout","time":13.558642448,"data":"conf+agree3            0.95 | 0.275 | 0.9489 | 0.9623 | 0.024 | -0.0037 [-0.0067, -0.0011]\n"}
+,{"stream_name":"stdout","time":14.452315039,"data":"conf+agree3            0.98 | 0.219 | 0.9696 | 0.9764 | 0.014 | -0.0015 [-0.0037, +0.0002]\n"}
+,{"stream_name":"stdout","time":15.380433566,"data":"conf+agree3            0.99 | 0.186 | 0.9800 | 0.9840 | 0.012 | -0.0007 [-0.0028, +0.0007]\n"}
+,{"stream_name":"stdout","time":16.319108239,"data":"conf+agree3+protect    0.80 | 0.378 | 0.8962 | 0.9216 | 0.050 | -0.0096 [-0.0146, -0.0048]\n"}
+,{"stream_name":"stdout","time":17.265168327,"data":"conf+agree3+protect    0.90 | 0.314 | 0.9244 | 0.9421 | 0.038 | -0.0056 [-0.0091, -0.0017]\n"}
+,{"stream_name":"stdout","time":18.173460789,"data":"conf+agree3+protect    0.95 | 0.268 | 0.9488 | 0.9626 | 0.025 | -0.0037 [-0.0067, -0.0007]\n"}
+,{"stream_name":"stdout","time":19.086538279,"data":"conf+agree3+protect    0.98 | 0.219 | 0.9696 | 0.9764 | 0.014 | -0.0015 [-0.0035, +0.0004]\n"}
+,{"stream_name":"stdout","time":19.984560117,"data":"conf+agree3+protect    0.99 | 0.186 | 0.9800 | 0.9840 | 0.012 | -0.0007 [-0.0026, +0.0007]\n"}
+,{"stream_name":"stdout","time":19.984628139,"data":"\n"}
+,{"stream_name":"stdout","time":19.984635029,"data":"per-class coverage, conf+agree3+protect at 0.95 (share of each true class that is gated; gate acc)\n"}
+,{"stream_name":"stdout","time":19.984640304,"data":"  claude-fable-5           gated 0.01  gate acc on gated 0.000\n"}
+,{"stream_name":"stdout","time":19.984697159,"data":"  claude-opus-4-6          gated 0.54  gate acc on gated 0.988\n"}
+,{"stream_name":"stdout","time":19.984900595,"data":"  claude-opus-4-8          gated 0.31  gate acc on gated 0.935\n"}
+,{"stream_name":"stdout","time":19.985032274,"data":"  claude-opus-5            gated 0.57  gate acc on gated 1.000\n"}
+,{"stream_name":"stdout","time":19.985114185,"data":"  claude-sonnet-5          gated 0.45  gate acc on gated 0.970\n"}
+,{"stream_name":"stdout","time":19.985229216,"data":"  gemini-3.1-pro-preview   gated 0.62  gate acc on gated 0.978\n"}
+,{"stream_name":"stdout","time":19.985434025,"data":"  gemini-3.6-flash         gated 0.15  gate acc on gated 0.909\n"}
+,{"stream_name":"stdout","time":19.985487605,"data":"  gemini-3.7-flash         gated 0.01  gate acc on gated 0.500\n"}
+,{"stream_name":"stdout","time":19.985593598,"data":"  gemini-3.8-flash         gated 0.01  gate acc on gated 1.000\n"}
+,{"stream_name":"stdout","time":19.985712029,"data":"  glm-5.3                  gated 0.03  gate acc on gated 0.000\n"}
+,{"stream_name":"stdout","time":19.9858018,"data":"  glm-5.3-flash            gated 0.01  gate acc on gated 0.000\n"}
+,{"stream_name":"stdout","time":19.985957027,"data":"  gpt-5.5                  gated 0.18  gate acc on gated 0.852\n"}
+,{"stream_name":"stdout","time":19.986063714,"data":"  gpt-5.6-luna             gated 0.26  gate acc on gated 0.923\n"}
+,{"stream_name":"stdout","time":19.986175808,"data":"  gpt-5.6-sol              gated 0.13  gate acc on gated 0.684\n"}
+,{"stream_name":"stdout","time":19.986280092,"data":"  gpt-5.6-terra            gated 0.11  gate acc on gated 0.882\n"}
+,{"stream_name":"stdout","time":19.986453768,"data":"  gpt-6-astra              gated 0.67  gate acc on gated 0.990\n"}
+,{"stream_name":"stdout","time":19.98650447,"data":"  kimi-k3                  gated 0.32  gate acc on gated 0.938\n"}
+,{"stream_name":"stdout","time":19.986636153,"data":"  qwen3.8-max              gated 0.45  gate acc on gated 1.000\n"}
+,{"stream_name":"stdout","time":19.986645975,"data":"\n"}
+,{"stream_name":"stdout","time":19.986650815,"data":"coverage by length bucket (same rule)\n"}
+,{"stream_name":"stdout","time":19.986746953,"data":"  0-60 words: rows 555  gated 0.14\n"}
+,{"stream_name":"stdout","time":19.98684324,"data":"  60-160 words: rows 1490  gated 0.26\n"}
+,{"stream_name":"stdout","time":19.986953791,"data":"  160-10000 words: rows 654  gated 0.40\n"}
+,{"stream_name":"stdout","time":19.986960129,"data":"\n"}
+,{"stream_name":"stdout","time":19.986964033,"data":"GLM-mass ordering: share of fable/GLM rows inside the top-x% of rows by gate GLM mass\n"}
+,{"stream_name":"stdout","time":19.990675899,"data":"  cover 0.2: captures 0.869 of fable+GLM rows; stack acc on those 0.768\n"}
+,{"stream_name":"stdout","time":19.990724519,"data":"  cover 0.3: captures 0.982 of fable+GLM rows; stack acc on those 0.755\n"}
+,{"stream_name":"stdout","time":19.990800973,"data":"  cover 0.4: captures 1.000 of fable+GLM rows; stack acc on those 0.783\n"}
+,{"stream_name":"stdout","time":19.990919563,"data":"  cover 0.5: captures 1.000 of fable+GLM rows; stack acc on those 0.783\n"}
+,{"stream_name":"stdout","time":19.991040668,"data":"  cover 0.6: captures 1.000 of fable+GLM rows; stack acc on those 0.783\n"}
+,{"stream_name":"stdout","time":19.991201729,"data":"  cover 0.8: captures 1.000 of fable+GLM rows; stack acc on those 0.781\n"}
+,{"stream_name":"stderr","time":23.265712408,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":23.265752751,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":23.584526867,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":23.584555599,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":25.13474317,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":26.479887478,"data":"[NbConvertApp] Writing 310119 bytes to __results__.html\n"}
+]

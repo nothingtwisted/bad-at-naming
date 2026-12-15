@@ -10,10 +10,11 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | lco-fa-sk60 | browser Quick Save | banany338 (0.738) | `--sinkhorn 0.30 -> 0.60` | offline +0.0038 vs w=0.30 (E0) | Dec 14 21:59 UTC, ref 59888834 | **ERROR: exceeded runtime** (status COMPLETE, blank score) | >9 h |
 | lco-fa-sk100 | 1 (pushed, batch-queued) | banany338 (0.738) | `--sinkhorn 0.30 -> 1.0` | offline +0.0061 vs w=0.30 (E0) | no | | |
 | lco-fa-distinct (GB's own Kaggle account, not nitramnaes) | 2 (browser) | banany338 (0.738) | one added cell: final distinct-label pass before the last `validate_submission(OUT)` | about 0.738, no change (run 11 + SM's scan: test groups small) | Dec 14 about 22:15 UTC | **0.712** (read from GB's Submissions page screenshot Dec 15, status Succeeded; not from the CLI) | under 9 h (finished) |
-| lco-fa-margin30 | 1 (batch commit completed overnight) | banany338 (0.738) | reserve 1800 s in all four stack deadlines (GLM V1 8.8->8.3 h; Kimi, CLM, ATLAS -1800 s) | ~0.735-0.738 if it fits in time | Dec 15 10:56 UTC via CLI, ref 59915256 | pending | |
+| lco-fa-margin30 | 1 (batch commit completed overnight) | banany338 (0.738) | reserve 1800 s in all four stack deadlines (GLM V1 8.8->8.3 h; Kimi, CLM, ATLAS -1800 s) | ~0.735-0.738 if it fits in time | Dec 15 10:56 UTC via CLI, ref 59915256 | **0.738** | finished by ~18:20 UTC (<= 7.4 h incl. any wait) |
 | akennedy1947/ak-e4-feasibility (AK account) | 1 | ours (analysis, CPU) | E4 proxy blend gains on public prompt-grouped OOF; not a submission | n/a | no | | ~1 min |
 | akennedy1947/ak-e4-timing (AK account) | 1 | ours (timing probe, T4) | Qwen3-0.6B 18-label likelihood cost; not a submission | n/a | no | | ~25 min (result: ~11-12 min per 4k test rows on 2 T4) |
 | akennedy1947/ak-glm-coverage (AK account) | 1 | ours (analysis, CPU) | GLM-stage replay on train at coverage 0-100% (time budget -> coverage); not a submission | n/a | no | | CPU, minutes |
+| lco-routing | 1 | ours (analysis, CPU) | routing feasibility on public OOF (L24 gate vs tbn12321 stack); not a submission | n/a | no | | ~1 min |
 
 Notes
 - Forks also set `is_private: true`, `enable_internet: false` (banany338 source had internet on), `machine_shape: NvidiaTeslaT4` (= T4 x2). Not counted as "changes".
