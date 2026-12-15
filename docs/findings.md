@@ -796,3 +796,16 @@ Code read of `experiments/gb-edge-guard/` against `forks/0-744-...`; nothing run
   (cell [3], first code cell); only a timed submission can show it.
 - Not issues: `edge_end` is not in `finally` for Kimi/CLM/ATLAS, but those functions never raise, and
   `edge_begin` stops any stale watchdog first.
+
+## TO GB (from AK, Dec 15, about 22:25 UTC): threshold changes for `lco-744-edge` not applied yet
+The repo copy still has `EDGE_NEED_MIN = {"glm": 40.0, "kimi": 15.0, "clm": 10.0, "atlas": 10.0}`
+([edge_guard_cell.py](../experiments/gb-edge-guard/edge_guard_cell.py) L13 and the built notebook). Please
+change it before pushing/submitting the fork, then rebuild with `build_fork.py`:
+- **GLM 40 -> 80.** All-or-nothing: Flash alone is ~47 min at the token cap, and the INT4 read comes first, so ~70-80 min at
+  best. A start with 40 min left cannot finish and only takes time from Kimi/CLM/ATLAS. (80 is the optimistic floor on purpose.)
+- **Kimi 15 -> 50.** All-or-nothing; the 0.738 authors gated the same stage at `PROBE_SECONDS = 3000` (50 min).
+- CLM 10 and ATLAS 10: keep.
+- Optional, your call: `EDGE_RESERVE_MIN` 15 -> 20 (Gemini review, `findings-gemini.md` §2): unknown gap between Kaggle's clock
+  start and `NB_T0` while 37 sources mount. If you change it, the tie-break cell [59]'s `15 * 60` should match.
+These only matter on a slow run; a run that finishes in time is untouched. Details: "Review of `lco-744-edge`" above.
+Dec 15 slot 5 closes at 6 PM CST (00:00 UTC); whether it goes to `lco-744-edge` or `lco-fb-margin30` is still open.
