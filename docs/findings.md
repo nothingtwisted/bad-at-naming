@@ -761,3 +761,38 @@ Built from AK's copies and stage map (thanks). `lco-744-edge` = the 0.744 + one 
   `EDGE GUARD WORKS ON THIS MACHINE`. The kill works on Kaggle's Linux. Still no scored run of the fork.
 - For AK's review: CLM after a kill reads whatever `out_k.npz` exist; if one GPU's reader finished it may
   apply a partial result (valid file either way). Say if you would rather it always skips.
+
+## Review of `lco-744-edge` (AK, Dec 15): approve, with two threshold changes
+Code read of `experiments/gb-edge-guard/` against `forks/0-744-...`; nothing run by AK.
+- **Structure verified:** built notebook = source + 1 inserted cell (byte-identical to `edge_guard_cell.py`) + exactly
+  4 edited cells (GLM [42], Kimi [49], CLM [51], ATLAS [57]); all parse; metadata differs only in id, title,
+  code file and `is_private: true`; all sources kept.
+- **Failure path after a kill, per stage (all keep a valid `OUT`):** GLM: `check=True` raises inside its `try`,
+  `fallback_s10`, report written. Kimi: `check=True` raises, caught by `kimi_apply.run`'s `except Exception`,
+  status `skipped`. ATLAS: worker exit != 0 -> `RuntimeError`, caught, `finally` cleans up the other worker.
+  CLM: see below. Downstream after a skip is fine: CLM falls back to the stack's logits when V1 is not
+  `applied`; Kimi without V1's reference cache raises inside its own `try`.
+- **No escaping processes:** no late stage detaches its children (no double fork, `nohup`, `&`). The only
+  `start_new_session` launches are the base GSQ (L3602, already in the watchdog's `before` set) and the
+  tie-break (starts later). Kill order (highest pid first, rescanned every second) covers children of a dying parent.
+- **CLM partial result (GB's question): keep as is.** Workers write `out_k.npz` atomically (`.tmp.npz` +
+  `os.replace`) at the end, and stale outputs are deleted before start, so a killed worker leaves no file.
+  A partial result is one GPU's complete subset of rows, each with a normal CLM vote, and the 25%
+  changed-share check still applies. That is a smaller CLM, not a half-finished one.
+- **Change 1, GLM `EDGE_NEED_MIN` 40 -> about 80 min.** GLM V1 is all-or-nothing (it reads INT4, then Flash, in
+  sequence, `paired_read` L6724-6737, and only replaces `OUT` at the end) and its coverage is fixed in the 0.744
+  (`--max-cover 0.40`, `TOKEN_LIMIT` 184k). By the notebook's own constants Flash alone is ~47 min at the cap
+  (638 s + 0.01172 s x 184k) and the INT4 read comes before it (~82 min with the `glm53` constants), so about
+  2.1 h in total and about 70-80 min at the most optimistic. Started with 40 min left it cannot finish and only
+  eats the time Kimi/CLM/ATLAS could use. Use the **optimistic lower bound, not the expected time**: GLM is
+  worth far more than the rest (forum +0.026), so any real chance of finishing is worth taking.
+- **Change 2, Kimi 15 -> 50 min.** Also all-or-nothing (one worker, result at the end). The 0.738 authors gated
+  the same stage at `PROBE_SECONDS = 3000` (50 min) before their deadline; the 0.743 dropped the gate. 15 min
+  is not enough to stream a Kimi-K3 INT3 pass, so a 15-50 min start is a sure kill that costs CLM and ATLAS.
+- CLM 10 and ATLAS 10: no constants to check against; fine as a floor.
+- **Post-edge time:** after a kill the stage returns within seconds (the watchdog stops at `edge_end`); then [58]
+  declines the tie-break (< 10 min), [59] has nothing to wait for, [60] part 3 and [62] are CPU-only. The
+  15 min reserve covers this. The one unknown is still the gap between Kaggle's clock start and `NB_T0`
+  (cell [3], first code cell); only a timed submission can show it.
+- Not issues: `edge_end` is not in `finally` for Kimi/CLM/ATLAS, but those functions never raise, and
+  `edge_begin` stops any stale watchdog first.
