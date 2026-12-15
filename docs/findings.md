@@ -617,3 +617,21 @@ CPU kernel, `experiments/sm-gem37/gem37.py`, log in `output/`. Open Pool v22 has
   (3) Cheap follow-up: a 3.7-vs-3.8 member trained on c0nn1e (+ davidpiln) added to the stack's trio rows on
   the stack OOF (as GB run 13 B). Expect small: 0.63 AUC surface member vs the stack's 3.7 recall 0.447.
 - `tongyuexiao/ntl-gemini-flash-37-38-collection` (9.6k rows, not in the pool) is attached but not yet analysed.
+
+## The public 0.743 / 0.744 has no wall-clock guards; margin30 does not port (AK, Dec 15; `experiments/ak-rebase-744`)
+Code read only (no runs). Reference copies in `forks/0-743-qwen3-8-27b-kimi-paired-atlas`,
+`forks/name-that-llm-0-743-small-experiments-explained`, `forks/0-744-qwen27b-kimi-paired-atlas-tiebreak-lora24-cl`.
+- **Lineage:** 0.743 = lightningv08 V65 (kozykappa V51 0.741 + Kimi margin handed to ATLAS + Qwen3.8-27B GSQ3
+  reader). banany338's "0.743 small experiments" V7 is the same code cell for cell (code diff empty).
+  0.744 = that 0.743 + aikhmelnytskyy's sibling tie-break (LoRA24 + cl5, extra datasets merged-part-01/02),
+  which runs **at the end for up to 30 min, until 8 h 45 min**. +0.001 over 0.743, inside the authors' own
+  quoted ±0.002 run-to-run noise.
+- **Timing:** the 0.738 caps every stage by wall clock (readers `RUN_LIMIT_S` 7.0 h, GSQ timeout, GLM
+  `remaining()` budgets, kill timers on Kimi/CLM/ATLAS); 25 `timeout` sites. The 0.743 has **0**: no
+  `RUN_LIMIT_S`, no deadlines; `kimi_apply.run` / `duel_apply.run` take a start time and never use it. Only
+  fixed work caps remain (GLM `--max-cover 0.30`, was 0.40; `TOKEN_LIMIT`). The four margin30 edit sites do not exist.
+- **So:** a slow scored rerun of the 0.743 does not degrade, it times out (blank score, slot burned). Our
+  Dec 14 runs of the guarded 0.738 still ran past 9 h twice. A rebase needs a new guard of our own (e.g. skip
+  each late stage when `time.time() - NB_T0` passes a limit; the stages already keep the last validated file),
+  not the margin30 edits. The 0.744 add-on spends exactly the tail a guard would protect.
+- Open: the 0.743's real scored runtime (no logs public; the commit run is the fast path).
