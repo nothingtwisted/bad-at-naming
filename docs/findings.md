@@ -478,3 +478,19 @@ public full-stack OOF (tbn12321, 0.797). Gated rows keep the gate's answer inste
   done by ~18:20 UTC). The time margin costs nothing measurable at 3 decimals.
 - So the Dec 14 timeouts were runtime fragility, not our Sinkhorn edits. **All future forks start
   from margin30**, not the raw source.
+
+## Reading of the 0.712 now that margin30 scored 0.738 (GB, Dec 15)
+- Same banany338 base: no cell + 30 min margin = **0.738** (SM); final distinct-label cell + no margin = **0.712** (GB).
+  Two differences, so still not a clean pair, but the fork itself clearly reproduces 0.738.
+- **Leading suspect is now the cell.** The "slow run loses a little coverage" story is weakened:
+  margin30 gave up 30 min of the late stages and lost nothing at 3 decimals, and AK's replay puts
+  a 15-30 min GLM cut at -0.004 to -0.011, not -0.026.
+- **The alternative that still fits:** a whole stage dropped in the no-margin run. The forum puts the
+  GLM stage at +0.026 on the LB, which is exactly the gap, and `paired_read` falls back when too
+  little time remains. Both of SM's no-margin runs timed out, so GB's finished at the edge.
+- Against the cell being the whole gap: the V3 author measured a soft repeated-author penalty at -0.003.
+  For -0.026 the hard pass must have wrongly changed about 3-4% of rows net, which needs large impure test groups.
+- Not worth a slot to separate: the cell is dropped either way. `lco-fb-margin15` (V3 base, no cell,
+  15 min) was saved as version 1 on GB's account on Dec 15; whether the submit went through is unconfirmed.
+- Recap line: forcing the "one author per prompt" rule at the end cost up to 0.026 on test, after being
+  worth +0.13 on train. The rule is true; the guessed groups are not good enough to enforce it hard.
