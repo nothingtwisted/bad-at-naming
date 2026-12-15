@@ -13,6 +13,7 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | lco-fa-margin30 | 1 (batch commit completed overnight) | banany338 (0.738) | reserve 1800 s in all four stack deadlines (GLM V1 8.8->8.3 h; Kimi, CLM, ATLAS -1800 s) | ~0.735-0.738 if it fits in time | Dec 15 10:56 UTC via CLI, ref 59915256 | pending | |
 | akennedy1947/ak-e4-feasibility (AK account) | 1 | ours (analysis, CPU) | E4 proxy blend gains on public prompt-grouped OOF; not a submission | n/a | no | | ~1 min |
 | akennedy1947/ak-e4-timing (AK account) | 1 | ours (timing probe, T4) | Qwen3-0.6B 18-label likelihood cost; not a submission | n/a | no | | ~25 min (result: ~11-12 min per 4k test rows on 2 T4) |
+| akennedy1947/ak-glm-coverage (AK account) | 1 | ours (analysis, CPU) | GLM-stage replay on train at coverage 0-100% (time budget -> coverage); not a submission | n/a | no | | CPU, minutes |
 
 Notes
 - Forks also set `is_private: true`, `enable_internet: false` (banany338 source had internet on), `machine_shape: NvidiaTeslaT4` (= T4 x2). Not counted as "changes".

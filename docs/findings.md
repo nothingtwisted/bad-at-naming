@@ -417,3 +417,34 @@ Public full-stack OOF `tbn12321/ntl-stack-oof` (keys lp, y, folds, ids, labels),
   Our hard final pass is the same idea; -0.003 is the right order for its harm. It does not by
   itself explain our -0.026, which keeps the run-speed explanation open. SM's margin30 and GB's
   lco-fb-margin15 (no cell) will show.
+
+## Time budget -> GLM coverage: GLM saturates near 23% coverage, more time buys nothing (AK, Dec 15)
+Kernel `akennedy1947/ak-glm-coverage` v1 (CPU, `experiments/ak-time-budget/glm_cov.py`, log in `output/`).
+- **Mechanics (code read of the banany338 0.738 fork):** the GLM stage (INT4 GLM-5.3 + IQ3 Flash, PB115
+  features) scores rows in order of GLM-pair mass and stops at the first of: 40% ceiling (`--max-cover 0.40`),
+  `TOKEN_LIMIT = 184_000` token positions (~32% of 4k rows), or time. The window is 7.0 h -> 8.8 h; with the
+  fork's own Flash cost model (870 s + 0.0141 s/token, x1.25) plus `STREAM_PLAN` 1450 s, `GPT_RESERVE` 960 s,
+  time binds first at about **23%**, if the readers use their full 7.0 h (unverified: no scored-run logs).
+- **Replay:** the fork's own blend (`predict_pb115` on `pb_train_int4_d9.parquet`, prompt-grouped 5-fold;
+  `compute_hybrid_delta` W 1.5, alpha 0.55, plus the 30-40% ramp) applied to pre-GLM proxies on train.
+  GLM member alone 0.259 (glm-pair recall 0.72).
+  | base (alone) | 10% | 15% | 20% | 23% | 32% | 40% | 60% |
+  |---|---|---|---|---|---|---|---|
+  | q38r4 (0.669) | 0.702 | 0.714 | 0.720 | 0.723 | 0.723 | 0.724 | 0.724 |
+  | readers (0.679) | 0.714 | 0.724 | 0.728 | 0.731 | 0.730 | 0.730 | 0.731 |
+  | readers+native (0.701) | 0.730 | 0.737 | 0.741 | 0.741 | 0.744 | 0.744 | 0.745 |
+- **The first 23% carries the whole gain (+0.041 to +0.054).** By 23% the queue already holds 90-95% of all
+  true fable/GLM rows; beyond it the GLM stage only reads rows it cannot change. Readers+native,
+  prompt bootstrap: 23 -> 32% **+0.0026 [+0.000, +0.005]**, 32 -> 40% -0.0004, 40 -> 60% +0.0015 [-0.002, +0.005].
+  Test-like draws (2-3 per prompt): 23 -> 32% between -0.0003 and +0.0021. Below the +0.005 bar.
+- **Verdict: no-go on buying GLM coverage with time.** Nothing to build.
+- **Flip side, relevant to the margin forks:** the stage is cheap to trim near 23% but steep below 15%.
+  Cutting 23% -> 20% saves ~6 min for -0.001; -> 15% saves ~14 min for -0.004; -> 10% saves ~24 min for
+  -0.011 (readers+native; -0.021 on q38r4). `lco-fa-margin30` takes all 30 min of its GLM cut
+  (V1 8.8 -> 8.3 h) from this window: by the cost model that is below 10% coverage, and `paired_read`
+  raises (falls back to the IQ3 route) when less than 3450 s remain. So **margin30 could land ~0.01 low even if
+  it finishes**, while margin15 should cost about 0.003-0.004. Margin is cheaper taken from the readers'
+  7.0 h limit (`RUN_LIMIT_S`) or GLM V1's late end than from GLM's start, if a later fork needs it.
+  Caveat: proxies are weaker than the real pre-GLM logits (prompt DP, Gaussian evidence), so real costs are likely smaller.
+- For the recap: the GLM stage is a targeted fix, not a coverage game. It works because the readers already
+  put the GLM/fable confusions at the top of its queue.

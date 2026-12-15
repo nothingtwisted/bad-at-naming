@@ -1,0 +1,111 @@
+[{"stream_name":"stdout","time":6.902619606,"data":"train (2699, 4) prompts 150\n"}
+,{"stream_name":"stderr","time":29.107774167,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":29.107824517,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":37.615445699,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":37.615483829,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":45.951032957,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":45.951066987,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":55.796643555,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":55.796732204,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":64.158859959,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":64.158895259,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":72.400722233,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":72.400790283,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":83.503373885,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":83.503413845,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":91.676881821,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":91.676945261,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":100.098167468,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":100.098205028,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":109.227972141,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":109.228042671,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":117.644394458,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":117.644429088,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":125.941962104,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":125.941993504,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":137.82690761,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":137.82698626,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":146.17886291,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":146.178903039,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":154.603914998,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names\n"}
+,{"stream_name":"stderr","time":154.603979937,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":154.650282443,"data":"GLM member alone (OOF): bal acc 0.2594; glm-pair recall 0.723\n"}
+,{"stream_name":"stdout","time":155.383026958,"data":"base q38r4: bal acc 0.6691\n"}
+,{"stream_name":"stdout","time":155.383892448,"data":"base readers: bal acc 0.6794\n"}
+,{"stream_name":"stdout","time":155.384694748,"data":"base readers+native: bal acc 0.7006\n"}
+,{"stream_name":"stdout","time":155.384731088,"data":"\n"}
+,{"stream_name":"stdout","time":155.384736968,"data":"== 1. coverage sweep (full train, all rows)\n"}
+,{"stream_name":"stdout","time":155.384741248,"data":"\n"}
+,{"stream_name":"stdout","time":155.384745248,"data":"-- base q38r4\n"}
+,{"stream_name":"stdout","time":155.384749878,"data":" cov   bal_acc  gain   fable  glm53  glmfl  changed  glm+fable_rows_in_queue  est_GLM_stage_s  token_pos(4k)\n"}
+,{"stream_name":"stdout","time":155.388759228,"data":" 0.00  0.6691  +0.0000  0.463  0.333  0.393   0.000   0.000                       2682                 0\n"}
+,{"stream_name":"stdout","time":155.582862111,"data":" 0.10  0.7021  +0.0330  0.544  0.567  0.640   0.048   0.503                       3980             62478\n"}
+,{"stream_name":"stdout","time":155.774882773,"data":" 0.15  0.7139  +0.0448  0.523  0.693  0.733   0.069   0.702                       4496             86153\n"}
+,{"stream_name":"stdout","time":155.967898966,"data":" 0.20  0.7202  +0.0511  0.537  0.753  0.793   0.082   0.853                       5047            111773\n"}
+,{"stream_name":"stdout","time":156.169396719,"data":" 0.23  0.7228  +0.0537  0.530  0.773  0.813   0.086   0.902                       5378            127222\n"}
+,{"stream_name":"stdout","time":156.369374862,"data":" 0.26  0.7232  +0.0541  0.530  0.787  0.813   0.090   0.944                       5721            143302\n"}
+,{"stream_name":"stdout","time":156.566773165,"data":" 0.29  0.7235  +0.0545  0.530  0.800  0.813   0.092   0.960                       6101            161507\n"}
+,{"stream_name":"stdout","time":156.770271599,"data":" 0.32  0.7228  +0.0537  0.530  0.800  0.813   0.094   0.973                       6443            177568\n"}
+,{"stream_name":"stdout","time":156.967500312,"data":" 0.36  0.7232  +0.0541  0.530  0.800  0.813   0.097   0.978                       6908            199423\n"}
+,{"stream_name":"stdout","time":157.166315845,"data":" 0.40  0.7235  +0.0545  0.530  0.800  0.813   0.099   0.982                       7390            222305\n"}
+,{"stream_name":"stdout","time":157.406525173,"data":" 0.50  0.7246  +0.0556  0.530  0.800  0.813   0.104   0.991                       8632            281562\n"}
+,{"stream_name":"stdout","time":157.611602187,"data":" 0.60  0.7243  +0.0552  0.530  0.800  0.813   0.109   0.993                       9897            342125\n"}
+,{"stream_name":"stdout","time":157.806032929,"data":" 0.80  0.7265  +0.0574  0.530  0.800  0.813   0.117   0.996                      12465            465460\n"}
+,{"stream_name":"stdout","time":157.998918171,"data":" 1.00  0.7272  +0.0582  0.530  0.800  0.813   0.121   1.000                      15061            590316\n"}
+,{"stream_name":"stdout","time":157.998951031,"data":"\n"}
+,{"stream_name":"stdout","time":157.998955442,"data":"-- base readers\n"}
+,{"stream_name":"stdout","time":157.998959051,"data":" cov   bal_acc  gain   fable  glm53  glmfl  changed  glm+fable_rows_in_queue  est_GLM_stage_s  token_pos(4k)\n"}
+,{"stream_name":"stdout","time":158.000949302,"data":" 0.00  0.6794  +0.0000  0.456  0.367  0.420   0.000   0.000                       2682                 0\n"}
+,{"stream_name":"stdout","time":158.205957886,"data":" 0.10  0.7135  +0.0341  0.550  0.607  0.667   0.049   0.506                       3977             62282\n"}
+,{"stream_name":"stdout","time":158.406548659,"data":" 0.15  0.7243  +0.0448  0.537  0.713  0.753   0.076   0.702                       4519             87406\n"}
+,{"stream_name":"stdout","time":158.600221971,"data":" 0.20  0.7280  +0.0485  0.510  0.753  0.820   0.090   0.862                       5052            112053\n"}
+,{"stream_name":"stdout","time":158.799487734,"data":" 0.23  0.7309  +0.0515  0.510  0.807  0.833   0.096   0.940                       5404            128694\n"}
+,{"stream_name":"stdout","time":159.016931469,"data":" 0.26  0.7302  +0.0508  0.510  0.827  0.833   0.100   0.971                       5754            145156\n"}
+,{"stream_name":"stdout","time":159.226989444,"data":" 0.29  0.7302  +0.0508  0.510  0.827  0.833   0.102   0.980                       6099            161392\n"}
+,{"stream_name":"stdout","time":159.426547167,"data":" 0.32  0.7298  +0.0504  0.510  0.840  0.833   0.104   0.993                       6420            176227\n"}
+,{"stream_name":"stdout","time":159.62140521,"data":" 0.36  0.7298  +0.0504  0.510  0.840  0.833   0.108   1.000                       6856            196474\n"}
+,{"stream_name":"stdout","time":159.820169853,"data":" 0.40  0.7302  +0.0508  0.510  0.840  0.833   0.109   1.000                       7325            218610\n"}
+,{"stream_name":"stdout","time":160.026642447,"data":" 0.50  0.7313  +0.0519  0.510  0.840  0.833   0.115   1.000                       8456            271569\n"}
+,{"stream_name":"stdout","time":160.240585871,"data":" 0.60  0.7309  +0.0515  0.510  0.840  0.833   0.122   1.000                       9642            327670\n"}
+,{"stream_name":"stdout","time":160.441778165,"data":" 0.80  0.7335  +0.0541  0.510  0.840  0.833   0.130   1.000                      12128            446330\n"}
+,{"stream_name":"stdout","time":160.636044598,"data":" 1.00  0.7320  +0.0526  0.510  0.840  0.833   0.135   1.000                      15061            590316\n"}
+,{"stream_name":"stdout","time":160.636075698,"data":"\n"}
+,{"stream_name":"stdout","time":160.636078847,"data":"-- base readers+native\n"}
+,{"stream_name":"stdout","time":160.636081267,"data":" cov   bal_acc  gain   fable  glm53  glmfl  changed  glm+fable_rows_in_queue  est_GLM_stage_s  token_pos(4k)\n"}
+,{"stream_name":"stdout","time":160.638331018,"data":" 0.00  0.7006  +0.0000  0.510  0.353  0.473   0.000   0.000                       2682                 0\n"}
+,{"stream_name":"stdout","time":160.82770923,"data":" 0.10  0.7298  +0.0293  0.550  0.580  0.700   0.046   0.517                       3983             62651\n"}
+,{"stream_name":"stdout","time":161.022723252,"data":" 0.15  0.7372  +0.0367  0.530  0.713  0.740   0.073   0.710                       4544             88858\n"}
+,{"stream_name":"stdout","time":161.222544726,"data":" 0.20  0.7406  +0.0400  0.503  0.767  0.813   0.087   0.873                       5049            111917\n"}
+,{"stream_name":"stdout","time":161.417386098,"data":" 0.23  0.7413  +0.0407  0.497  0.813  0.827   0.095   0.947                       5404            128662\n"}
+,{"stream_name":"stdout","time":161.611771301,"data":" 0.26  0.7424  +0.0418  0.497  0.827  0.827   0.099   0.976                       5752            145048\n"}
+,{"stream_name":"stdout","time":161.800712723,"data":" 0.29  0.7431  +0.0426  0.497  0.827  0.827   0.100   0.991                       6078            160191\n"}
+,{"stream_name":"stdout","time":162.007477117,"data":" 0.32  0.7439  +0.0433  0.497  0.840  0.827   0.103   0.998                       6414            175918\n"}
+,{"stream_name":"stdout","time":162.251081355,"data":" 0.36  0.7439  +0.0433  0.497  0.840  0.827   0.104   1.000                       6894            198665\n"}
+,{"stream_name":"stdout","time":162.46274966,"data":" 0.40  0.7435  +0.0430  0.497  0.840  0.827   0.105   1.000                       7331            218986\n"}
+,{"stream_name":"stdout","time":162.658113962,"data":" 0.50  0.7443  +0.0437  0.497  0.840  0.827   0.112   1.000                       8449            271189\n"}
+,{"stream_name":"stdout","time":162.854935875,"data":" 0.60  0.7450  +0.0444  0.497  0.840  0.827   0.117   1.000                       9660            328680\n"}
+,{"stream_name":"stdout","time":163.065512569,"data":" 0.80  0.7435  +0.0430  0.497  0.840  0.827   0.126   1.000                      12160            448139\n"}
+,{"stream_name":"stdout","time":163.261835422,"data":" 1.00  0.7439  +0.0433  0.497  0.840  0.827   0.130   1.000                      15061            590316\n"}
+,{"stream_name":"stdout","time":163.261872382,"data":"\n"}
+,{"stream_name":"stdout","time":163.261877352,"data":"== 2. increments with prompt bootstrap (1000 draws), readers+native base if present\n"}
+,{"stream_name":"stdout","time":165.488378311,"data":" readers+native: cov 0.23 -\u003e 0.29: +0.0019  95% [-0.0004, +0.0041]\n"}
+,{"stream_name":"stdout","time":166.655861196,"data":" readers+native: cov 0.23 -\u003e 0.32: +0.0026  95% [+0.0000, +0.0052]\n"}
+,{"stream_name":"stdout","time":167.889789699,"data":" readers+native: cov 0.23 -\u003e 0.40: +0.0022  95% [-0.0007, +0.0056]\n"}
+,{"stream_name":"stdout","time":169.080494397,"data":" readers+native: cov 0.29 -\u003e 0.40: +0.0004  95% [-0.0019, +0.0026]\n"}
+,{"stream_name":"stdout","time":170.291417628,"data":" readers+native: cov 0.32 -\u003e 0.40: -0.0004  95% [-0.0019, +0.0007]\n"}
+,{"stream_name":"stdout","time":171.461777314,"data":" readers+native: cov 0.40 -\u003e 0.60: +0.0015  95% [-0.0019, +0.0048]\n"}
+,{"stream_name":"stdout","time":172.72527328,"data":" readers+native: cov 0.00 -\u003e 0.23: +0.0407  95% [+0.0322, +0.0489]\n"}
+,{"stream_name":"stdout","time":172.725312661,"data":"\n"}
+,{"stream_name":"stdout","time":172.725316731,"data":"== 3. test-like draws (2-3 answers per prompt, coverage by rank inside the draw), 200 draws\n"}
+,{"stream_name":"stdout","time":208.82591497,"data":" q38r4: 0.00:0.6703  0.23:0.7221  0.29:0.7228  0.32:0.7226  0.40:0.7235  0.60:0.7243   (0.23-\u003e0.32 +0.0006, 0.23-\u003e0.40 +0.0015)\n"}
+,{"stream_name":"stdout","time":244.742878749,"data":" readers: 0.00:0.6801  0.23:0.7315  0.29:0.7317  0.32:0.7312  0.40:0.7310  0.60:0.7323   (0.23-\u003e0.32 -0.0003, 0.23-\u003e0.40 -0.0005)\n"}
+,{"stream_name":"stdout","time":280.422130311,"data":" readers+native: 0.00:0.6999  0.23:0.7403  0.29:0.7419  0.32:0.7424  0.40:0.7425  0.60:0.7434   (0.23-\u003e0.32 +0.0021, 0.23-\u003e0.40 +0.0021)\n"}
+,{"stream_name":"stdout","time":280.428637111,"data":"\n"}
+,{"stream_name":"stdout","time":280.428661392,"data":"wrote glm_cov_sweep.csv (aggregates only)\n"}
+,{"stream_name":"stderr","time":283.400449075,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":283.400500155,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":283.745765972,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":283.745793503,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":284.672727648,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":285.979169325,"data":"[NbConvertApp] Writing 343748 bytes to __results__.html\n"}
+]
