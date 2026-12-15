@@ -14,7 +14,7 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | SM | experiments/sm-cousin-lik, sm-cousin-eval | Cousin likelihood (gpt-oss, Gemma 4) | DONE: no-go. gpt-oss +0.000, Gemma +0.003 offline at 40-70 min runtime; not submitting (see findings) |
 
-| GB | experiments/gb-stack-oof | Run 13: on the public full-stack OOF (tbn12321/ntl-stack-oof, 0.797), does a train-fitted layer add anything, over all labels and inside the Gemini Flash trio. Offline only, no slot | cell written Dec 15, output pending |
+| GB | experiments/gb-stack-oof | Run 13: on the public full-stack OOF (tbn12321/ntl-stack-oof, 0.797), does a train-fitted layer add anything, over all labels and inside the Gemini Flash trio. Offline only, no slot | DONE: no-go. All-label layer -0.009 to -0.027; Gemini Flash relabel +0.001 / -0.001 (see findings) |
 
 | SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | submitted Dec 15 10:56 UTC (ref 59915256), pending |
 

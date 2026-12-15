@@ -389,3 +389,22 @@ So we measured proxies, blend weight picked nested (GroupKFold by prompt), on pu
 - For the recap: the constraint worth +0.13 on train (18 per prompt) is worth nothing, or less,
   on test. And a fork of a public 0.738 notebook is not a guaranteed 0.738.
 - Open: GB's account is still not merged, so this score is not on the team's row.
+
+## Run 13: a train-fitted layer on the full stack adds nothing (GB, Dec 15; `experiments/gb-stack-oof`)
+Public full-stack OOF `tbn12321/ntl-stack-oof` (keys lp, y, folds, ids, labels), 0.7969 on train
+(reproduces AK). Grouped 5-fold by prompt, 3 repeats. Go bar was +0.005 in all repeats.
+- **A. Logistic layer over all 18 labels** (18 stack log-probs + log length): C=0.03 -0.027,
+  C=0.3 -0.009, C=3 -0.016. Negative in all nine repeats. SM's +0.027 on the stage-1 readers
+  does not carry to the stack: the stack is already fitted to host-style text, and a layer
+  refitted on about 2,160 rows only loses information.
+- **B. Relabel inside the Gemini Flash trio** (rows the stack puts in the trio; 456 rows):
+  3 trio log-probs only +0.0007; plus char 2-5 TF-IDF of the text -0.0012. Trio recall moves
+  from 0.853 / 0.447 / 0.707 to about 0.86 / 0.52 / 0.64: it trades 3.8-flash for 3.7-flash
+  one for one. No net gain.
+- **Reading:** gemini-3.7-flash (0.447) is the stack's weakest class, and neither the stack's
+  own scores nor surface text separates it from 3.8-flash. Matches SM's cousin result (Gemma
+  +0.003 on the same pair). **No-go, nothing to build.**
+- With SM's cousin no-go, AK's E4 no-go and runs 1-12, every cheap add-on to the public stack
+  we have tested offline is flat or negative. For the recap: the public stack has already
+  absorbed what 2,699 labelled rows can teach; gains need new information (the labelled
+  model's own weights, or more host-style text), not another layer.
