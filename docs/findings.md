@@ -635,3 +635,18 @@ Code read only (no runs). Reference copies in `forks/0-743-qwen3-8-27b-kimi-pair
   each late stage when `time.time() - NB_T0` passes a limit; the stages already keep the last validated file),
   not the margin30 edits. The 0.744 add-on spends exactly the tail a guard would protect.
 - Open: the 0.743's real scored runtime (no logs public; the commit run is the fast path).
+
+## Proposal: run the 0.744 at the edge, in parallel copies, with a last-minute guard (GB, Dec 15; not built)
+GB's position: accept the timeout risk and go for the highest public score. A plan that fits it:
+- **Parallel copies, not serial retries.** A run takes about 9 h and the last submissions are Thu 11:59 PM CST,
+  so there are two usable days (5 + 5 team slots). Submit 2-3 copies of the same version at once; each is an
+  independent draw on runtime. If one run fails with probability p, three fail together with p^3 (p = 0.6 -> 0.22).
+- **Best-of-N also picks the upper tail of run-to-run noise** (authors quote +-0.002). The public LB keeps the best.
+- **Guard at the edge, not a margin.** Our one change: before each late stage, skip it if `time.time() - NB_T0`
+  is past a limit set as late as the stage can still finish (the stages already keep the last validated
+  file). In a fast run it changes nothing; in a slow run it turns a blank score into about 0.743. No score
+  cost, and it is the "real change of ours" rule 3 needs.
+- **Needs:** AK's reference copies of the 0.743 / 0.744 in `forks/` (not in the repo yet), and a measured
+  runtime (time the first run by polling near the end, as SM asked).
+- Constraint: scores only count on the team's Kaggle entry. GB's separate account does not add usable slots
+  (a later merge requires the combined daily count to stay within 5).
