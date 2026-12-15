@@ -1,0 +1,23 @@
+{
+  "id": "nitramnaes/lco-744-oof",
+  "title": "lco-744-oof",
+  "code_file": "diag_744_oof.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "siddhantrajhans/name-that-llm-pipeline-code",
+    "kaushikkaushik/ntl-honest-oof-l24-readers",
+    "darren2049/ntl-native-expert-oof",
+    "tbn12321/ntl-stack-oof",
+    "lumibee/ntl-prefixb-full-115",
+    "harshitakumari256/ntl-atlas-bundle"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "model_sources": []
+}
