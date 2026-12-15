@@ -302,3 +302,19 @@ not yet submitted. Value now is mainly as a finding: the prompt-group lever is l
   host-style text; a train-fitted head corrects the pool -> host shift. The stack already fits a
   sibling residual on train (`Residual(labels).fit(train_df...)`), so part of this may already be
   in 0.738. Worth checking whether the stack's train-fitted parts see the *readers'* biases.
+
+## Cousin likelihood: NO-GO (SM, Dec 14 night; `lco-cousin-lik` v3 + `lco-cousin-eval` v1)
+Scored all 2,699 train passages under gpt-oss-20b and Gemma 4 12B-it (generic user turn, 22
+token-likelihood features each); grouped 5-fold x3 logistic heads.
+- Features alone: gpt-oss 0.121, Gemma 0.129 balanced acc (chance 0.056; lab acc ~0.37). Weak.
+- Added to readers: joint heads **lower** CV (0.692 -> 0.678 / 0.681; overfits 2,699 rows).
+  Late fusion within the lab, on the train-fitted reader head (0.6924):
+  - gpt-oss within GPT: best +0.0008 (a=0.2), otherwise negative. gpt-5.5 recall falls as a rises.
+  - Gemma within Gemini: best **+0.003** (a=0.5-1.0), gemini-3.7 0.44 -> 0.49-0.51, 3.8 0.63 -> 0.60.
+- Cost in the scored run: gpt-oss ~3.8 s/passage, Gemma ~2.7 s/passage on 2xT4 (memory-capped,
+  partial CPU offload). That means 40-70 min taken from the GLM stage, for at most +0.003 offline.
+  Below the +0.008 bar. **Not submitting.** Fork kept in `experiments/sm-cousin-lik/lco-fa-cousin`.
+- **Finding for the recap:** a same-lab open model does not know its closed siblings.
+  Likelihood helps where the labelled model's *own* weights exist (GLM +0.026, Kimi +0.007 on LB
+  per 767293), not for cousins. Gemma's small gain is on the 3.7/3.8 pair, consistent with Gemma
+  being distilled from a Gemini generation close to 3.7.

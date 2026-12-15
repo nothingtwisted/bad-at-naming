@@ -1,0 +1,55 @@
+[{"stream_name":"stdout","time":4.194787323,"data":"gptoss ['/kaggle/input/notebooks/nitramnaes/lco-cousin-lik/feat_gptoss.parquet']\n"}
+,{"stream_name":"stdout","time":4.563974465,"data":"gemma4 ['/kaggle/input/notebooks/nitramnaes/lco-cousin-lik/feat_gemma4.parquet']\n"}
+,{"stream_name":"stdout","time":7.465851621,"data":"\n"}
+,{"stream_name":"stdout","time":7.465891921,"data":"reader blend (6 files) bal acc 0.6650\n"}
+,{"stream_name":"stdout","time":7.491458883,"data":"\n"}
+,{"stream_name":"stdout","time":7.491515404,"data":"Grouped 5-fold x3 seeds, logistic head:\n"}
+,{"stream_name":"stdout","time":12.228740919,"data":"readers                                  bal acc 0.6924  lab acc 0.880  fable-5=0.57 opus-4-6=0.91 opus-4-8=0.77 opus-5=0.87 sonnet-5=0.75 3.1-pro-preview=0.88 3.6-flash=0.80 3.7-flash=0.44 3.8-flash=0.63 5.3=0.28 5.3-flash=0.52 5.5=0.73 5.6-luna=0.75 5.6-sol=0.66 5.6-terra=0.62 6-astra=0.91 k3=0.54 max=0.84\n"}
+,{"stream_name":"stdout","time":21.760909042,"data":"gptoss features alone                    bal acc 0.1208  lab acc 0.376  fable-5=0.08 opus-4-6=0.31 opus-4-8=0.07 opus-5=0.18 sonnet-5=0.11 3.1-pro-preview=0.18 3.6-flash=0.07 3.7-flash=0.17 3.8-flash=0.20 5.3=0.03 5.3-flash=0.03 5.5=0.03 5.6-luna=0.09 5.6-sol=0.13 5.6-terra=0.05 6-astra=0.22 k3=0.17 max=0.03\n"}
+,{"stream_name":"stdout","time":46.558001517,"data":"readers + gptoss (joint head)            bal acc 0.6783  lab acc 0.874  fable-5=0.52 opus-4-6=0.87 opus-4-8=0.77 opus-5=0.87 sonnet-5=0.75 3.1-pro-preview=0.88 3.6-flash=0.78 3.7-flash=0.47 3.8-flash=0.58 5.3=0.27 5.3-flash=0.51 5.5=0.71 5.6-luna=0.75 5.6-sol=0.61 5.6-terra=0.63 6-astra=0.91 k3=0.53 max=0.81\n"}
+,{"stream_name":"stdout","time":46.558194706,"data":"  late fusion into reader blend, gptoss: bal acc by weight a (all labels | within gpt only)\n"}
+,{"stream_name":"stdout","time":46.570630067,"data":"    a=0.00  all 0.6650 | within-lab 0.6650  (gpt rows acc 0.729)\n"}
+,{"stream_name":"stdout","time":46.576289277,"data":"    a=0.10  all 0.6657 | within-lab 0.6661  (gpt rows acc 0.727)\n"}
+,{"stream_name":"stdout","time":46.581908457,"data":"    a=0.20  all 0.6664 | within-lab 0.6653  (gpt rows acc 0.721)\n"}
+,{"stream_name":"stdout","time":46.587618987,"data":"    a=0.30  all 0.6653 | within-lab 0.6650  (gpt rows acc 0.719)\n"}
+,{"stream_name":"stdout","time":46.612606247,"data":"    a=0.50  all 0.6713 | within-lab 0.6646  (gpt rows acc 0.712)\n"}
+,{"stream_name":"stdout","time":46.618424167,"data":"    a=0.75  all 0.6653 | within-lab 0.6601  (gpt rows acc 0.692)\n"}
+,{"stream_name":"stdout","time":46.626587506999996,"data":"    a=1.00  all 0.6646 | within-lab 0.6538  (gpt rows acc 0.665)\n"}
+,{"stream_name":"stdout","time":56.984703219,"data":"gemma4 features alone                    bal acc 0.1293  lab acc 0.363  fable-5=0.11 opus-4-6=0.27 opus-4-8=0.12 opus-5=0.25 sonnet-5=0.09 3.1-pro-preview=0.19 3.6-flash=0.08 3.7-flash=0.14 3.8-flash=0.21 5.3=0.03 5.3-flash=0.09 5.5=0.04 5.6-luna=0.05 5.6-sol=0.15 5.6-terra=0.05 6-astra=0.17 k3=0.21 max=0.08\n"}
+,{"stream_name":"stdout","time":85.267092167,"data":"readers + gemma4 (joint head)            bal acc 0.6809  lab acc 0.874  fable-5=0.52 opus-4-6=0.87 opus-4-8=0.75 opus-5=0.85 sonnet-5=0.76 3.1-pro-preview=0.91 3.6-flash=0.79 3.7-flash=0.44 3.8-flash=0.61 5.3=0.35 5.3-flash=0.47 5.5=0.70 5.6-luna=0.73 5.6-sol=0.63 5.6-terra=0.63 6-astra=0.90 k3=0.53 max=0.82\n"}
+,{"stream_name":"stdout","time":85.267447137,"data":"  late fusion into reader blend, gemma4: bal acc by weight a (all labels | within gemini only)\n"}
+,{"stream_name":"stdout","time":85.274059237,"data":"    a=0.00  all 0.6650 | within-lab 0.6650  (gemini rows acc 0.650)\n"}
+,{"stream_name":"stdout","time":85.280837397,"data":"    a=0.10  all 0.6672 | within-lab 0.6638  (gemini rows acc 0.645)\n"}
+,{"stream_name":"stdout","time":85.287125587,"data":"    a=0.20  all 0.6713 | within-lab 0.6646  (gemini rows acc 0.648)\n"}
+,{"stream_name":"stdout","time":85.293736767,"data":"    a=0.30  all 0.6705 | within-lab 0.6646  (gemini rows acc 0.648)\n"}
+,{"stream_name":"stdout","time":85.303576807,"data":"    a=0.50  all 0.6713 | within-lab 0.6653  (gemini rows acc 0.652)\n"}
+,{"stream_name":"stdout","time":85.306400437,"data":"    a=0.75  all 0.6672 | within-lab 0.6635  (gemini rows acc 0.640)\n"}
+,{"stream_name":"stdout","time":85.312059387,"data":"    a=1.00  all 0.6650 | within-lab 0.6642  (gemini rows acc 0.643)\n"}
+,{"stream_name":"stdout","time":118.746548765,"data":"readers + gemma4 + gptoss (joint head)   bal acc 0.6739  lab acc 0.876  fable-5=0.48 opus-4-6=0.87 opus-4-8=0.75 opus-5=0.86 sonnet-5=0.73 3.1-pro-preview=0.87 3.6-flash=0.77 3.7-flash=0.44 3.8-flash=0.65 5.3=0.33 5.3-flash=0.51 5.5=0.72 5.6-luna=0.67 5.6-sol=0.60 5.6-terra=0.60 6-astra=0.89 k3=0.53 max=0.83\n"}
+,{"stream_name":"stdout","time":118.746593955,"data":"\n"}
+,{"stream_name":"stdout","time":118.746737915,"data":"saved heads for ['gptoss', 'gemma4']; total 115s\n"}
+,{"stream_name":"stdout","time":118.753518995,"data":"\n"}
+,{"stream_name":"stdout","time":118.753554206,"data":"late fusion into the TRAIN-FITTED reader head (base bal acc 0.6924)\n"}
+,{"stream_name":"stdout","time":128.363940373,"data":"gptoss alone (again)                     bal acc 0.1208  lab acc 0.376  fable-5=0.08 opus-4-6=0.31 opus-4-8=0.07 opus-5=0.18 sonnet-5=0.11 3.1-pro-preview=0.18 3.6-flash=0.07 3.7-flash=0.17 3.8-flash=0.20 5.3=0.03 5.3-flash=0.03 5.5=0.03 5.6-luna=0.09 5.6-sol=0.13 5.6-terra=0.05 6-astra=0.22 k3=0.17 max=0.03\n"}
+,{"stream_name":"stdout","time":128.371016924,"data":"  gptoss a=0.00 within-gpt: bal acc 0.6924  gpt rows acc 0.733  {'5.5': np.float64(0.73), '5.6-luna': np.float64(0.75), '5.6-sol': np.float64(0.66), '5.6-terra': np.float64(0.62), '6-astra': np.float64(0.91)}\n"}
+,{"stream_name":"stdout","time":128.375877044,"data":"  gptoss a=0.10 within-gpt: bal acc 0.6917  gpt rows acc 0.727  {'5.5': np.float64(0.71), '5.6-luna': np.float64(0.74), '5.6-sol': np.float64(0.65), '5.6-terra': np.float64(0.62), '6-astra': np.float64(0.91)}\n"}
+,{"stream_name":"stdout","time":128.377694175,"data":"  gptoss a=0.20 within-gpt: bal acc 0.6932  gpt rows acc 0.724  {'5.5': np.float64(0.69), '5.6-luna': np.float64(0.72), '5.6-sol': np.float64(0.67), '5.6-terra': np.float64(0.63), '6-astra': np.float64(0.91)}\n"}
+,{"stream_name":"stdout","time":128.379881945,"data":"  gptoss a=0.30 within-gpt: bal acc 0.6921  gpt rows acc 0.717  {'5.5': np.float64(0.68), '5.6-luna': np.float64(0.71), '5.6-sol': np.float64(0.65), '5.6-terra': np.float64(0.63), '6-astra': np.float64(0.91)}\n"}
+,{"stream_name":"stdout","time":128.381850056,"data":"  gptoss a=0.50 within-gpt: bal acc 0.6898  gpt rows acc 0.703  {'5.5': np.float64(0.62), '5.6-luna': np.float64(0.7), '5.6-sol': np.float64(0.66), '5.6-terra': np.float64(0.62), '6-astra': np.float64(0.91)}\n"}
+,{"stream_name":"stdout","time":128.383748996,"data":"  gptoss a=0.75 within-gpt: bal acc 0.6854  gpt rows acc 0.684  {'5.5': np.float64(0.55), '5.6-luna': np.float64(0.71), '5.6-sol': np.float64(0.64), '5.6-terra': np.float64(0.62), '6-astra': np.float64(0.9)}\n"}
+,{"stream_name":"stdout","time":128.385598746,"data":"  gptoss a=1.00 within-gpt: bal acc 0.6813  gpt rows acc 0.665  {'5.5': np.float64(0.51), '5.6-luna': np.float64(0.68), '5.6-sol': np.float64(0.63), '5.6-terra': np.float64(0.61), '6-astra': np.float64(0.89)}\n"}
+,{"stream_name":"stdout","time":138.167874594,"data":"gemma4 alone (again)                     bal acc 0.1293  lab acc 0.363  fable-5=0.11 opus-4-6=0.27 opus-4-8=0.12 opus-5=0.25 sonnet-5=0.09 3.1-pro-preview=0.19 3.6-flash=0.08 3.7-flash=0.14 3.8-flash=0.21 5.3=0.03 5.3-flash=0.09 5.5=0.04 5.6-luna=0.05 5.6-sol=0.15 5.6-terra=0.05 6-astra=0.17 k3=0.21 max=0.08\n"}
+,{"stream_name":"stdout","time":138.178528805,"data":"  gemma4 a=0.00 within-gemini: bal acc 0.6924  gemini rows acc 0.687  {'3.1-pro-preview': np.float64(0.88), '3.6-flash': np.float64(0.8), '3.7-flash': np.float64(0.44), '3.8-flash': np.float64(0.63)}\n"}
+,{"stream_name":"stdout","time":138.182696616,"data":"  gemma4 a=0.10 within-gemini: bal acc 0.6928  gemini rows acc 0.688  {'3.1-pro-preview': np.float64(0.88), '3.6-flash': np.float64(0.8), '3.7-flash': np.float64(0.45), '3.8-flash': np.float64(0.62)}\n"}
+,{"stream_name":"stdout","time":138.187624636,"data":"  gemma4 a=0.20 within-gemini: bal acc 0.6939  gemini rows acc 0.693  {'3.1-pro-preview': np.float64(0.88), '3.6-flash': np.float64(0.8), '3.7-flash': np.float64(0.48), '3.8-flash': np.float64(0.61)}\n"}
+,{"stream_name":"stdout","time":138.189605447,"data":"  gemma4 a=0.30 within-gemini: bal acc 0.6943  gemini rows acc 0.695  {'3.1-pro-preview': np.float64(0.88), '3.6-flash': np.float64(0.81), '3.7-flash': np.float64(0.49), '3.8-flash': np.float64(0.6)}\n"}
+,{"stream_name":"stdout","time":138.194601717,"data":"  gemma4 a=0.50 within-gemini: bal acc 0.6954  gemini rows acc 0.700  {'3.1-pro-preview': np.float64(0.88), '3.6-flash': np.float64(0.82), '3.7-flash': np.float64(0.49), '3.8-flash': np.float64(0.61)}\n"}
+,{"stream_name":"stdout","time":138.199601968,"data":"  gemma4 a=0.75 within-gemini: bal acc 0.6939  gemini rows acc 0.693  {'3.1-pro-preview': np.float64(0.88), '3.6-flash': np.float64(0.81), '3.7-flash': np.float64(0.48), '3.8-flash': np.float64(0.6)}\n"}
+,{"stream_name":"stdout","time":138.201697698,"data":"  gemma4 a=1.00 within-gemini: bal acc 0.6954  gemini rows acc 0.700  {'3.1-pro-preview': np.float64(0.87), '3.6-flash': np.float64(0.82), '3.7-flash': np.float64(0.51), '3.8-flash': np.float64(0.6)}\n"}
+,{"stream_name":"stderr","time":141.228377859,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":141.22841455,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":141.666409612,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":141.666447162,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":144.574682909,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":146.064752747,"data":"[NbConvertApp] Writing 314448 bytes to __results__.html\n"}
+]
