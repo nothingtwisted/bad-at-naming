@@ -22,6 +22,8 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | AK | experiments/ak-e4-feasibility | E4 feasibility: offline check on the E0 reader OOF of where reader errors cluster, to decide if a small generative LM member could add diversity. No training or submission slot yet | DONE Dec 15: no-go. ~0.50 different-family proxies add <= +0.005 over readers and 0 after distinct pass or over a stack; 0.6B member costs only ~12 min, fails on accuracy (see findings) |
 
+| AK | experiments/ak-time-budget | Time budget -> GLM coverage: which stack stages/readers carry little weight (public stack OOF + per-stage runtimes from the 0.738 source), and whether moving their time to GLM coverage (now 30-60% of rows) gains offline while also adding timeout margin. Offline first, no slot | started Dec 15 |
+
 ## Submission slots (5/day, reset 00:00 UTC = 6 PM CST)
 | date | slot | who | kernel/version | status |
 |---|---|---|---|---|
