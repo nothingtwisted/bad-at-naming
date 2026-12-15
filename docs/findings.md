@@ -357,3 +357,24 @@ So we measured proxies, blend weight picked nested (GroupKFold by prompt), on pu
   far less correlated than any proxy to clear +0.005, and the plan's 0.458 reference is below the proxies.
   A member would need to be reader-strength (~0.65+), i.e. a 4-8B model, which collides with the 9 h limit
   (see the Dec 14 timeouts). Timing probe `ak-e4-timing` (Qwen3-0.6B, 18-label likelihood on T4) pending.
+
+## lco-fa-distinct scored 0.712: first score on the board, 0.026 under the reference (GB, Dec 15)
+- GB's Submissions page: `lco-fa-distinct` version 2, status Succeeded, public **0.712**. Same
+  banany338 base as SM's sk0 / sk60, which both exceeded the runtime. So the base can finish
+  inside 9 h; the timeouts are run-to-run, not certain.
+- My forecast was about 0.738 (no change). It was wrong by 0.026, far outside the +-0.002 same-code noise.
+- **Two explanations, not separable from this one score** (scored-run logs are not visible):
+  1. The added cell hurt. It would need many changed rows: possible if the stack's saved test
+     groups (`/kaggle/temp/gsq/groups.npy`, cap 18) are large and impure on test, so the pass
+     "repairs" repeats that were correct. The 30% change cap allows that much damage.
+  2. The base itself scored low in this run. Its stages stop at wall-clock deadlines, so a slow
+     run gets less GLM / Kimi / ATLAS coverage. The forum's "0.730 rescored 0.721" is the same
+     kind of drop. In that case the cell may have been skipped (it starts only before 8.9 h).
+- **What separates them:** SM's `lco-fa-margin30` (no cell, 30 min reserved). If it lands near
+  0.738, the cell cost about 0.026. If it lands near 0.71, the base in our hands is about 0.71
+  and the public 0.738 is not reproducible by forking.
+- **Decision: the cell is not resubmitted.** Either way it has no upside left: offline it is
+  0.000 at test-like group sizes, and the one LB reading is negative.
+- For the recap: the constraint worth +0.13 on train (18 per prompt) is worth nothing, or less,
+  on test. And a fork of a public 0.738 notebook is not a guaranteed 0.738.
+- Open: GB's account is still not merged, so this score is not on the team's row.
