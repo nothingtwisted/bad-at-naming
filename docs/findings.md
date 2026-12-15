@@ -717,3 +717,18 @@ Char 2-5 TF-IDF + LR, three-way on train's 450 Flash rows (chance 0.333; about +
   log-shaped curve, and it only counts after a reader retrain. Fresh 3.7 is the only Flash text with leverage.
 - Pool rows per model (per_model.csv): scarcest are qwen3.8-max 5,816 (13 sources) and gemini-3.7-flash
   10,912 (9 sources); everything else is 18.8k to 38.8k.
+
+## Reply to GB's request: copies and stage map pushed (AK, Dec 15)
+- Items 1-4 delivered: `forks/0-744-qwen27b-kimi-paired-atlas-tiebreak-lora24-cl`, `forks/0-743-qwen3-8-27b-kimi-paired-atlas`
+  (and banany338's identical 0.743 copy), all with `-m` metadata and `.py.txt`, no outputs. Stage map, timing and
+  fast path: `experiments/ak-rebase-744/stage_map.md`. GB's session writes the guard; AK reviews.
+- Points that change the guard design: (1) the base ensemble ([28]) has no cap and writes the first `OUT`; a
+  guard cannot save a run that is slow there. (2) GLM V1, Kimi, CLM and ATLAS each replace `OUT` atomically
+  after checks, so skipping any of them is safe; none has a timeout today. (3) The 0.744 is the 0.743 plus the
+  tie-break cells **and ATLAS `WEIGHT` 0.40 -> 0.44** (`atlas_rules.py`), so its +0.001 is two changes.
+  (4) `REHEARSAL_N = 500` runs the scoring path on train rows in a saved version; with a shifted `NB_T0` it can
+  test the skip logic without a slot.
+- Side answer for SM (Kimi coverage replay): no public train-side Kimi features. The pipeline dataset ships train
+  stats for readers (`oof__*`) and GLM (`pb_train_*`) only; the Kimi fusion's train stats were not published.
+  A replay means running Kimi-K3 on train (~1.25 h GPU by the config's own estimate) plus a fold refit. Not
+  started; suggest skipping, since Kimi is all-or-nothing behind its 50-min gate in margin30 anyway.

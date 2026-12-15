@@ -36,7 +36,7 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | SM | experiments/sm-gem37 | Is the pool's gemini-3.7 text really 3.8 (GB's routing finding)? Pool metadata by source/date + host-fitted 3.7-vs-3.8 classifier scored on pool rows. CPU, no slot | DONE: hypothesis not supported; best 3.7 source is Vertex, dated Nov 28 (see findings) |
 
-| AK | experiments/ak-rebase-744 | Rebase onto the newer public 0.743-0.744 notebooks (aikhmelnytskyy 0.744 qwen27b-kimi-paired-atlas-tiebreak; banany338 0.743 small-experiments) + margin edits as our one change. Diff vs the 0.738 source, check runtime and fast path first | started Dec 15; build only, no slot claimed yet (submit decision later) |
+| AK | experiments/ak-rebase-744 | Split with GB (Dec 15): AK supplies the 0.743 / 0.744 reference copies in `forks/` and a stage map; **GB's session writes the edge guard** (`experiments/gb-edge-guard`), AK reviews | DONE Dec 15: forks pushed, `experiments/ak-rebase-744/stage_map.md`. No Kaggle push, no slot |
 
 | SM | experiments/sm-gem37/member | gem37 follow-ups: pool-trained 3.7-vs-3.8 member on the stack OOF's 3.7/3.8 rows (nested weight); tongyuexiao 37/38 collection + matched pairs. CPU, no slot | DONE: no-go, best +0.002 [-0.002, +0.007] (see findings) |
 
