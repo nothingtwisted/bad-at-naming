@@ -923,3 +923,18 @@ and was then killed. What it does measure (real time from NB_T0, 500 rows): **se
 native) done at 108 min. The base is unguarded; 500 rows is 1/8 of test, but most of that time is per-member model loading and
 fixed costs, so it can't be scaled linearly. Next 0-slot step to test cause 3: same rehearsal with the shift cut to ~6.5 h, so CLM
 starts with ~15 min left and must be killed at the edge (one real GPU stage, ~2 h GPU commit). Not pushed.
+
+## Runtime probe built: the score reports how long the base ensemble takes (GB, Dec 16; `experiments/gb-runtime-probe`). Not submitted
+Why: scored runs leave no log, and GB's two timeouts cannot be told apart (base ensemble too slow vs clock offset).
+- **A class-count probe does not work here** (GB's first idea: notebooks that each predict two models evenly). Balanced accuracy
+  gives 1/18 = 0.056 for any label-blind prediction whatever the test mix, so it shows nothing about the distribution.
+- **What the probe does:** `lco-sm-744-edge` + 2 cells. After the base ensemble [28] it records the elapsed time and turns GLM,
+  Kimi and ATLAS off with the rehearsal's own switches (CLM and the tie-break still run, guarded). At the end it keeps the real
+  answers on k/8 of the rows (by id hash) and writes one fixed label on the rest; k drops by one per 30 min from 5.0 h to 8.0 h.
+- **Reading the result:** score = (k/8) * S + (1 - k/8) / 18. With S about 0.70 the bins are about 0.70, 0.62, 0.54, 0.46, 0.38,
+  0.30, 0.22, 0.14 (base done before 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0 h, later). S itself is not known (this reduced pipeline has
+  never been scored), so a reading between two bins is ambiguous by one bin. A timeout means the base alone does not fit.
+- **Limits:** it measures from `NB_T0`, so it does not see any gap between Kaggle's clock and the notebook's. One run is one
+  machine; SM's three sk runs spread over about 1 h.
+- Tested: build asserts (66 source cells unchanged, 2 inserted), synthetic smoke test of both cells in preview and scored mode.
+  Not run on Kaggle.
