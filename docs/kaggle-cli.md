@@ -73,8 +73,8 @@ Extra vs the web page: stable `TeamId`, member usernames, and last-submission ti
 Snapshot file names carry the download time in UTC, e.g. `...T22:08:05.csv` = 4:08 PM CT.
 
 Leaderboard watch: from Dec 16 the hourly leaderboard check uses this CSV download instead of the web
-page. Tada saves each snapshot on Tada's box under `/workspace/kaggle-watch/lb-snapshots/` (not in this
-repo). Snapshots so far: 4:08 PM CT (9,947 teams) and 4:13 PM CT (9,949 teams), Dec 16.
+page. Each snapshot can be regenerated anywhere with `tools/kaggle-watch/lb_snapshot.sh` (default folder
+`./lb-snapshots`, which `*.csv` in .gitignore keeps out of git). Do not commit leaderboard CSVs. Snapshots so far: 4:08 PM CT (9,947 teams) and 4:13 PM CT (9,949 teams), Dec 16.
 
 Rows of interest at 4:13 PM CT Dec 16:
 | team | TeamId | rank | score | entries | last submit (CT) | members |
@@ -132,31 +132,52 @@ Rows of interest at 4:13 PM CT Dec 16:
 - Earlier history in this repo is only the LCO rows logged in docs/lco-leaderboard.md (from ~7:50 AM CT
   Dec 16) and Star's Tuesday reports there.
 
-## 9. Matching a roster to leaderboard rows (method for finding LCO teams without "LCO" in the name)
-For whoever holds the team roster. Helper scripts are on Tada's box in `/workspace/kaggle-watch/tools/`
-(not in this repo):
-- `lb_snapshot.sh`: downloads the CSV into `/workspace/kaggle-watch/lb-snapshots/`.
-- `lb_diff.py SNAPDIR [--teams IDS] [--history TEAMID]`: diffs consecutive snapshots (new/gone teams, score,
-  entry-count, last-submit, name and member changes), converting times to CT.
-- `roster_match.py LEADERBOARD.csv ROSTER.csv [--min 0.8]`: ROSTER.csv columns `name,email,username`
-  (any subset). Builds keys from the name (firstlast, flast, lastf), the email local part, and a known
-  username, and compares them with every TeamName and TeamMemberUserNames entry. Prints candidates with a
-  similarity score. Tested on our own people: "Austin Kennedy" / Austin.Kennedy@ found akennedy1947, and
-  "Elliott Sloate" found elliottsloate. "Sean Martin" does not find nitramnaes by name, so add known
-  usernames where the roster has them. Common names give false positives; treat output as leads only.
+## 9. Helper scripts in this repo (`tools/kaggle-watch/`)
+Portable: paths come from arguments or env vars, no machine-specific paths. Standard-library Python 3 only.
+They read leaderboard CSVs, which are gitignored (`*.csv`) and must not be committed.
 
-Steps:
-1. Take the latest snapshot CSV. List rows whose TeamName starts with `LCO` (known LCO teams) and set
-   them aside.
-2. Run `roster_match.py` on the roster. For each candidate, note TeamId, members, score, entries.
-3. Check public profile signals for each candidate username: `https://www.kaggle.com/<username>` shows
-   occupation/organization, location, "Joined ... ago", linked GitHub, and Following/Followers counts.
-   The page is rendered by JavaScript; plain curl gets only the title and bio. Headless Chrome works:
-   `google-chrome --headless=new --dump-dom URL`. Following/followers lists are at `/<username>/following`
-   and `/<username>/followers`. There is no CLI/API command for profiles or follows.
-4. Timing signals from snapshots: a TeamId first appearing after the hackathon started (around Dec 14),
-   members joining a team (member list changes), and team renames to include "LCO".
-5. Confirm with the roster holder. Do not treat name similarity alone as identification.
+Auth for downloads: your own Kaggle token, either `KAGGLE_API_TOKEN` in the environment or
+`~/.kaggle/kaggle.json`. The analysis scripts need no auth.
+
+Generate snapshots (repeat hourly or whenever you check):
+```
+tools/kaggle-watch/lb_snapshot.sh                 # -> ./lb-snapshots/name-that-llm-publicleaderboard-<UTC time>.csv
+tools/kaggle-watch/lb_snapshot.sh /path/to/snaps  # other folder; or set LB_SNAPSHOT_DIR
+```
+Diff snapshots (new/gone teams, score, entry-count, last-submit, name and member changes; times in CT):
+```
+python3 tools/kaggle-watch/lb_diff.py ./lb-snapshots
+python3 tools/kaggle-watch/lb_diff.py ./lb-snapshots --teams 17612241,17613676,17613843
+python3 tools/kaggle-watch/lb_diff.py ./lb-snapshots --history 17612241
+```
+Match a roster to leaderboard rows:
+```
+python3 tools/kaggle-watch/roster_match.py ./lb-snapshots/<snapshot>.csv roster.csv --min 0.8
+```
+`roster.csv` columns: `name,email,username` (any subset). The script builds keys from the name
+(firstlast, flast, lastf), the email local part and a known username, and compares them with every
+TeamName and TeamMemberUserNames entry. Output is candidates with a similarity score.
+Checked on the Dec 16 4:23 PM CT snapshot: "Austin Kennedy" / Austin.Kennedy@ found akennedy1947, and
+"Elliott Sloate" found elliottsloate. "Sean Martin" does not find nitramnaes by name, so add known
+usernames when the roster has them. Common names give false positives.
+
+Estimate when a team was created (see section 10):
+```
+python3 tools/kaggle-watch/team_age.py ./lb-snapshots/<snapshot>.csv 17612241 17613676 17613843
+```
+
+## 10. Matching a roster to leaderboard rows (method for finding LCO teams without "LCO" in the name)
+1. Generate a fresh snapshot (`lb_snapshot.sh`). Set aside rows whose TeamName starts with `LCO`
+   (known LCO teams: only two on Dec 16).
+2. Run `roster_match.py` with the roster. For each candidate note TeamId, members, score, entries.
+3. Check public profile signals for each candidate username at `https://www.kaggle.com/<username>`:
+   occupation/organization, location, "Joined ... ago" (Kaggle account age, not competition join),
+   linked GitHub, Following/Followers. The page is rendered by JavaScript, so plain curl gets only the
+   title and bio; a browser or headless Chrome shows the rest. Follow lists: `/<username>/following`,
+   `/<username>/followers`. No CLI/API command for profiles or follows.
+4. Timing: run `team_age.py` on candidate TeamIds (section 11). From snapshots (`lb_diff.py`), note
+   TeamIds first appearing after the hackathon started (around Dec 14), member-list changes and renames.
+5. Confirm with the roster holder. Name similarity alone is not identification.
 
 Cheap signals seen on Dec 16 (public pages, ~4:20 PM CT), unconfirmed as to who is who:
 - nitramnaes follows exactly one account, TacoTaco1; TacoTaco1 has one follower, Sean Martin. TacoTaco1 is
@@ -165,8 +186,42 @@ Cheap signals seen on Dec 16 (public pages, ~4:20 PM CT), unconfirmed as to who 
   members' profiles (akennedy1947, tacotaco1, elliottsloate, miladsadatm, noahandersen43,
   saifullahmohammed123) show no occupation or location.
 - saifullahmohammed123 shows "Joined 2 days ago".
-- Leaderboard scan: only two team names start with "LCO" (Make No Mistakes, Bad at Naming). No username or
-  team name contains "bonasera", "giacomo" or "nrg".
+- Leaderboard scan: only two team names start with "LCO". No username or team name contains "bonasera",
+  "giacomo" or "nrg".
+
+## 11. When was a team created? TeamId timing estimate (Tada, Wed Dec 16 2026, ~4:45 PM CT)
+No API or CLI field gives a team's creation or join date, or its first submission (except teams with
+exactly 1 submission, where LastSubmissionDate is that submission). `team-submissions TEAM_ID` gives only
+the submission currently on the public board.
+
+Method:
+- TeamIds increase over time. Evidence TeamId reflects team creation rather than first submission: team
+  17416146 (X.franfran.X) first appeared on the board Dec 16 ~4:08-4:13 PM CT with its only submission at
+  4:07 PM CT, but its TeamId neighbours have submissions from about Nov 21-26. So it was created much
+  earlier than it first submitted.
+- A team exists by the time it submits, and LastSubmissionDate >= first submission >= creation.
+- So creation(T) <= U(T) = the earliest LastSubmissionDate among all teams with TeamId >= T
+  (optionally also their best-submission dates from `team-submissions`). This assumes TeamId order =
+  creation order.
+- U(T) is an **upper bound**. It is later than creation by an unknown amount. It is a rough estimate only.
+  We have **no lower bound** from the data, except the competition start (about Oct 14).
+
+Results from the Dec 16 4:23 PM CT snapshot:
+| team | TeamId | created (upper bound) | first submission |
+|---|---|---|---|
+| LCO Make No Mistakes | 17612241 | <= Mon Dec 14 8:24 AM CT | unknown; earliest submission we can see is Mon Dec 15 7:01 PM CT (its best-board submission) |
+| LCO \| 🥴 Bad at Naming | 17613676 | <= Mon Dec 14 8:24 AM CT | known: Mon Dec 14 3:47 PM CT (ref 59888482) |
+| TacoTaco1 | 17613843 | <= Mon Dec 14 8:24 AM CT | <= Mon Dec 14 4:16 PM CT (best-board submission) |
+
+The bound for all three is set by TeamId 17614256 (Μπουγάτσα με Tokens), whose last submission was
+Dec 14 8:24 AM CT. Checking best-submission dates of the other nearby teams with early submissions did not
+tighten it. Our own team was created at or before Dec 14 8:24 AM CT and first submitted Dec 14 3:47 PM CT,
+about 7 h later, which shows a team can wait hours between creation and first submission.
+Plain reading: all three teams were probably created on or shortly before Mon Dec 14, but the data only
+says "no later than Dec 14 8:24 AM CT".
+
+Caveats: merges may keep an older TeamId (not checked); TeamId order may not be exactly creation order
+(not checked beyond the evidence above).
 
 ## Discussion watch (from Wed Dec 16 2026, ~4:30 PM CT)
 Tada's hourly discussion / notebook check now uses the API instead of the browser: `api.competition_list_topics('name-that-llm', page=N)` for new threads and new replies (compare `lastCommentPostDate` with docs/review-index.md), topic comments via the API for full text, `kaggle kernels list --competition name-that-llm --sort-by dateRun|scoreDescending` and `kaggle kernels pull OWNER/SLUG -m` for notebooks. Notebook public scores and version numbers still come from the notebook's web page, opened only for relevant notebooks. Web pages are the fallback if the API fails.
