@@ -96,3 +96,11 @@ a search-result summary; not verified.
   Author notes the 0.44 notebooks share code, so they are not independent trials.
 - Takeaway vs our approach: ATLAS weight tuning is noise-level (matches ozertuu's audit). The kirilltym gate is the only new mechanism seen today.
 
+## Check, Wed Dec 16 2026, ~11:15 AM CT (Tada)
+- Discussion: nothing new since 10:10 AM. Code tab: still nothing above 0.744.
+- banany338 V12 "0.744 + n_exact 7" (run 9:24 AM CT, score still pending; listing 0.744 is V11): only change n_exact 5 -> 7 in infer.py,
+  so prompt groups of 6-7 texts use the pure exact distinct-author posterior instead of the 50/50 exact/approx mix. Worth watching for its score.
+- flexonafft V63 "Robust Paired Calibration" (best 0.744 on V60, participant claim): limits outlier influence in the Claude/Gemini
+  paired comparisons; Kimi fusion 0.10, ATLAS 0.44, otherwise common settings. https://www.kaggle.com/code/flexonafft/ntl-when-the-ensemble-disagrees
+- New 0.744 copies (coltondowning v40-aik744, helen0 v53 atlas44 / v54 atlas48) and about ten new 0.743 forks; not opened.
+
