@@ -29,6 +29,7 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | lco-sm-744-edge-rehearsal | 1 | lco-sm-744-edge v1 | `REHEARSAL_N 0 -> 500` + NB_T0 shifted -8.5 h on non-rerun (exercise edge-guard skip paths) | commit only; never submit | no | | COMPLETE, 1.8 h; skip paths only, kill not exercised |
 | lco-sm-744-nokimi | - (built locally, not pushed) | lco-sm-744-edge v1 | skip the Kimi vote cell only (`if False and USE_KIMI ...`); GLM queue unchanged (`NTL_KIMI=1` kept, since `USE_KIMI=False` would also reorder GLM) | same answers as lco-sm-744-edge if sanpier's 'cap fires on hidden test' holds; ~50-80 min less runtime | no | | |
 | lco-sm-744-r60 | 1 | lco-sm-744-edge v1 | `EDGE_RESERVE_MIN 20 -> 60` (+ matching tie-break `20*60 -> 60*60`) | 0.740-0.744 if it fits in 9 h | Dec 16 15:44 UTC, ref 59972881 | | |
+| lco-sm-744-killtest | 1 | lco-sm-744-edge-rehearsal v1 | global shift 8.5 h -> 0; in rehearsal only, NB_T0 reset right before the CLM guard so CLM starts with 10.5 min before the edge (tests GB's cause 3: does the watchdog kill real GPU workers) | commit only; never submit | no | | running |
 
 Notes
 - Forks also set `is_private: true`, `enable_internet: false` (banany338 source had internet on), `machine_shape: NvidiaTeslaT4` (= T4 x2). Not counted as "changes".
