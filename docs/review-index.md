@@ -70,26 +70,29 @@ Columns: id | title / topic | status | last activity seen | checked (CT) | who |
 | D-767844 | Byte-identical 0.733 fork reproduced exactly | captured | unknown | Mon Dec 14 | SM (browser session) | findings.md Discussion scan |
 | D-768433 | HALX2158: own LoRA members helped in OOF, hurt on LB (17 submissions) | reviewed | posted ~Tue Dec 15, ~4:50 PM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
 | D-768488 | yujiujiang: how much did GLM likelihood features contribute | reviewed (opening post only; a question, no answers) | posted ~Tue Dec 15, ~7:50 PM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
-| D-? | cosmorin, "How We Reached 0.743 in Name That LLM" | reviewed (via cosmorin profile page) | posted ~Wed Dec 16, ~12:50 AM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| D-768602 | cosmorin, "How We Reached 0.743 in Name That LLM" | reviewed (via cosmorin profile page) | posted ~Wed Dec 16, ~12:50 AM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
 | D-? | cosmorin, "How We Reached 0.738 in Name That LLM: Matched Family Calibration" | reviewed (via profile page) | posted ~Tue Dec 15, ~8:50 PM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
-| D-? | kamal, "Some model pairs look like coin flips to char n-grams..." | snippet | last comment ~Wed Dec 16, ~7:12 AM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
-| D-? | Carrot Production, "Just publish a new pool" | snippet | last comment ~Tue Dec 15, ~6:50 PM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| D-767523 | kamal, "Some model pairs look like coin flips to char n-grams..." | snippet | last comment ~Wed Dec 16, ~7:15 AM CT (cosmorin; newest comment hidden logged out) | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| D-765933 | Carrot Production, "Just publish a new pool" | snippet | last comment ~Tue Dec 15, ~6:50 PM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
 | D-? | dsddsdo, "Stylometry on train.csv: punctuation separates families..." | seen | posted ~Tue Dec 15, ~10:50 PM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
-| D-? | "Baseline 0.340 with stylometry + TF-IDF ensemble" (Muhammad Rizwan) | seen | last comment ~Tue Dec 15, ~8:50 PM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| D-768425 | "Baseline 0.340 with stylometry + TF-IDF ensemble" (Muhammad Rizwan) | reviewed (cosmorin comment; newest comment hidden logged out) | last comment ~Wed Dec 16, ~8:15 AM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
 | D-? | "How big is your CV-LB gap?" | seen | last comment ~Tue Dec 15, ~11:50 PM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
-| D-? | Rittle, teammate request | seen (not relevant) | posted ~Wed Dec 16, ~2:50 AM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| D-768650 | Rittle, teammate request | seen (not relevant) | posted ~Wed Dec 16, ~2:50 AM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
 
 ### Notebooks and datasets
 | id | title | status | last activity seen | checked (CT) | who | notes live in |
 |---|---|---|---|---|---|---|
 | N-banany338/name-that-llm-0-738-explained-readers-glm-kimi | public 0.738 base of our margin30 | tried | - | Dec 14-15 | SM | ledger.md (lco-fa-margin30, 0.738) |
+| N-alexchilton/name-that-llm-0-744-what-moved-the-board | "0.744 what moved the board" | seen | listing updated ~13h before check | Wed Dec 16, ~9:30 AM | Tada | discussion-watch.md |
+| N-dennis6886/name-that-llm-glm-review-and-sibling-odds | V42 = base of the 0.744 replays (ATLAS 0.44 on lightningv08 V65) | seen | listing updated ~12h before check | Wed Dec 16, ~9:30 AM | Tada | discussion-watch.md |
+| N-kirilltym/glm-kimi-atlas-which-vote-changed-the-score | listing 0.743 | seen | listing updated ~6h before check | Wed Dec 16, ~9:30 AM | Tada | discussion-watch.md |
 | N-lightningv08/0-743-qwen3-8-27b-kimi-paired-atlas | 0.743 \| Qwen3.8-27B + Kimi + Paired ATLAS | captured | listing "updated 2d ago" | Dec 15 | AK | forks/, findings.md (0.743/0.744 analysis) |
 | N-? (aikhmelnytskyy) | 0-744-qwen27b-kimi-paired-atlas-tiebreak-lora24-cl | tried (guarded fork built, not yet submitted) | listing updated ~6h before check | Dec 15; listing Dec 16 | AK, GB, SM | forks/, ledger.md (lco-sm-744-edge) |
 | N-sanpier/0-734-glm-ramp-class-tagged-gpt-sibling-lm | "🏆 0.734 \| GLM Ramp + Class-Tagged GPT Sibling LM" (listing score 0.744). Current v12 = public 0.744 + Kimi-K3 referenced likelihood member; v2 = original class-tagged GPT LM notebook (author 0.733) | captured | current version 12; last run Dec 13, 7:58 AM CT | Wed Dec 16, ~9:15 AM | Tada; code diff by SM's Claude | discussion-watch.md follow-up; findings.md "The 0.744's Kimi vote may be a no-op on the hidden test" |
 | DS-sanpier/ntl-classlm-gpt4 | Class-Tagged GPT Sibling LM dataset | captured (already an input of our 0.743 / 0.744 forks; dataset page itself not loaded) | unknown | Wed Dec 16, ~8:00 AM | Tada | discussion-watch.md, follow-up section; forks/0-743..., forks/0-744... |
-| N-ozertuu/0-730-residual-sibling-gating-pb115-hybrid | "0.730+ \| Residual Sibling Gating + PB115 Hybrid" (listing score 0.744) | seen | updated ~2h before check | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
-| N-areebbb/0-744-every-model-leaves-a-fingerprint | "0.744 \| Every Model Leaves a Fingerprint" | seen | updated ~2h before check | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
-| N-ramprasadatluri/name-that-llm-multi-backbone-hybrid-ensemble | Multi-Backbone Hybrid Ensemble (listing 0.744) | seen | updated ~9h before check | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| N-ozertuu/0-730-residual-sibling-gating-pb115-hybrid | "0.730+ \| Residual Sibling Gating + PB115 Hybrid" (listing 0.744). v148, replay of dennis6886 V42 / lightningv08 V65 with ATLAS 0.40->0.44; own audit: 5 answers changed, +0.074 pp, bootstrap includes zero | reviewed | v148 run ~Wed Dec 16, ~8:35 AM CT | Wed Dec 16, ~9:30 AM | Tada | discussion-watch.md |
+| N-areebbb/0-744-every-model-leaves-a-fingerprint | "0.744 \| Every Model Leaves a Fingerprint". Page shows V47 of 53 (exact replay of V42); listing updated ~3h before check, newer version not visible logged out | reviewed (V47) | listing updated ~Wed Dec 16, ~6:30 AM CT | Wed Dec 16, ~9:30 AM | Tada | discussion-watch.md |
+| N-ramprasadatluri/name-that-llm-multi-backbone-hybrid-ensemble | Multi-Backbone Hybrid Ensemble (0.744). v8 "Subset DP", same settings as V42 replay, extra unused-looking stylometry dataset input | reviewed | v8 run ~Tue Dec 15, ~10:30 PM CT | Wed Dec 16, ~9:30 AM | Tada | discussion-watch.md |
 | DS-crtproduction/name-that-llm-open-pool | Open Pool (v22, 478,404 passages per snippet) | tried (used in our analyses) | unknown | Dec 15-16 | SM, GB, Tada | findings.md (gemini-3.7 pool forensics) |
 
 ### Other sources
@@ -105,3 +108,4 @@ Columns: id | title / topic | status | last activity seen | checked (CT) | who |
 | Wed Dec 16, ~7:50 AM | Tada | Leaderboard ?search=lco, discussion list (default and sort=published), Code tab by score | discussion-watch.md; no public notebook above 0.744 |
 | Wed Dec 16, ~8:00 AM | Tada | sanpier notebook (current v12) and its v2 copy | discussion-watch.md follow-up; Kimi referenced-member change is new to the repo |
 | Wed Dec 16, ~9:15 AM | SM's Claude | sanpier v12 code diffed vs our 0.744 fork | only change is the Kimi stage; 0.744 Kimi vote is all-or-nothing and gates fuse_pair; findings.md |
+| Wed Dec 16, ~9:30 AM | Tada | Discussion list (sort=published), Code tab by score, ozertuu / areebbb / ramprasadatluri notebooks | no new threads since ~7:30 AM; no notebook above 0.744 (18 at 0.744, mostly forks of one V42 replay); the three 0.744 notebooks add nothing beyond ATLAS 0.40->0.44 |

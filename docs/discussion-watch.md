@@ -58,3 +58,16 @@ a search-result summary; not verified.
   (reruns 0.729 / 0.728) after adding the class-LM stage; offline on 600 official GPT train texts, four-way +0.035, 18-way +0.0067. Stage weight there 0.5;
   skips itself with under 20 min left; about 0.2-0.35 s per text on 2x T4.
 - Our forks already carry that class-LM stage (CLM_W 0.60), so the GPT-sibling part is not new. The Kimi referenced member is the new part.
+
+## Check, Wed Dec 16 2026, ~9:30 AM CT (Tada)
+- Discussion: no new topics since ~7:30 AM CT. Two threads gained a comment we could not see logged out
+  (D-767523 kamal coin-flip pairs, last ~7:15 AM; D-768425 baseline 0.340, last ~8:15 AM). The visible cosmorin comment on
+  D-768425 repeats known numbers (TF-IDF+LinearSVC 0.3341 OOF; kirilltym LoRA+exact prompt match author 0.737 / copy 0.725;
+  kozykappa matched family calibration author 0.741 / copy 0.738).
+- Code tab by score: still no public notebook above 0.744. 18 notebooks sit at 0.744, most of them forks of one pipeline
+  (dennis6886 V42 on lightningv08 V65 with ATLAS paired-review weight 0.40 -> 0.44; MIX_FROM=6, GLM_ALPHA=0.55, CLM_W=0.60, Kimi and ATLAS on).
+- Read ozertuu (v148), areebbb (V47 of 53) and ramprasadatluri (v8): none differs in substance from the public 0.744 our forks already use.
+  ozertuu's own audit of the 0.40 -> 0.44 ATLAS change: 5 answers changed (3 fixed, 1 broken, 1 wrong-to-wrong), +0.074 pp, bootstrap
+  range includes zero. So the ATLAS weight is not worth a slot. Kimi attached as V1x3+V2 there vs V1x4 elsewhere; no stated effect.
+- Not yet opened: alexchilton "what moved the board" (0.744), dennis6886 V42 notebook, kirilltym "which vote changed the score" (0.743).
+
