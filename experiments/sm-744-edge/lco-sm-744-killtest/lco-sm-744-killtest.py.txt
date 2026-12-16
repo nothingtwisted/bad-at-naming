@@ -7605,7 +7605,7 @@ import threading as _eg_threading
 import time as _eg_time
 
 EDGE_RESERVE_MIN = 20.0  # absorbs Kaggle's 5-15 min input-mount overhead before NB_T0; matches tie-break reserve
-EDGE_NEED_MIN = {"glm": 80.0, "kimi": 50.0, "clm": 10.0, "atlas": 10.0}  # AK-reviewed thresholds (a1d3f0a)
+EDGE_NEED_MIN = {"glm": 80.0, "kimi": 50.0, "clm": 1.0, "atlas": 10.0}  # AK-reviewed thresholds (a1d3f0a)
 EDGE_LIMIT_S = 9 * 3600
 _EDGE = {"stop": None, "events": []}
 
@@ -9899,8 +9899,8 @@ if not FAST_COMMIT:
         return _clm_rep
 
     if globals().get("REHEARSAL", False):  # [ours killtest] reset the clock so CLM starts with 10.5 min before the edge, then must be killed
-        globals()["NB_T0"] = time.time() + EDGE_RESERVE_MIN * 60 + 10.5 * 60 - EDGE_LIMIT_S
-        print("KILLTEST: NB_T0 reset, 10.5 min before the edge at CLM start", flush=True)
+        globals()["NB_T0"] = time.time() + EDGE_RESERVE_MIN * 60 + 1.5 * 60 - EDGE_LIMIT_S
+        print("KILLTEST v2: NB_T0 reset, 1.5 min before the edge at CLM start (clm need 1 min; CLM took 3.4 min in v1)", flush=True)
     if edge_open("clm"):  # [ours]
         _eg = edge_begin("clm")  # [ours]
         try:
