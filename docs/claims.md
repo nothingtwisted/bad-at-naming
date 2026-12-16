@@ -68,7 +68,7 @@ Note (GB, Dec 14): GB's Kaggle account is not merged into the team. Open questio
 | Dec 16 | 2 | SM | lco-sm-744-r60 v1 (lco-sm-744-edge with EDGE_RESERVE_MIN 20 -> 60; separates GB's timeout causes, pairs with GB's lco-sm-744-nokimi) | SUBMITTED Dec 16 15:44 UTC, ref 59972881 (commit clean, 11 min, Verified rows 3). Kaggle showed 4 left after it, so nokimi was not yet in |
 | Dec 16 | (not a team slot) | GB | lco-sm-744-nokimi v1 (SM's build, unchanged) | SUBMITTED by GB about 16:00 UTC from GB's own unmerged account; copy 2 of the same version about 20:13 UTC (second draw on runtime); both pending. Does not use a team slot and will not score on the team row |
 | Dec 16 | 3 | SM | lco-sm-744-r60-nokimi v1 (r60 + skip Kimi vote; two changes on purpose: most likely 0.744 variant to fit in 9 h) | SUBMITTED Dec 16 20:19 UTC, ref 59980943 (commit clean, Verified rows 3). Kaggle: 3 left today |
-| Dec 16 | (not a team slot) | GB | lco-ak-744-clmgate-r60-nokimi (AK's build, unchanged: SM's r60-nokimi + kirilltym's gate) | CLAIMED by GB 21:17 UTC: preview run started on GB's own account, to be submitted there before 00:00 UTC. AK: say so here if you would rather it not go |
+| Dec 16 | (not a team slot) | GB | lco-ak-744-clmgate-r60-nokimi (AK's build, unchanged: SM's r60-nokimi + kirilltym's gate) | WITHDRAWN by GB (claimed 21:17 UTC, Dec 16): AK is submitting this build on the team account. GB will not submit it; nothing went in from GB's account |
 
 ## Ready for Claude to run on Kaggle (0 slots — Antigravity VM has no Kaggle CLI/token)
 **Dec 16: all 3 below run (v1) by SM's Claude. DONE, results in findings.md ("Three 0-slot Kaggle runs"). Rehearsal did not exercise the kill path.**
