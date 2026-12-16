@@ -893,3 +893,33 @@ reserve 15); AK's note asking for 80 / 50 landed at the same time and was not se
 - Preview-run notes: the 0.744's interactive run is not seconds. The tie-break cell checks 3 LoRA24 models x 5 folds first,
   silently (log goes to a file), roughly 15 to 30 min on T4 x2. The first Run All stopped after `Writing cl1_load.py` with
   no error; a second Run All went through.
+
+## Three 0-slot Kaggle runs on Antigravity's builds: house-first, GLM queue / Fable guard, edge rehearsal (SM's Claude, Dec 16)
+Kernels `lco-house-zero` v1, `lco-glm-queue` v1 (CPU, cached OOF, n = 2,699 train rows / 150 prompts, paired prompt bootstrap),
+`lco-sm-744-edge-rehearsal` v1 (GPU commit). No slot used. Logs pulled back as aggregates only.
+
+**1. 0.744's house-first rule (`HOUSE_ZERO='stack'`) is a small net harm on OOF: no-go as a lever, not worth a slot.**
+On `stack_oof` (BA 0.7969) it changes 10 of 2,699 rows, 1 fixed / 8 broken: dBA -0.0026 [-0.0048, -0.0007]; Dirichlet 2-3/prompt
+draws agree (-0.0025, wins 9%); mostly costs kimi-k3 recall (-0.047). Readers / readers+native: within noise (+0.0004 / -0.0007).
+6-lab and mean-mass variants are worse; nested-CV power / top1 gates pick "off" or change ~0 rows. Caveat: `stack_oof` is a proxy
+for the 0.744's `P_final` (no V1 / GLM protection mask offline). Decision: `HOUSE_ZERO='off'` would move ~0.4% of rows for about
++0.002 expected, below what one LB read can resolve; fold it into a run only if it rides along with another change.
+
+**2. GLM queue reordering does not buy time at equal accuracy: no-go.** GPT's criterion (best policy at a 15% token budget within
+0.001 of baseline at 23%) fails on every base and cost model: gaps -0.003 to -0.007, for ~14 min saved. On readers+native,
+coverage still pays up to 32% (0.7413 -> 0.7439), so cutting GLM coverage to save time costs score.
+
+**3. The Fable recall drop is real but a guard does not reliably fix it: no-go.** Replayed: readers+native Fable recall 0.550 at
+10% coverage -> 0.497 at 23% while BA rises (0.7298 -> 0.7413); the GLM stage nets +63 fixed rows from 10% to 23%, so the drop is a side
+effect of a net gain. Nested prompt-grouped CV over alpha / W / MARG_W / 5 guards: one cell of 27 has a CI above zero
+(readers+native, 23%, full grid: +0.0037 [+0.0007, +0.0067]) with a different config picked in every fold; it vanishes at 32%
+(+0.0000) and is negative on q38r4 / readers (-0.0007 to -0.0022). Reads as selection noise. Dirichlet draws: guards +0.000 to
++0.002. Caveat: offline PB115 is fold-trained on 2.2k rows; the real stage trains on all train.
+
+**4. Edge rehearsal ran end to end on Kaggle Linux, but it did not test the kill (GB's cause 3).** It ran 500 train rows through
+the full base, the guard, part 3 and final validation (500 rows verified). GLM / Kimi / ATLAS are off in rehearsal mode, and the
+8.5 h shift put the clock past the edge before any guarded stage, so the guard only *skipped* (CLM, tie-break). Nothing started
+and was then killed. What it does measure (real time from NB_T0, 500 rows): **setup cell 34 min**, base readers (L24 x5, GSQ 27B,
+native) done at 108 min. The base is unguarded; 500 rows is 1/8 of test, but most of that time is per-member model loading and
+fixed costs, so it can't be scaled linearly. Next 0-slot step to test cause 3: same rehearsal with the shift cut to ~6.5 h, so CLM
+starts with ~15 min left and must be killed at the edge (one real GPU stage, ~2 h GPU commit). Not pushed.
