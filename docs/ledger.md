@@ -23,6 +23,9 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | lco-sm-744-edge | 1 | public 0.744 + GB's edge guard (`lco-744-edge`) | edge guard with AK's thresholds (GLM 80 / Kimi 50 min), `EDGE_RESERVE_MIN` 20 (+ cell [59] 15->20 min), try/finally guard release in Kimi/CLM/ATLAS | ~0.744 (guard only acts on a slow run) | pushed Dec 15 ~22:57 UTC (SM); commit COMPLETE; Dec 15 slot 5 MISSED (auto-submit did not fire before 00:00 UTC), not yet submitted | | |
 | lco-cousin-v2 | 1 | ours (analysis, CPU) | mass-preserving cousin fusion on Gemma4/gpt-oss + stack_oof fold audit | | not submitted | stack_oof +0.002 [-0.002,+0.006]; no-go | 194 s |
 | lco-744-oof | 1 | ours (analysis, CPU) | [45] desync replay, calibration, GPT bound, stylometry, links, em_marginals | | not submitted | all no-go (see findings) | 545 s |
+| lco-house-zero | 1 | ours (Antigravity-built, SM's Claude reviewed + pushed Dec 16) | offline eval of 0.744 HOUSE_ZERO rule variants on cached OOF (CPU, aggregates only) | n/a (analysis) | no | | running |
+| lco-glm-queue | 1 | ours (Antigravity-built, SM's Claude reviewed + pushed Dec 16) | offline GLM queue policy + Fable-guard nested-CV replay (CPU, aggregates only) | n/a (analysis) | no | | running |
+| lco-sm-744-edge-rehearsal | 1 | lco-sm-744-edge v1 | `REHEARSAL_N 0 -> 500` + NB_T0 shifted -8.5 h on non-rerun (exercise edge-guard skip paths) | commit only; never submit | no | | running |
 
 Notes
 - Forks also set `is_private: true`, `enable_internet: false` (banany338 source had internet on), `machine_shape: NvidiaTeslaT4` (= T4 x2). Not counted as "changes".
