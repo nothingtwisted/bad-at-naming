@@ -60,7 +60,14 @@ def main() -> None:
     t_end = time.time() + MAX_MIN * 60
     while True:
         now = datetime.now(timezone.utc)
-        subs = api.competition_submissions(COMP)
+        try:
+            subs = api.competition_submissions(COMP)
+        except Exception as e:
+            print(f"{fmt(now)} poll failed ({type(e).__name__}), retrying", flush=True)
+            if time.time() + POLL_S > t_end:
+                break
+            time.sleep(POLL_S)
+            continue
         landed = []
         for s in subs:
             ref, status = str(s.ref), str(s.status).split(".")[-1].split(":")[0].strip("<> ")
