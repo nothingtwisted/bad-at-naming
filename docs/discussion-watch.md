@@ -111,3 +111,14 @@ a search-result summary; not verified.
 - piloli w044 / w048 "credited fork" notebooks (0.744, V1): say they run kirilltym's "Run E" code plus a credit cell; no weight change found.
 - banany338 V12 (n_exact 5 -> 7, submitted ~9:24 AM CT) is still scoring after ~3h.
 
+## Check, Wed Dec 16 2026, ~1:30 PM CT (Tada)
+- Discussion: nothing new since 12:15 PM (newest thread ~10h old, latest replies ~5h old). Code tab: still nothing above 0.744.
+- kirilltym "Which Vote Changed the Score?" V48 (run 12:49 PM CT, write-up only, code identical to V47) reports LB results for its
+  runs vs dennis6886 V42 (0.744), participant scores: Kimi 0.10 -> 0.15 when its pick reaches the pair = **0.739** (V44); same + style
+  check = 0.739 (V45); GPT-5.6 agreement gate = 0.744 (V47, tie); two others timed out. Takeaway: raising Kimi weight hurt on LB; the gate
+  ties, does not beat. https://www.kaggle.com/code/kirilltym/glm-kimi-atlas-which-vote-changed-the-score
+- aikhmelnytskyy tiebreak notebook V43 (run 12:57 PM CT, no score yet; best 0.744 on V40): one-line change, sibling tie-break gap CL6_M
+  0.25 -> 0.3 (same-family top-two under 0.3 log-prob gap). Our guarded fork is based on this notebook; watch for its score.
+  https://www.kaggle.com/code/aikhmelnytskyy/0-744-qwen27b-kimi-paired-atlas-tiebreak-lora24-cl
+- banany338 V12 (n_exact 7) still has no score after ~4h.
+
