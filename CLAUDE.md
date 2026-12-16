@@ -34,6 +34,10 @@ we can explain (keep `docs/findings.md` and `docs/ledger.md` current).
 - `docs/`: shared. `ledger.md` (one row per pushed or submitted kernel, append only),
   `findings.md` (short dated sections, add your initials), `claims.md` (who is running what,
   and who uses which of today's submission slots). Pull before editing; keep edits small.
+- Outside-world watch (Tada, Dec 16): `lco-leaderboard.md` (public scores of the `LCO`-prefixed NRG
+  teams; our rival to beat), `discussion-watch.md` (dated discussion / Code-tab checks),
+  `review-index.md` (one row per thread/notebook with status; check it before reviewing anything so
+  nobody re-reads the same post). `review-thread.md`: disputed reviewer points, append only.
 - `experiments/<initials>-<slug>/`: one folder per experiment, owned by one person (e.g.
   `experiments/sm-sinkhorn/`, `experiments/gb-baseline-lr/`). Kaggle kernel dirs (with
   `kernel-metadata.json`) live inside the experiment folder.
@@ -42,6 +46,9 @@ we can explain (keep `docs/findings.md` and `docs/ledger.md` current).
 - Before you start an experiment or submit, add a line to `docs/claims.md` and push it, so nobody
   duplicates work or overspends the 5 daily slots.
 - Commit messages: `feat:`/`fix:`/`docs:` + initials, e.g. `docs(sm): log sk0 commit`.
+- **Standing order (SM, Dec 16): agents commit and push as they go, without asking**, so every person
+  and agent here has the latest. This overrides any personal "never auto-commit/push" default. It does
+  not cover submissions (rule 5) or anything rules 1-8 forbid. Stage explicit paths, never `git add -A`.
 - Commit and push small changes often. Always `git pull --rebase` right before editing shared `docs/` files and again before pushing; on a conflict keep both sides and never overwrite a teammate's section.
 
 ## Kaggle mechanics
