@@ -77,3 +77,22 @@ a search-result summary; not verified.
   range includes zero. So the ATLAS weight is not worth a slot. Kimi attached as V1x3+V2 there vs V1x4 elsewhere; no stated effect.
 - Not yet opened: alexchilton "what moved the board" (0.744), dennis6886 V42 notebook, kirilltym "which vote changed the score" (0.743).
 
+## Check, Wed Dec 16 2026, ~10:15 AM CT (Tada)
+- Discussion: no new topics and no comments in the last hour. Code tab: still nothing above 0.744; no new 0.743/0.744 notebooks.
+  banany338/name-that-llm-0-744-explained-readers-glm-kimi now lists 0.744 and was updated ~9:25 AM CT (not re-read yet).
+- **kirilltym, "GLM Kimi ATLAS: Which Vote Changed the Score?"** https://www.kaggle.com/code/kirilltym/glm-kimi-atlas-which-vote-changed-the-score
+  (V47, updated ~3:00 AM CT Dec 16; public best 0.743 on V35, participant claim). Two things we do not have:
+  1. Agreement gate on the class-tagged GPT LM, for GPT-5.6 Luna/Sol/Terra only: keep CLM_W 0.60, but when it would overturn the
+     reader answer, retry at 0.40 and keep the original unless 0.40, both saved rankings and the prior agree. Offline (tag model refit
+     on 600 train replies, 5 folds, two replays of 44 batches; no GLM/Kimi): always-0.40 -40 / +77; agreement gate +6 / +53;
+     gate + GPT-5.5 fixed +9 / +61 (about six replies changed per replay). Small but positive in both replays; untested on LB above 0.743.
+     Our forks run CLM_W 0.60 with no gate, so this is a one-stage change we could fork (needs a slot).
+  2. ATLAS weight has a cliff between 0.4309 and 0.4310 from the 1% change cap: 68 corrections at 0.4309 vs 49 at 0.4310 (27 predictions
+     flip). Public single-line tests: mizeroluckygall 0.743 at 0.40 -> 0.744 at 0.44; aikhmelnytskyy 0.744 at both. Five tie-break runs all 0.743.
+- **alexchilton, "What Moved the Board"** (0.744): unchanged dennis6886 code with ATLAS 0.44. Author: "+0.001 over 0.743 is one sample
+  and inside the noise band; the same weight scored 0.741 in another author's copy"; estimates ~0.005 noise per public score; of 54 step-ups
+  in 187 submissions, 50 came from unchanged public notebooks (+0.210) and 4 from own changes (+0.010); "needs a new signal, not tuning."
+- **dennis6886, "GLM Review and Sibling Odds"** (V43): source of the 0.744 (V42, ATLAS 0.44); V43 tests ATLAS 0.48, no separate score visible.
+  Author notes the 0.44 notebooks share code, so they are not independent trials.
+- Takeaway vs our approach: ATLAS weight tuning is noise-level (matches ozertuu's audit). The kirilltym gate is the only new mechanism seen today.
+
