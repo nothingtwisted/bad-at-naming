@@ -62,3 +62,5 @@ Notes
 - Our team's standing at this check is the better of the two: `LCO | 🥴 Bad at Naming` 0.738 beats
   `TacoTaco1` 0.712, so our team stands at 0.738 (rank 1273).
 - Gap to LCO Make No Mistakes (0.744): 0.006, unchanged.
+
+- Wed Dec 16, ~4:30 PM CT (Tada): how to use the Kaggle CLI/API for the leaderboard, our submission status, discussions and team history, plus a method for matching a roster to leaderboard rows: see `docs/kaggle-cli.md`. The hourly leaderboard check now uses the CLI leaderboard CSV download.
