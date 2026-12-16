@@ -849,3 +849,23 @@ Same base (`lco-fa-margin30`, 0.738 at w = 0.30), one change each:
   near-identical runs submitted within 15 s of each other. That is a ~1 h spread from queueing / machine speed alone,
   with the slowest at 8.08 h on a fork that cut its deadlines by 30 min. Plan the 0.744 edge guard and any added stage
   against ~8 h, not the median.
+
+## The 0.744's Kimi vote may be a no-op on the hidden test (SM's Claude, Dec 16; reading only, nothing run)
+Source: sanpier's public notebook v12 (`sanpier/0-734-glm-ramp-class-tagged-gpt-sibling-lm`; local copy not committed because it
+embeds token ids of 8 train rows). It is the public 0.744 with one change, and its header says: "a score-encoded probe showed the cap
+fires on the hidden test, so the whole vote was discarded there." **That is a participant claim; we cannot check it without a slot.**
+What we can check in our own code (`forks/0-744-.../...py.txt`) is that the mechanism exists and is all-or-nothing:
+- `kimi_plan.update` (L6432-6433) raises if the vote changes > 25% of the rows Kimi read or > 8% of test. `kimi_apply.run` catches
+  it, keeps `OUT`, and leaves `plan.PAIR_HINT = None` (L9252, set only on success at L9322).
+- `fuse_pair` in ATLAS (L10403-10405) returns the logits unchanged when `PAIR_HINT is None`. So if the claim holds, **both** the Kimi vote
+  and the Kimi->ATLAS handoff (credited for part of 0.738 -> 0.743) do nothing on the hidden test, and 0.743/0.744 scored without them.
+- Cost: Kimi-K3 INT3 has no time cap in the 0.744. The 0.738 lineage capped it at 3,000 s probe / 4,000 s full (stage_map.md). The
+  edge guard still starts it with >= 50 min left.
+
+**Decision it informs:** (1) `USE_KIMI = False` on our guarded 0.744 is a candidate one-change submission. If sanpier is right it
+gives the same answers with roughly 50-80 min less runtime, which matters against the measured 8.08 h worst case. Same score
+(within +/-0.002) is consistent with the claim but doesn't prove it. A lower score refutes it. (2) sanpier's replacement (Kimi
+likelihood vs a Qwen3-4B-Base reference, linear offset fitted on 460 train rows, keeps the top 8% of changes instead of dropping all)
+reports 33 of 152 eligible rows changed on its offline mirror (21 fixed, 2 broken); no public score for v12 shown. Its inputs
+are identical to our 0.744's (`kernel-metadata.json` compared). Porting it is a code change inside the stage the edge guard wraps.
+Neither is submitted or claimed; first slot today still goes to plain `lco-sm-744-edge`.
