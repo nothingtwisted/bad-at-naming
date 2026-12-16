@@ -14,6 +14,7 @@ usage:
   python -I experiments/ak-clm-agree-gate/build_fork.py                 # base lco-sm-744-edge
   python -I experiments/ak-clm-agree-gate/build_fork.py --base r60      # base lco-sm-744-r60
   python -I experiments/ak-clm-agree-gate/build_fork.py --rehearsal 500 # 500 train rows as test (commit only)
+  add --owner akennedy1947 to push from AK's own Kaggle account
 """
 import argparse
 import json
@@ -148,6 +149,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", choices=sorted(BASES), default="edge")
     ap.add_argument("--rehearsal", type=int, default=0)
+    ap.add_argument("--owner", default=None, help="Kaggle account for the kernel id (default: same as base)")
     args = ap.parse_args()
 
     base = BASES[args.base]
@@ -184,7 +186,7 @@ def main():
     code_file = f"{slug}.ipynb"
     (dst / code_file).write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")
     meta.pop("id_no", None)
-    owner = meta["id"].split("/")[0]
+    owner = args.owner or meta["id"].split("/")[0]
     meta.update(id=f"{owner}/{slug}", title=slug, code_file=code_file,
                 is_private=True, enable_internet=False, enable_gpu=True, machine_shape="NvidiaTeslaT4")
     (dst / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
