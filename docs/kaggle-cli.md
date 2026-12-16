@@ -167,3 +167,6 @@ Cheap signals seen on Dec 16 (public pages, ~4:20 PM CT), unconfirmed as to who 
 - saifullahmohammed123 shows "Joined 2 days ago".
 - Leaderboard scan: only two team names start with "LCO" (Make No Mistakes, Bad at Naming). No username or
   team name contains "bonasera", "giacomo" or "nrg".
+
+## Discussion watch (from Wed Dec 16 2026, ~4:30 PM CT)
+Tada's hourly discussion / notebook check now uses the API instead of the browser: `api.competition_list_topics('name-that-llm', page=N)` for new threads and new replies (compare `lastCommentPostDate` with docs/review-index.md), topic comments via the API for full text, `kaggle kernels list --competition name-that-llm --sort-by dateRun|scoreDescending` and `kaggle kernels pull OWNER/SLUG -m` for notebooks. Notebook public scores and version numbers still come from the notebook's web page, opened only for relevant notebooks. Web pages are the fallback if the API fails.

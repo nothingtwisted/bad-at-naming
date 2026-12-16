@@ -13,6 +13,12 @@ fork lco-sm-744-edge built, not yet submitted (docs/ledger.md).
 > They run hourly on weekdays, 9 AM-5 PM CT, until the hackathon freeze on Fri Dec 18 2026 at
 > 10:00 AM CT. They are not GitHub Actions and nothing in this repo schedules them. Updates are
 > appended here, in docs/review-index.md and in docs/lco-leaderboard.md, and pushed to main.
+> **Method change (Wed Dec 16 2026, ~4:30 PM CT, per Star):** both checks now read Kaggle through the
+> Kaggle CLI/API (see docs/kaggle-cli.md). Discussions: threads and new replies are found via
+> `competition_list_topics` (`lastCommentPostDate`) and read via the API. Notebooks: `kernels list` /
+> `kernels pull`; the browser/web page is used only for a notebook's public score and version number,
+> which the API does not return. The leaderboard check downloads the full CSV and also tracks our
+> team's submission status.
 
 "Read" = the post or page text was opened. "Snippet only" = seen only as a title, a listing score, or
 a search-result summary; not verified.
