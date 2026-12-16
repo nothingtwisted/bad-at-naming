@@ -960,3 +960,20 @@ well before `NB_T0`). The runtime probe covers cause 1. This covers cause 2 with
   base ensemble is the suspect. A long wait is not conclusive (queue time may not count against the 9 h).
 - Limit: if inputs mount lazily, their cost lands inside the notebook's own clock, which is cause 1 either way.
 - Side result: the baseline's first real public score (train CV 0.31 to 0.36 for this family; never submitted before).
+
+## kirilltym's GPT-5.6 class-LM agreement gate: ported, rehearsal runs clean, touches almost nothing (AK, Dec 16; `experiments/ak-clm-agree-gate`)
+**What it is.** The class-LM (CLM) stage adds 0.60 x a tagged-LM log-prob to the four GPT scores. kirilltym's gate (V47; 0.744 on LB,
+a tie with its base) checks every GPT-5.6 answer CLM overturns: keep the original if CLM at 0.40, the pre-GSQ blend, the native-fold
+mean (each with a unique winner) and the prior all still rank it first. Disputes with gpt-5.5 are left alone. kirilltym's offline
+number: +6 / +53 over two replays, about six replies changed per replay.
+**Port.** Verbatim, two cells (`record_gpt_views` in infer.py, `corroborate_gpt` in CLM); falls back to plain 0.60 if the views file is
+missing. Built on edge, r60-nokimi (`lco-ak-744-clmgate-r60-nokimi`, waiting on SM's slot-3 score) and a 500-row rehearsal.
+**Rehearsal (commit run, akennedy1947, 500 train rows, GLM/Kimi/ATLAS off; aggregates only):**
+- Code path works on GPU: views file written and read (no `view_fallback`), CLM `applied`, run finished in ~1.6 h.
+- CLM routed 104 GPT rows and changed 4 (3.8%). The original answer was right on 3 of the 4, CLM's new answer on 0.
+- The gate reverted **0** of the 4 (`confirmed_incumbents` 0). Aggregates do not say which condition blocked it (one change went to gpt-5.5, which the gate never touches).
+- Caveat: these are train rows, so readers and the CLM head have seen them (BA 0.955). Do not read the 3-of-4 as a CLM verdict.
+**Reading.** The gate is a small, safe guard: on ~100 GPT rows it acts on a handful at most; here it acted on none. Expected LB effect is
+within noise (~0.005 per public score, alexchilton), in line with kirilltym's tie. Worth a slot only as a cheap add-on to a base that is
+already known to fit in 9 h, never instead of a runtime fix.
+
