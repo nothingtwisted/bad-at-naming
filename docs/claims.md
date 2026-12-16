@@ -5,11 +5,11 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 ## Experiments in flight
 | who | experiment folder | what | status |
 |---|---|---|---|
-| SM | experiments/sm-sinkhorn | 3 forks of 0.738 stack, Sinkhorn 0 / 0.6 (prepared; low expected value, probably not submitting) | commit runs stuck in GPU queue |
+| SM | experiments/sm-sinkhorn | 3 forks of 0.738 stack, Sinkhorn 0 / 0.6 (prepared; low expected value, probably not submitting) | superseded: the Sinkhorn forks were re-run from margin30 as lco-fm-sk0/sk60/sk100 and scored 0.727 / 0.737 / 0.737; Sinkhorn closed (see findings) |
 | SM | experiments/sm-e0-oof | E0 on all 7 public reader files (6 stage-1 readers + q38r4 OOF); Sinkhorn sweep | done: Sinkhorn=0 not worth a slot; readers under-predict gemini-3.7 |
-| SM | - | Submit path: browser interactive run + Quick Save bypasses batch queue (done). Discussion scan handed to a browser Claude session | in progress |
+| SM | - | Submit path: browser interactive run + Quick Save bypasses batch queue (done). Discussion scan handed to a browser Claude session | done: submit path works; discussion scan written in findings.md "Discussion scan (SM via a browser Claude session, Dec 14)" |
 | GB | experiments/gb-baseline-lr | TF-IDF + LR baseline with OOF diagnostics (0.3145) | done offline |
-| GB | experiments/gb-reader-oof | E0 done: q38r4 reader OOF loaded (0.6691, no fold column). Distinct labels within prompt groups: 0.799 true groups, 0.790 guessed | runs 10-11 done: final pass over stack-like rule is 0.000 at 2-3 per prompt, about +0.011 at 6+ (proxy). Drafting the cell in experiments/gb-final-distinct; wants one slot Tue |
+| GB | experiments/gb-reader-oof | E0 done: q38r4 reader OOF loaded (0.6691, no fold column). Distinct labels within prompt groups: 0.799 true groups, 0.790 guessed | runs 10-11 done: final pass over stack-like rule is 0.000 at 2-3 per prompt, about +0.011 at 6+ (proxy). Cell built in experiments/gb-final-distinct and scored 0.712 (see next row) |
 | GB | experiments/gb-final-distinct | Forks lco-fa-distinct (banany338 base, same as SM's runs) and lco-fb-distinct (kalidenaiarys V3), each reference + one cell: final distinct-label pass inside guessed prompt groups. Offline proxy: 0.000 at 2-3 per prompt, about +0.011 at 6+ | SCORED 0.712 public (Dec 15), 0.026 under the 0.738 reference. Not resubmitting the cell; see findings |
 
 | SM | experiments/sm-cousin-lik, sm-cousin-eval | Cousin likelihood (gpt-oss, Gemma 4) | DONE: no-go. gpt-oss +0.000, Gemma +0.003 offline at 40-70 min runtime; not submitting (see findings) |
@@ -22,9 +22,9 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | GB | experiments/gb-flash-curve | Run 15: before generating new gemini-3.6/3.8 text on a free tier, does more pool text for the Flash trio help on train's 450 Flash rows (learning curve 300 to 10,000 per model; train + pool)? Offline, no slot, nothing generated | DONE Dec 15: curve still rising at 10k per model (0.400 -> 0.542), all of it 3.6 and 3.8; 3.7 flat near 0.53. Not generating 3.6/3.8 (pool already has 3x that); see findings |
 
-| GB | experiments/gb-edge-guard | Edge guard for the public 0.743 / 0.744 (skip a late stage only when it can no longer finish; no margin). Built from AK's copies and stage map: `lco-744-edge` (1 inserted cell + 4 edits) | BUILT Dec 15, local smoke test passed; kill check passed on Kaggle (GB, about 21:55 UTC); fork itself not yet run on Kaggle, not submitted; AK to review |
+| GB | experiments/gb-edge-guard | Edge guard for the public 0.743 / 0.744 (skip a late stage only when it can no longer finish; no margin). Built from AK's copies and stage map: `lco-744-edge` (1 inserted cell + 4 edits) | BUILT Dec 15, local smoke test passed; kill check passed on Kaggle (GB, about 21:55 UTC); fork itself not yet run on Kaggle, not submitted. AK reviewed and asked for GLM 80 / Kimi 50 (findings.md "Review of lco-744-edge"). Those changes are in SM's lco-sm-744-edge, not in this copy, which still has GLM 40 / Kimi 15 / reserve 15. Do not submit this copy. |
 
-| SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | DONE: public 0.738 (ref 59915256). New base for all forks |
+| SM | experiments/sm-margin | lco-fa-margin30: 0.738 fork with 30 min reserved across all deadlines, after both Sinkhorn forks timed out | DONE: public 0.738 (ref 59915256). Team best. Base for the 0.738-lineage forks; later forks moved to the guarded 0.744 (review-thread.md "Agreed, no thread needed") |
 
 | AK | experiments/ak-e4-feasibility | E4 feasibility: offline check on the E0 reader OOF of where reader errors cluster, to decide if a small generative LM member could add diversity. No training or submission slot yet | DONE Dec 15: no-go. ~0.50 different-family proxies add <= +0.005 over readers and 0 after distinct pass or over a stack; 0.6B member costs only ~12 min, fails on accuracy (see findings) |
 
@@ -39,12 +39,12 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 | AK | experiments/ak-rebase-744 | Split with GB (Dec 15): AK supplies the 0.743 / 0.744 reference copies in `forks/` and a stage map; **GB's session writes the edge guard** (`experiments/gb-edge-guard`), AK reviews | DONE Dec 15: forks pushed, `experiments/ak-rebase-744/stage_map.md`. No Kaggle push, no slot |
 
 | SM | experiments/sm-gem37/member | gem37 follow-ups: pool-trained 3.7-vs-3.8 member on the stack OOF's 3.7/3.8 rows (nested weight); tongyuexiao 37/38 collection + matched pairs. CPU, no slot | DONE: no-go, best +0.002 [-0.002, +0.007] (see findings) |
-| SM | experiments/sm-744-edge | `lco-sm-744-edge`: GB's `lco-744-edge` + AK's thresholds + reserve 20 + try/finally (built by SM's Antigravity session; Claude diffed it vs GB's). Also built, not pushed: `lco-sm-743-edge` (Wed 0.743 vs 0.744), `lco-sm-744-desync-fix` (DROPPED, G1 resolved not a bug) | v1 pushed Dec 15 22:57 UTC; Slot 5 candidate. **GB: if you are submitting your own copy, tell SM so we don't burn two** |
+| SM | experiments/sm-744-edge | `lco-sm-744-edge`: GB's `lco-744-edge` + AK's thresholds + reserve 20 + try/finally (built by SM's Antigravity session; Claude diffed it vs GB's). Also built, not pushed: `lco-sm-743-edge` (Wed 0.743 vs 0.744), `lco-sm-744-desync-fix` (DROPPED, G1 resolved not a bug) | v1 pushed Dec 15 22:57 UTC; commit COMPLETE; Dec 15 slot 5 MISSED (auto-submit did not fire before 00:00 UTC), not yet submitted (ledger.md). **GB: if you are submitting your own copy, tell SM so we don't burn two** |
 | SM | experiments/sm-cousin-v2 | Mass-preserving cousin_eval v2 on saved Gemma4/gptoss features + stack_oof fold audit. CPU, no slot | DONE Dec 16: no-go; stack_oof folds clean (see findings) |
 | SM | experiments/sm-glm-queue | GLM queue reorder replay (TOKEN_LIMIT / shared_priority / ramp) + claude-fable-5 recall drop forensics & nested-CV fable_guard/alpha/W sweep. CPU, no slot | built (Antigravity); worth ~2 min CPU run for Fable recall drop (0.550->0.497) + equal-budget 15% vs 23% time savings |
 | SM | experiments/sm-744-oof | 0.744 Part 3 knob replay (CL6_M/CL6_C/HOUSE_ZERO), calibration, GPT-gate bound. CPU, no slot | DONE Dec 16: all no-go; HOUSE_ZERO sweep moved to `experiments/sm-house-zero` (see findings) |
 | SM | experiments/sm-house-zero | Offline eval of 0.744's asymmetric 3-house `HOUSE_ZERO='stack'` (4/7/7) vs off, 6-lab, size-normalized, power & top1-gated rules on `stack_oof`, `readers+native`, `readers`. CPU, no slot | built + local synthetic smoke test passed (Dec 16, Antigravity); ready for Claude to push `lco-house-zero` (~1 min CPU) |
-| SM | tools/sub_watch.py + .github/workflows/sub-watch.yml | GitHub Action polls pending submissions every 60 s and logs landing time / runtime to `docs/submission-watch.md` | needs repo secret `KAGGLE_API_TOKEN` |
+| SM | tools/sub_watch.py + .github/workflows/sub-watch.yml | GitHub Action polls pending submissions every 60 s and logs landing time / runtime to `docs/submission-watch.md` | working: logged the three lco-fm-sk* landings Dec 15-16 (docs/submission-watch.md) |
 
 ## Submission slots (5/day, reset 00:00 UTC = 6 PM CST)
 | date | slot | who | kernel/version | status |
