@@ -26,6 +26,7 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | lco-house-zero | 1 | ours (Antigravity-built, SM's Claude reviewed + pushed Dec 16) | offline eval of 0.744 HOUSE_ZERO rule variants on cached OOF (CPU, aggregates only) | n/a (analysis) | no | | running |
 | lco-glm-queue | 1 | ours (Antigravity-built, SM's Claude reviewed + pushed Dec 16) | offline GLM queue policy + Fable-guard nested-CV replay (CPU, aggregates only) | n/a (analysis) | no | | running |
 | lco-sm-744-edge-rehearsal | 1 | lco-sm-744-edge v1 | `REHEARSAL_N 0 -> 500` + NB_T0 shifted -8.5 h on non-rerun (exercise edge-guard skip paths) | commit only; never submit | no | | running |
+| lco-sm-744-nokimi | - (built locally, not pushed) | lco-sm-744-edge v1 | skip the Kimi vote cell only (`if False and USE_KIMI ...`); GLM queue unchanged (`NTL_KIMI=1` kept, since `USE_KIMI=False` would also reorder GLM) | same answers as lco-sm-744-edge if sanpier's 'cap fires on hidden test' holds; ~50-80 min less runtime | no | | |
 
 Notes
 - Forks also set `is_private: true`, `enable_internet: false` (banany338 source had internet on), `machine_shape: NvidiaTeslaT4` (= T4 x2). Not counted as "changes".

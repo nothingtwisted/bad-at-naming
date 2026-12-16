@@ -862,7 +862,7 @@ What we can check in our own code (`forks/0-744-.../...py.txt`) is that the mech
 - Cost: Kimi-K3 INT3 has no time cap in the 0.744. The 0.738 lineage capped it at 3,000 s probe / 4,000 s full (stage_map.md). The
   edge guard still starts it with >= 50 min left.
 
-**Decision it informs:** (1) `USE_KIMI = False` on our guarded 0.744 is a candidate one-change submission. If sanpier is right it
+**Decision it informs:** (1) Skipping the Kimi vote on our guarded 0.744 is a candidate one-change submission, built as `lco-sm-744-nokimi`. Don't use `USE_KIMI = False`: it also sets `NTL_KIMI=0`, which drops `kimi_plan.shared_priority` and the 20,000 reserved GLM positions (L6659-6690), so the GLM stage would change too. If sanpier is right it
 gives the same answers with roughly 50-80 min less runtime, which matters against the measured 8.08 h worst case. Same score
 (within +/-0.002) is consistent with the claim but doesn't prove it. A lower score refutes it. (2) sanpier's replacement (Kimi
 likelihood vs a Qwen3-4B-Base reference, linear offset fitted on 460 train rows, keeps the top 8% of changes instead of dropping all)
