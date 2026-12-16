@@ -8,6 +8,12 @@ Earlier scan: docs/findings.md, "## Discussion scan (SM via a browser Claude ses
 Our reference points: team best public 0.738 (lco-fa-margin30, docs/ledger.md); guarded public-0.744
 fork lco-sm-744-edge built, not yet submitted (docs/ledger.md).
 
+> **How this log is kept (added Wed Dec 16 2026, per Star):** the hourly discussion / public-notebook
+> check and the hourly leaderboard check are routines run by Tada (Star's assistant) outside this repo.
+> They run hourly on weekdays, 9 AM-5 PM CT, until the hackathon freeze on Fri Dec 18 2026 at
+> 10:00 AM CT. They are not GitHub Actions and nothing in this repo schedules them. Updates are
+> appended here, in docs/review-index.md and in docs/lco-leaderboard.md, and pushed to main.
+
 "Read" = the post or page text was opened. "Snippet only" = seen only as a title, a listing score, or
 a search-result summary; not verified.
 

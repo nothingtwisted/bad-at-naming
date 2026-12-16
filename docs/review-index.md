@@ -10,6 +10,7 @@ Works alongside the existing files, does not replace them:
 - `docs/ledger.md`: every pushed or submitted kernel and its score.
 - `docs/submission-watch.md`: landing times of our submissions.
 - `docs/discussion-watch.md`: dated write-ups of each discussion check.
+- How the checks run: Tada's hourly leaderboard and discussion checks are routines run outside this repo (weekdays, hourly 9 AM-5 PM CT, until the Fri Dec 18 10:00 AM CT freeze), not GitHub Actions. See the note at the top of `docs/lco-leaderboard.md`.
 
 ## Rules
 1. **One row per item, keyed by a stable id.**

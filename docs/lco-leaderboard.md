@@ -5,6 +5,18 @@ https://www.kaggle.com/competitions/name-that-llm/leaderboard?search=lco
 (the search also returns teams that do not start with "LCO"; those are ignored).
 Our team is listed as `LCO | 🥴 Bad at Naming`.
 
+Also tracked as part of our team (Star, Wed Dec 16 2026): the Kaggle user `tacotaco1`, which appears
+on the leaderboard as its own team row named `TacoTaco1` (search: `?search=tacotaco1`). It does not
+start with "LCO", so it is checked separately. Our team's standing is the better public score of
+`LCO | 🥴 Bad at Naming` and `TacoTaco1`.
+
+> **How this log is kept (added Wed Dec 16 2026, per Star):** the hourly leaderboard check and the
+> hourly discussion / public-notebook check are routines run by Tada (Star's assistant) outside this
+> repo. They run hourly on weekdays, 9 AM-5 PM CT, until the hackathon freeze on Fri Dec 18 2026 at
+> 10:00 AM CT. They are not GitHub Actions and nothing in this repo schedules them, so do not look for
+> a workflow that produces these updates. Each routine appends to its log (docs/lco-leaderboard.md,
+> docs/discussion-watch.md, plus docs/review-index.md) and pushes to main.
+
 Append a row only when something changes for an LCO-prefix team: score, entries, a new team
 appearing, or a team disappearing. Rank alone moves when other teams move, so a rank-only
 change is not logged as a change. Times are Central Time (CT) unless marked UTC.
@@ -37,3 +49,16 @@ Notes
   LCO Make No Mistakes 0.491 -> 0.744; Bad at Naming 0.712 -> 0.738.
 - The 0.712 was not on the team board: the team's only scores before margin30 (0.738, landed ~12:20 PM CT Tue)
   were the two Dec 14 runtime errors.
+
+## Snapshot Wed Dec 16 2026, ~9:12 AM CT: TacoTaco1 added as part of our team
+
+| checked (CT) | team (exact) | rank | public score | entries | last submit (Kaggle relative) | change |
+|---|---|---|---|---|---|---|
+| Wed Dec 16 2026, ~9:12 AM CT | LCO Make No Mistakes | 352 | 0.744 | 5 | 9h ago | unchanged (rank only) |
+| Wed Dec 16 2026, ~9:12 AM CT | LCO \| 🥴 Bad at Naming | 1273 | 0.738 | 6 | 18h ago | unchanged (rank only) |
+| Wed Dec 16 2026, ~9:12 AM CT | TacoTaco1 | 3569 | 0.712 | 3 | 17h ago | first reading; tracked as part of our team (Star, Dec 16) |
+
+- `TacoTaco1` has its own leaderboard row. It is not listed under `LCO | 🥴 Bad at Naming`.
+- Our team's standing at this check is the better of the two: `LCO | 🥴 Bad at Naming` 0.738 beats
+  `TacoTaco1` 0.712, so our team stands at 0.738 (rank 1273).
+- Gap to LCO Make No Mistakes (0.744): 0.006, unchanged.
