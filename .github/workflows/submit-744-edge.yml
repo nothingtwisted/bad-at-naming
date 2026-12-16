@@ -1,7 +1,5 @@
 name: submit-744-edge
 on:
-  push:
-    paths: [".github/workflows/submit-744-edge.yml"]
   workflow_dispatch:
 concurrency:
   group: submit-744-edge
@@ -14,7 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q kaggle
+      - run: pip install -q kaggle six
       - name: wait for commit, then submit once (before 00:00 UTC only)
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
