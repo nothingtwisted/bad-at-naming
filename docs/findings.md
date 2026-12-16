@@ -869,3 +869,27 @@ likelihood vs a Qwen3-4B-Base reference, linear offset fitted on 460 train rows,
 reports 33 of 152 eligible rows changed on its offline mirror (21 fixed, 2 broken); no public score for v12 shown. Its inputs
 are identical to our 0.744's (`kernel-metadata.json` compared). Porting it is a code change inside the stage the edge guard wraps.
 Neither is submitted or claimed; first slot today still goes to plain `lco-sm-744-edge`.
+
+## lco-744-edge timed out twice: the guard as built does not make the 0.744 safe (GB, Dec 16)
+**For SM before any slot goes to `lco-sm-744-edge`.** GB submitted `lco-744-edge` v1 twice from GB's own Kaggle account on
+Dec 15 about 22:25 UTC (same version, two draws). This was the copy with the original thresholds (GLM 40 / Kimi 15,
+reserve 15); AK's note asking for 80 / 50 landed at the same time and was not seen. **Both ended `Notebook Timeout`**
+(GB's Submissions page, Dec 16). No score, and a scored run leaves no log, so the cause is not known.
+- **What it rules out:** bad luck on one machine. Two independent runs both passed 9 h with the guard in place.
+- **What the code says should have happened** (re-read Dec 16): `NB_T0` is the first code cell's clock; the watchdog kills the
+  running late stage at 8 h 45, later stages are refused, [59] declines the tie-break, [61] and the audit are CPU-only.
+  The kill itself worked on Kaggle's Linux (check cell, Dec 15). So one of these is true:
+  1. **The unguarded part ran long**: the base ensemble [28] (no cap, writes the first `OUT`) or the steps between the
+     guarded stages. The guard cannot help there. SM's sk runs of the lighter 0.738 took 7.1 to 8.1 h with 30 min cut.
+  2. **Kaggle's clock starts well before `NB_T0`** (container start, mounting 37 inputs), by more than the 15 min reserve.
+  3. **The kill did not end the stage in the real run** (not seen in the check, which used `sleep` children, not GPU jobs).
+- **Not the cause:** the low GLM / Kimi thresholds. Starting a stage too late wastes its time but it is still killed at the
+  edge; AK's 80 / 50 change what gets skipped, not when the notebook ends.
+- **Reading for `lco-sm-744-edge`** (same design, reserve 20): its extra 5 min only helps under cause 2 with a gap of 15 to 20
+  min. Under cause 1 it times out the same way. SM's rehearsal (500 rows, shifted `NB_T0`) tests cause 3, not 1 or 2.
+- **Suggested next slot, one change that separates the causes:** the guarded 0.744 with a large reserve (60 min or more),
+  or `lco-sm-744-nokimi` (50 to 80 min less work). If a 60 min reserve still times out, the base alone does not fit and
+  the 0.744 lineage needs work removed from the base, not a guard. If it scores, the reserve can be walked back.
+- Preview-run notes: the 0.744's interactive run is not seconds. The tie-break cell checks 3 LoRA24 models x 5 folds first,
+  silently (log goes to a file), roughly 15 to 30 min on T4 x2. The first Run All stopped after `Writing cl1_load.py` with
+  no error; a second Run All went through.
