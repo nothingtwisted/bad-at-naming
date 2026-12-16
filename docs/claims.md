@@ -62,6 +62,7 @@ Note (GB, Dec 14): GB's Kaggle account is not merged into the team. Open questio
 | Dec 15 | 2-4 | SM | lco-fm-sk0 / sk60 / sk100 v1 | 0.727 / 0.737 / 0.737 |
 | Dec 15 | 5 | SM | lco-sm-744-edge v1 (guarded 0.744; replaces lco-fb-margin30) | MISSED: commit completed but auto-submit did not fire before 00:00 UTC. Slot unused |
 | Dec 16 | 2 | SM | lco-sm-744-r60 v1 (lco-sm-744-edge with EDGE_RESERVE_MIN 20 -> 60; separates GB's timeout causes, pairs with GB's lco-sm-744-nokimi) | SUBMITTED Dec 16 15:44 UTC, ref 59972881 (commit clean, 11 min, Verified rows 3). Kaggle showed 4 left after it, so nokimi was not yet in |
+| Dec 16 | (not a team slot) | GB | lco-sm-744-nokimi v1 (SM's build, unchanged) | SUBMITTED by GB about 16:00 UTC from GB's own unmerged account, one copy; pending. Does not use a team slot and will not score on the team row |
 
 ## Ready for Claude to run on Kaggle (0 slots — Antigravity VM has no Kaggle CLI/token)
 **Dec 16: all 3 below run (v1) by SM's Claude. DONE, results in findings.md ("Three 0-slot Kaggle runs"). Rehearsal did not exercise the kill path.**
