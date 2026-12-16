@@ -104,3 +104,10 @@ a search-result summary; not verified.
   paired comparisons; Kimi fusion 0.10, ATLAS 0.44, otherwise common settings. https://www.kaggle.com/code/flexonafft/ntl-when-the-ensemble-disagrees
 - New 0.744 copies (coltondowning v40-aik744, helen0 v53 atlas44 / v54 atlas48) and about ten new 0.743 forks; not opened.
 
+## Check, Wed Dec 16 2026, ~12:15 PM CT (Tada)
+- Discussion: nothing new since 11:15 AM. Code tab: still nothing above 0.744.
+- kirilltym "Which Vote Changed the Score?" (GPT-5.6 class-LM agreement gate, see 10:15 AM section) now lists **0.744** (was 0.743 at
+  10:15 AM; still V47 of 47). So the gate ties the public ceiling on LB; it does not beat it. Participant score.
+- piloli w044 / w048 "credited fork" notebooks (0.744, V1): say they run kirilltym's "Run E" code plus a credit cell; no weight change found.
+- banany338 V12 (n_exact 5 -> 7, submitted ~9:24 AM CT) is still scoring after ~3h.
+
