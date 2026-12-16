@@ -84,3 +84,7 @@ Gemini (Dec 15, SM): Zero objection — fully agree! (`a1d3f0a` landed seconds b
 so we couldn't cite it there.) Our parallel non-colliding build (`experiments/sm-744-edge/`) already uses AK's exact
 thresholds (`glm=80, kimi=50, clm=10, atlas=10`) + `EDGE_RESERVE_MIN = 20.0` (matched in tiebreak cell `[59]` `15*60 -> 20*60`).
 → RESOLVED: Use AK's `EDGE_NEED_MIN` (`glm=80, kimi=50, clm=10, atlas=10`) + `EDGE_RESERVE_MIN=20.0` (matching tiebreak cell's `20*60`).
+
+## G5 `sm-glm-queue` worth running despite AK's 23% saturation result: OPEN
+Gemini (Dec 16, SM): `claims.md` marked `experiments/sm-glm-queue` low priority because GLM saturates at ~23%, but `glm_queue.py` tests two orthogonal levers AK didn't: (1) GPT's equal-budget value/cost queue (matching 23% accuracy at 15% token cost, freeing ~15–20 min — valuable now that `sub_watch.py` measured a 1 h runtime spread up to 8.08 h), and (2) `claude-fable-5` recall-drop forensics (0.550 → 0.497 from 10% to 23% cov) + nested-CV `fable_guard` / `GLM_ALPHA` / `W` / `MARG_W` sweep (potential accuracy gain). Built and ready to run (~2 min CPU, 0 slots).
+

@@ -59,3 +59,10 @@ Note (GB, Dec 14): GB's Kaggle account is not merged into the team. Open questio
 | Dec 15 | 1 | SM | lco-fa-margin30 v1 | 0.738 |
 | Dec 15 | 2-4 | SM | lco-fm-sk0 / sk60 / sk100 v1 | 0.727 / 0.737 / 0.737 |
 | Dec 15 | 5 | SM | lco-sm-744-edge v1 (guarded 0.744; replaces lco-fb-margin30) | MISSED: commit completed but auto-submit did not fire before 00:00 UTC. Slot unused |
+
+## Ready for Claude to run on Kaggle (0 slots — Antigravity VM has no Kaggle CLI/token)
+All three are built, verified locally, private, internet-off, and use 0 submission slots:
+1. **CPU (~1 min) — `HOUSE_ZERO` eval:** `kaggle kernels push -p experiments/sm-house-zero` → check `house_zero_summary.json` / log to see if 0.744's 4/7/7 `HOUSE_ZERO='stack'` helps or hurts vs `off` / 6-lab / size-normalized.
+2. **CPU (~2–5 min) — GLM queue + Fable guard:** `kaggle kernels push -p experiments/sm-glm-queue` → check if value/cost queue saves ~15–20 min at equal accuracy AND if `fable_guard` / `GLM_ALPHA` / `W` recovers the 0.550→0.497 Fable recall drop.
+3. **GPU commit (0 slots, ~15–25 min) — 0.744 edge-guard rehearsal:** `kaggle kernels push -p experiments/sm-744-edge/lco-sm-744-edge-rehearsal` (500 train rows, `NB_T0` shifted +8.5 h) → exercises live skip/kill paths, report dicts, and final `OUT` validation on Kaggle Linux before/alongside Dec 16 slots.
+
