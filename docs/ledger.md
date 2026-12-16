@@ -15,9 +15,9 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | akennedy1947/ak-e4-timing (AK account) | 1 | ours (timing probe, T4) | Qwen3-0.6B 18-label likelihood cost; not a submission | n/a | no | | ~25 min (result: ~11-12 min per 4k test rows on 2 T4) |
 | akennedy1947/ak-glm-coverage (AK account) | 1 | ours (analysis, CPU) | GLM-stage replay on train at coverage 0-100% (time budget -> coverage); not a submission | n/a | no | | CPU, minutes |
 | lco-routing | 1 | ours (analysis, CPU) | routing feasibility on public OOF (L24 gate vs tbn12321 stack); not a submission | n/a | no | | ~1 min |
-| lco-fm-sk0 | 1 | lco-fa-margin30 (0.738) | `--sinkhorn 0.30 -> 0.0` | E0 offline -0.0014 vs 0.30; forum says flat | Dec 15 21:04 UTC, ref 59936489 | pending | |
-| lco-fm-sk60 | 1 | lco-fa-margin30 (0.738) | `--sinkhorn 0.30 -> 0.60` | E0 offline +0.0038 vs 0.30; forum says flat | Dec 15 21:04 UTC, ref 59936495 | pending | |
-| lco-fm-sk100 | 1 | lco-fa-margin30 (0.738) | `--sinkhorn 0.30 -> 1.0` | E0 offline +0.0061 vs 0.30; forum says flat | Dec 15 21:04 UTC, ref 59936498 | pending | |
+| lco-fm-sk0 | 1 | lco-fa-margin30 (0.738) | `--sinkhorn 0.30 -> 0.0` | E0 offline -0.0014 vs 0.30; forum says flat | Dec 15 21:04 UTC, ref 59936489 | **0.727** | 8.08 h submit-to-landed (sub_watch, +/-0.5 min) |
+| lco-fm-sk60 | 1 | lco-fa-margin30 (0.738) | `--sinkhorn 0.30 -> 0.60` | E0 offline +0.0038 vs 0.30; forum says flat | Dec 15 21:04 UTC, ref 59936495 | **0.737** | 7.11 h submit-to-landed (sub_watch, +/-0.5 min) |
+| lco-fm-sk100 | 1 | lco-fa-margin30 (0.738) | `--sinkhorn 0.30 -> 1.0` | E0 offline +0.0061 vs 0.30; forum says flat | Dec 15 21:04 UTC, ref 59936498 | **0.737** | 7.74 h submit-to-landed (sub_watch, +/-0.5 min) |
 | lco-gem37 | 1 | ours (analysis, CPU) | pool gemini-3.7 provenance + host-fitted 3.7/3.8 classifier; not a submission | n/a | no | | ~3 min |
 | lco-gem37-member | 1 | ours (analysis, CPU) | pool-trained 3.7-vs-3.8 member on stack OOF, nested weight; tongyuexiao collection; not a submission | n/a | no | | ~5 min |
 | lco-sm-744-edge | 1 | public 0.744 + GB's edge guard (`lco-744-edge`) | edge guard with AK's thresholds (GLM 80 / Kimi 50 min), `EDGE_RESERVE_MIN` 20 (+ cell [59] 15->20 min), try/finally guard release in Kimi/CLM/ATLAS | ~0.744 (guard only acts on a slow run) | pushed Dec 15 ~22:57 UTC (SM); commit COMPLETE; Dec 15 slot 5 MISSED (auto-submit did not fire before 00:00 UTC), not yet submitted | | |

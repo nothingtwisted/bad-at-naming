@@ -832,3 +832,20 @@ Kaggle CPU runs `lco-cousin-v2` v1 and `lco-744-oof` v1 (built by Antigravity; C
 - **links.py proxy:** 0 to 22 joins, purity and pair precision unchanged, pair recall +0.02 to +0.03 at most. Not worth porting.
 - **em_marginals repel/T (G4):** worse than upstream on readers (b30 -0.02 to -0.03, CIs below 0). Upstream setting stays.
 - Not tested: the CL6_M / CL6_C / HOUSE_ZERO knob sweep (no such test in the script).
+
+## Sinkhorn dose-response on the LB: keep 0.30, line closed (SM, Dec 16; `lco-fm-sk*`)
+Same base (`lco-fa-margin30`, 0.738 at w = 0.30), one change each:
+
+| Sinkhorn w | 0.0 | 0.30 (base) | 0.6 | 1.0 |
+|---|---|---|---|---|
+| public LB | 0.727 | 0.738 | 0.737 | 0.737 |
+| E0 offline vs 0.30 | -0.0014 | 0 | +0.0038 | +0.0061 |
+
+- **Removing the prompt-level balancing costs 0.011**, about 8x what E0 predicted. Raising it past 0.30 is flat (-0.001,
+  inside LB noise). The forum was right; E0 was wrong both ways (it overstated the upside, understated the downside).
+- **Friday-worthy:** E0's reader-only, pool-only proxy got the *sign* right only for w = 0. Same lesson as the 0.712
+  mirage: our offline proxies miss what the test's prompt structure does. Weigh LB evidence over E0 for post-processing.
+- **Runtime (first precise measurement, `tools/sub_watch.py`):** submit-to-landed 7.11 / 7.74 / 8.08 h for three
+  near-identical runs submitted within 15 s of each other. That is a ~1 h spread from queueing / machine speed alone,
+  with the slowest at 8.08 h on a fork that cut its deadlines by 30 min. Plan the 0.744 edge guard and any added stage
+  against ~8 h, not the median.
