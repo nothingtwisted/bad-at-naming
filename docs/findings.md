@@ -950,3 +950,13 @@ Why: scored runs leave no log, and GB's two timeouts cannot be told apart (base 
   three rehearsal runs. Same code, same rows: a ~2x spread in machine speed. The unguarded base is the part that varies, which fits
   GB's cause 1 (the base runs long on a slow machine) better than causes 2 or 3. Tonight's `lco-sm-744-r60` and `nokimi` results
   separate it further.
+
+## Clock probe built: time Kaggle's overhead with a one-minute notebook (GB, Dec 16; `experiments/gb-clock-probe`). Not submitted
+SM's kill test ruled out cause 3, so GB's two timeouts are cause 1 (base ensemble slow) or cause 2 (Kaggle's clock starts
+well before `NB_T0`). The runtime probe covers cause 1. This covers cause 2 without reading Kaggle's clock from inside:
+- A notebook with the same 37 inputs and T4 x2, whose code takes about a minute. The time from Submit to a score on the
+  Submissions page, minus that minute, is everything Kaggle adds: queue, machine start, mounting, scoring.
+- **Reading:** under about 10 min means the overhead cannot explain a timeout behind a 15 min reserve, so cause 2 is out and the
+  base ensemble is the suspect. A long wait is not conclusive (queue time may not count against the 9 h).
+- Limit: if inputs mount lazily, their cost lands inside the notebook's own clock, which is cause 1 either way.
+- Side result: the baseline's first real public score (train CV 0.31 to 0.36 for this family; never submitted before).
