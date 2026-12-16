@@ -4,6 +4,7 @@ Polls every POLL_S seconds for up to MAX_MIN minutes while anything is pending. 
 row to docs/submission-watch.md: landed in (last poll seen pending, first poll seen complete], runtime
 measured from the submit time (includes any queue wait). State survives restarts in docs/submission-watch.json.
 Run: python tools/sub_watch.py  (needs KAGGLE_API_TOKEN). Set GIT_PUSH=1 to commit and push each update.
+Watching your own (non-team) Kaggle account: set WATCH_TAG=<initials> so it writes docs/submission-watch-<initials>.*
 """
 
 import json
@@ -19,8 +20,10 @@ COMP = "name-that-llm"
 POLL_S = int(os.environ.get("POLL_S", 60))
 MAX_MIN = float(os.environ.get("MAX_MIN", 340))
 ROOT = Path(__file__).resolve().parents[1]
-STATE = ROOT / "docs" / "submission-watch.json"
-LOG = ROOT / "docs" / "submission-watch.md"
+TAG = os.environ.get("WATCH_TAG", "")  # set per account (e.g. gb) when watching a non-team Kaggle account
+_SUFFIX = f"-{TAG}" if TAG else ""
+STATE = ROOT / "docs" / f"submission-watch{_SUFFIX}.json"
+LOG = ROOT / "docs" / f"submission-watch{_SUFFIX}.md"
 HEADER = (
     "# Submission watch (auto, tools/sub_watch.py)\n\n"
     "Landed in (last seen pending, first seen complete], UTC. Runtime = landed - submitted (includes queue wait).\n\n"

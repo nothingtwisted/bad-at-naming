@@ -75,8 +75,13 @@ we can explain (keep `docs/findings.md` and `docs/ledger.md` current).
   `tools/sub_watch.py` logs each landing (window + runtime + score) to `docs/submission-watch.md`.
   Local: `GIT_PUSH=1 MAX_MIN=720 python tools/sub_watch.py`. Cloud (laptop offline): Actions ->
   `submission-watch` -> Run workflow (`gh workflow run submission-watch -f max_min=340`; one run
-  lasts about 5.5 h). Run one or the other, never both (same files). It only watches submissions that
-  exist when it starts, so restart it after a new submit. GitHub `schedule:` cron never fired for us; don't rely on it.
+  lasts about 5.5 h). Run one or the other, never both (same files). It sees only the account its token
+  belongs to and picks up new pending submissions while running; it exits once nothing is pending, so start
+  it again after a submit if it has stopped. GitHub `schedule:` cron never fired for us; don't rely on it.
+- **Submitting from your own (non-team) Kaggle account? Run your own watcher, tagged:**
+  `WATCH_TAG=<initials> GIT_PUSH=1 MAX_MIN=720 python tools/sub_watch.py` (with your own token). It writes
+  `docs/submission-watch-<initials>.md/.json`, so it never collides with the team watcher. Start it right
+  after you submit; nobody else can see your account's submissions.
 - While the local watcher runs it rewrites `docs/submission-watch.json` every minute: use
   `git pull --rebase --autostash` and commit with explicit paths in that checkout.
 
