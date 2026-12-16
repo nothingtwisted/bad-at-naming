@@ -64,3 +64,25 @@ Notes
 - Gap to LCO Make No Mistakes (0.744): 0.006, unchanged.
 
 - Wed Dec 16, ~4:30 PM CT (Tada): how to use the Kaggle CLI/API for the leaderboard, our submission status, discussions and team history, plus a method for matching a roster to leaderboard rows: see `docs/kaggle-cli.md`. The hourly leaderboard check now uses the CLI leaderboard CSV download.
+
+## All six hackathon teams, Wed Dec 16 2026, ~4:48 PM CT (SM)
+
+Leaderboard CSV snapshot 22:48 UTC. Rows were matched to the hackathon roster by name, email, past LCO
+team rosters (Home Credit, OTTO) and TeamId proximity. The person-to-account mapping is kept **local only**
+(not in this repo, by design: coworker identities). Team numbers follow the organiser's team list. Each
+team's standing = best public score over its members' rows (most members submit from solo accounts, like
+our TacoTaco1); confirm with Nate that this is how teams are counted.
+
+| hackathon team | best public | rows found | confidence |
+|---|---|---|---|
+| Team 1 | 0.743 | 2 | one row high, the 0.743 row medium |
+| Team 2 | 0.743 | 3 | high (confirmed via a past LCO team name) |
+| Team 3 (us) | 0.738 | 2 | known |
+| Team 4 | 0.743 | 1 | high |
+| Team 5 | 0.739 | 3-4 | high |
+| Team 6 (LCO Make No Mistakes) | 0.744 | 1 | known |
+
+- All six within 0.738-0.744: the 0.01 tie rule covers every team; we are lowest. Clearing the tie on
+  score needs >= ~0.755.
+- Several roster members have no row yet (not submitted, or unrecognised usernames), incl. two whose
+  past usernames we know. New TeamIds near 17612000-17615000 are worth a look in `lb_diff.py` output.
