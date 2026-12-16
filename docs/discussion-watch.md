@@ -1,0 +1,60 @@
+# Discussion and public-notebook watch
+
+Monitors https://www.kaggle.com/competitions/name-that-llm/discussion and the Code tab
+(https://www.kaggle.com/competitions/name-that-llm/code?sortBy=scoreDescending) for new posts and
+notebooks that could help, especially notebooks scoring above what we use.
+Index of what has been reviewed, with the rule for new vs already seen: `docs/review-index.md`.
+Earlier scan: docs/findings.md, "## Discussion scan (SM via a browser Claude session, Dec 14)".
+Our reference points: team best public 0.738 (lco-fa-margin30, docs/ledger.md); guarded public-0.744
+fork lco-sm-744-edge built, not yet submitted (docs/ledger.md).
+
+"Read" = the post or page text was opened. "Snippet only" = seen only as a title, a listing score, or
+a search-result summary; not verified.
+
+## Initial review, Wed Dec 16 2026, ~7:50 AM CT (rechecked ~7:51 AM CT)
+
+### Public notebook ceiling
+- **No public notebook scores above 0.744.** Code tab sorted by score: top entries all 0.744, next
+  tier 0.743. Many 0.744 entries are forks or re-titled copies. (Listing read; notebooks not opened.)
+- Notebook titles are not scores: several 0.744 listings carry older numbers in the title, e.g.
+  "🏆 0.734 | GLM Ramp + Class-Tagged GPT Sibling LM" and "0.730+ | Residual Sibling Gating + PB115
+  Hybrid" both list 0.744.
+
+### New since the Dec 14 scan
+| item | when | status | why it matters |
+|---|---|---|---|
+| sanpier, "🏆 0.734 \| GLM Ramp + Class-Tagged GPT Sibling LM" (notebook sanpier/0-734-glm-ramp-class-tagged-gpt-sibling-lm; dataset sanpier/ntl-classlm-gpt4) | notebook listing updated ~3h before first check | **Reviewed** Wed Dec 16, ~8:00 AM CT (current version 12, via Kaggle's public notebook source; the earlier v2 copy on GitHub Lee-Jungwoo/name-that-llm was also read) | The current version is **not** the class-tagged GPT notebook its title says. It is aikhmelnytskyy's public 0.744 pipeline plus one change: the Kimi-K3 vote is turned off and Kimi-K3 becomes a "referenced likelihood member" (K3 log-likelihood compared with a Qwen3-4B-Base reference; a linear fusion fitted on official train adds an offset to the kimi-k3 logit; cap 8% of rows; no reference pass after 8 h). The page shows Best Score 0.744 (V11); the notebook text itself gives no public score for the Kimi change, only an offline mirror result (33 of 152 eligible rows changed, 21 fixed, 2 broken). The class-tagged GPT sibling LM itself (Qwen3-4B-Base + LoRA, reads each GPT-answered row under the tags Model: <class>, re-picks among gpt-5.5 / 5.6-luna / sol / terra) is **already inside** our 0.743 and 0.744 forks (dataset sanpier/ntl-classlm-gpt4 attached; CLM_W 0.60; same pinned head hash). So no new GPT-sibling idea here. The Kimi referenced-member change is new to us and not in the repo; it would need an offline check first, and it changes the Kimi stage that our edge guard wraps. |
+| HALX2158, "Own LoRA members that helped in OOF but hurt on the LB (17 submissions on a 0.683 base)", discussion/768433 | posted ~15h before check | Read | Every own member added raised the OOF evaluator and lowered the LB (e.g. Mistral-7B -0.004, Granite -0.010); removals agreed in sign; weight changes did not. Same lesson as our Sinkhorn LB result and GB run 13: trust LB over OOF for additions. |
+| cosmorin, "How We Reached 0.743 in Name That LLM" | posted ~7h before check | Read (via cosmorin's profile page) | Faithful reproduction of lightningv08's public 0.743 landed at 0.743. Earlier copies landed below the author's number: kozykappa 0.741 -> 0.738 (-0.003), kirilltym 0.737 -> 0.725 (-0.012). Expect copies to land at or below the author's score. |
+| cosmorin, "How We Reached 0.738 in Name That LLM: Matched Family Calibration" | posted ~11h before check | Read (via profile page) | Same verification method and numbers as above. |
+| kamal, "Some model pairs look like coin flips to char n-grams..." | last comment ~38m before check | Snippet only (cosmorin's reply) | cosmorin quotes kamal reporting fable-5 vs glm-5.3 pairwise AUC 0.975 and vs glm-5.3-flash 0.973 on public final-stack OOF. Unverified participant claim. |
+| Carrot Production, "Just publish a new pool" | last comment ~13h before check | Snippet only | Open Pool v22, 478,404 passages. Repo already uses v22 (findings.md, gemini-3.7 pool forensics). |
+
+### Seen but not read
+- dsddsdo, "Stylometry on train.csv: punctuation separates families..." (~9h)
+- yujiujiang, "How much did the GLM likelihood features contribute...", discussion/768488 (~12h; opening post is a question)
+- "Baseline 0.340 with stylometry + TF-IDF ensemble" (last comment ~11h)
+- "How big is your CV-LB gap?" (last comment ~8h)
+- Rittle, teammate request (~5h; not relevant)
+
+### Compared with the Dec 14 scan
+- Still holds: small test groups; late post-processing cell with no effect in the rerun; Sinkhorn flat
+  on LB (confirmed by our lco-fm-sk* results 0.727 / 0.737 / 0.737 vs 0.738); LB noise about ±0.002.
+- Stale: the scan's "0.737 lineage" as the public top. Public top is now 0.744.
+- Closed: the cousin-likelihood idea from the scan (NO-GO, findings.md Dec 16).
+
+### Other public sources
+- https://autoresearch-arena.github.io/contests/name-that-llm/ : public submission ledger with each
+  entry scored against a matched control; most added members scored below their parent. Useful as a
+  list of failed ideas. Page is dated Nov 30.
+- Several public GitHub repos pushed Dec 14-16 (e.g. Dana-Lev/name-that-llm, Nurlybay/Kaggle-name-that-llm,
+  Rjaat/name-that-llm). Not reviewed.
+
+## Follow-up, Wed Dec 16 2026, ~8:00 AM CT: sanpier notebook read
+- Read the current public source of sanpier/0-734-glm-ramp-class-tagged-gpt-sibling-lm (version 12; last run Dec 13, 7:58 AM CT).
+  The dataset page itself did not load for us; its description reads "Tells gpt-5.5 / 5.6-luna / sol / terra apart by tag-conditioned likelihood".
+- Current content: public 0.744 (aikhmelnytskyy) + Kimi-K3 as a referenced likelihood member instead of a vote. Inputs match our 0.744 fork's inputs.
+- Older version 2 (GitHub copy, Dec 12) is the original "GLM queue ramp + class-tagged GPT sibling LM" notebook: author reports public 0.733, from 0.730
+  (reruns 0.729 / 0.728) after adding the class-LM stage; offline on 600 official GPT train texts, four-way +0.035, 18-way +0.0067. Stage weight there 0.5;
+  skips itself with under 20 min left; about 0.2-0.35 s per text on 2x T4.
+- Our forks already carry that class-LM stage (CLM_W 0.60), so the GPT-sibling part is not new. The Kimi referenced member is the new part.

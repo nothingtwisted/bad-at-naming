@@ -1,0 +1,106 @@
+# Review index: discussion threads, notebooks and outside sources
+
+Shared index so every agent (browser agents, Claude sessions, Tada) can see what has
+already been reviewed, captured or tried, and can tell whether an item is new.
+Started by Tada, Wed Dec 16 2026.
+
+Works alongside the existing files, does not replace them:
+- `docs/findings.md`: the full notes (dated sections with initials).
+- `docs/claims.md`: who is running what and who holds today's slots.
+- `docs/ledger.md`: every pushed or submitted kernel and its score.
+- `docs/submission-watch.md`: landing times of our submissions.
+- `docs/discussion-watch.md`: dated write-ups of each discussion check.
+
+## Rules
+1. **One row per item, keyed by a stable id.**
+   - Discussion thread: `D-<id>`, e.g. `D-758021` from `.../discussion/758021`.
+   - Notebook: `N-<owner>/<slug>`, e.g. `N-sanpier/0-734-glm-ramp-class-tagged-gpt-sibling-lm`.
+   - Dataset: `DS-<owner>/<slug>`. Other web page or GitHub repo: `W-<url>`.
+   - If a thread id is not known (only a title was seen), use `D-?` plus the title, and fill in the id
+     the next time someone opens it.
+2. **Status** (one of):
+   - `seen`: listed or title seen, not opened.
+   - `snippet`: only a search summary, listing score or someone else's quote was read. Not fully read.
+   - `reviewed`: the thread or notebook text was opened and read.
+   - `captured`: reviewed, and the useful content is written into the repo (say where).
+   - `tried`: we ran or submitted something based on it (link the ledger row or experiment folder).
+   - `no-go`: tried or checked offline and dropped (say where the result is).
+   Status only moves forward, except `captured` -> `tried` -> `no-go`. Never delete a row; update it.
+3. **Last activity seen**: the newest post/comment time (threads) or "Updated" time (notebooks) that
+   was visible when the item was checked. Kaggle shows relative times ("7h ago"); convert to an
+   approximate CT time and mark it `~`. Write `unknown` if not visible.
+4. **When is something new?**
+   - A thread or notebook whose id is **not in this index** is new.
+   - An item **in the index** is new activity if its current last-activity time is later than the
+     recorded "last activity seen". Then re-open it, and update the row (status stays or moves forward).
+   - `seen` or `snippet` items are not "reviewed": they still need a full read before anyone relies on them.
+   - A changed notebook score in the Code tab listing counts as new activity for that notebook.
+5. **Before reviewing**, read this index and `docs/claims.md`. **After reviewing**, update the row,
+   add a line to the check log below, and put the notes in `docs/findings.md` or
+   `docs/discussion-watch.md`. `git pull --rebase` before editing; commit as `docs(<initials>): ...`.
+6. Record scores exactly as shown, and say whether they are participant claims or our own results.
+
+## Index
+
+Columns: id | title / topic | status | last activity seen | checked (CT) | who | notes live in
+
+### Discussion threads
+| id | title / topic | status | last activity seen | checked (CT) | who | notes live in |
+|---|---|---|---|---|---|---|
+| D-758021 | Late post-processing cell has no effect in hidden rerun (vishu phalswal) | captured | unknown | Mon Dec 14 | SM (browser Claude session) | findings.md "Discussion scan (SM via a browser Claude session, Dec 14)" |
+| D-751544 | Pseudo-labelling / external data and rules (Jehan Bhathena); no host answer | captured | unknown | Mon Dec 14 | SM (browser session) | findings.md Discussion scan; 01_brief.md; 03_experiment_plan.md E1 |
+| D-767213 | anokas: whole-test-set inference allowed (unofficial) | reviewed, not captured | unknown | Mon Dec 14 | browser session (per Star's pasted report) | not in repo |
+| D-765465 | Pseudo-labels in train simulation, ~0 gain (kaykay) | captured | unknown | Mon Dec 14 | SM (browser session) | findings.md Discussion scan |
+| D-765699 | ~1-2 passages per prompt; Hungarian no LB change | captured | unknown | Mon Dec 14 | SM (browser session) | findings.md Discussion scan |
+| D-766920 | ~3 texts per group (telemetry); ±0.002 noise (Darren2049) | captured | unknown | Mon Dec 14 | SM (browser session) | findings.md Discussion scan |
+| D-750768 | "4,000 / 18 ≈ 222" prompts speculation (Ace) | reviewed, not captured | unknown | Mon Dec 14 | browser session (per Star's report) | not in repo |
+| D-758516 | Passages per prompt, said to be unanswered (mentioned in 761507) | seen | unknown | Mon Dec 14 | browser session (per Star's report) | not in repo |
+| D-767293 | Rajhans pipeline write-up; Sinkhorn full/half/none; gains by stage | captured (partly) | unknown | Mon Dec 14 | SM (browser session) | findings.md Discussion scan (Sinkhorn, gains); centring, late 27B, 27B swap not captured |
+| D-761507 | Same-code reruns 0.725/0.725/0.723; Areeb Ali and Vladislav ablations | captured (partly) | unknown | Mon Dec 14 | SM (browser session) | findings.md Discussion scan (noise only) |
+| D-767360 | GPU queue; staff (Dustin) Saturday quota reset | captured | unknown | Mon Dec 14 | SM (browser session) | findings.md Discussion scan |
+| D-764540 | TPU wait of 5 days | reviewed, not captured | unknown | Mon Dec 14 | browser session (per Star's report) | not in repo |
+| D-767955 | Late starts; T4 ~15% slower (participant) | reviewed, not captured | unknown | Mon Dec 14 | browser session (per Star's report) | not in repo |
+| D-751754 | Runs failing after 3-4 h; no daily-limit discussion | reviewed, not captured | unknown | Mon Dec 14 | browser session (per Star's report) | not in repo |
+| D-767222 | claude-fable-5 labelled GLM; removing ntl-generations lifts fable recall | captured (partly) | unknown | Mon Dec 14 | SM (browser session) | findings.md Discussion scan (0.195 -> 0.282 only) |
+| D-766139 | Andrij tie-break 0.729 -> 0.730; distinct-labels idea did nothing twice | captured (partly) | unknown | Mon Dec 14 | SM (browser session) | findings.md Discussion scan (distinct-labels only) |
+| D-763827 | HALX2158 own LoRA parts on 0.683 base, 0.673 to 0.679 | reviewed, not captured | unknown | Mon Dec 14 | browser session (per Star's report) | not in repo |
+| D-763824 | Licence-clean forks, losses 0.006 to 0.010 | reviewed, not captured | unknown | Mon Dec 14 | browser session (per Star's report) | not in repo |
+| D-767025 | Hungarian / Sinkhorn group balancing, no change | captured | unknown | Mon Dec 14 | SM (browser session) | findings.md Discussion scan |
+| D-766982 | Balancing predicted class ratio, no LB change | captured | unknown | Mon Dec 14 | SM (browser session) | findings.md Discussion scan |
+| D-767844 | Byte-identical 0.733 fork reproduced exactly | captured | unknown | Mon Dec 14 | SM (browser session) | findings.md Discussion scan |
+| D-768433 | HALX2158: own LoRA members helped in OOF, hurt on LB (17 submissions) | reviewed | posted ~Tue Dec 15, ~4:50 PM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| D-768488 | yujiujiang: how much did GLM likelihood features contribute | reviewed (opening post only; a question, no answers) | posted ~Tue Dec 15, ~7:50 PM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| D-? | cosmorin, "How We Reached 0.743 in Name That LLM" | reviewed (via cosmorin profile page) | posted ~Wed Dec 16, ~12:50 AM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| D-? | cosmorin, "How We Reached 0.738 in Name That LLM: Matched Family Calibration" | reviewed (via profile page) | posted ~Tue Dec 15, ~8:50 PM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| D-? | kamal, "Some model pairs look like coin flips to char n-grams..." | snippet | last comment ~Wed Dec 16, ~7:12 AM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| D-? | Carrot Production, "Just publish a new pool" | snippet | last comment ~Tue Dec 15, ~6:50 PM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| D-? | dsddsdo, "Stylometry on train.csv: punctuation separates families..." | seen | posted ~Tue Dec 15, ~10:50 PM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| D-? | "Baseline 0.340 with stylometry + TF-IDF ensemble" (Muhammad Rizwan) | seen | last comment ~Tue Dec 15, ~8:50 PM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| D-? | "How big is your CV-LB gap?" | seen | last comment ~Tue Dec 15, ~11:50 PM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| D-? | Rittle, teammate request | seen (not relevant) | posted ~Wed Dec 16, ~2:50 AM CT | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+
+### Notebooks and datasets
+| id | title | status | last activity seen | checked (CT) | who | notes live in |
+|---|---|---|---|---|---|---|
+| N-banany338/name-that-llm-0-738-explained-readers-glm-kimi | public 0.738 base of our margin30 | tried | - | Dec 14-15 | SM | ledger.md (lco-fa-margin30, 0.738) |
+| N-lightningv08/0-743-qwen3-8-27b-kimi-paired-atlas | 0.743 \| Qwen3.8-27B + Kimi + Paired ATLAS | captured | listing "updated 2d ago" | Dec 15 | AK | forks/, findings.md (0.743/0.744 analysis) |
+| N-? (aikhmelnytskyy) | 0-744-qwen27b-kimi-paired-atlas-tiebreak-lora24-cl | tried (guarded fork built, not yet submitted) | listing updated ~6h before check | Dec 15; listing Dec 16 | AK, GB, SM | forks/, ledger.md (lco-sm-744-edge) |
+| N-sanpier/0-734-glm-ramp-class-tagged-gpt-sibling-lm | "🏆 0.734 \| GLM Ramp + Class-Tagged GPT Sibling LM" (listing score 0.744). Current v12 = public 0.744 + Kimi-K3 referenced likelihood member; v2 = original class-tagged GPT LM notebook (author 0.733) | reviewed | current version 12; last run Dec 13, 7:58 AM CT | Wed Dec 16, ~8:00 AM | Tada | discussion-watch.md, follow-up section |
+| DS-sanpier/ntl-classlm-gpt4 | Class-Tagged GPT Sibling LM dataset | captured (already an input of our 0.743 / 0.744 forks; dataset page itself not loaded) | unknown | Wed Dec 16, ~8:00 AM | Tada | discussion-watch.md, follow-up section; forks/0-743..., forks/0-744... |
+| N-ozertuu/0-730-residual-sibling-gating-pb115-hybrid | "0.730+ \| Residual Sibling Gating + PB115 Hybrid" (listing score 0.744) | seen | updated ~2h before check | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| N-areebbb/0-744-every-model-leaves-a-fingerprint | "0.744 \| Every Model Leaves a Fingerprint" | seen | updated ~2h before check | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| N-ramprasadatluri/name-that-llm-multi-backbone-hybrid-ensemble | Multi-Backbone Hybrid Ensemble (listing 0.744) | seen | updated ~9h before check | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| DS-crtproduction/name-that-llm-open-pool | Open Pool (v22, 478,404 passages per snippet) | tried (used in our analyses) | unknown | Dec 15-16 | SM, GB, Tada | findings.md (gemini-3.7 pool forensics) |
+
+### Other sources
+| id | what | status | checked (CT) | who | notes live in |
+|---|---|---|---|---|---|
+| W-https://autoresearch-arena.github.io/contests/name-that-llm/ | public submission ledger vs matched controls | reviewed | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+| W-github Dana-Lev/name-that-llm, Nurlybay/Kaggle-name-that-llm, Rjaat/name-that-llm | public repos | seen | Wed Dec 16, ~7:50 AM | Tada | discussion-watch.md |
+
+## Check log
+| checked (CT) | who | what was checked | result |
+|---|---|---|---|
+| Mon Dec 14 | SM's browser Claude session | Discussion tab, ~20 of 30 latest threads opened | findings.md "Discussion scan (SM via a browser Claude session, Dec 14)"; some points in the pasted report were not copied into findings.md |
+| Wed Dec 16, ~7:50 AM | Tada | Leaderboard ?search=lco, discussion list (default and sort=published), Code tab by score | discussion-watch.md; no public notebook above 0.744 |
+| Wed Dec 16, ~8:00 AM | Tada | sanpier notebook (current v12) and its v2 copy | discussion-watch.md follow-up; Kimi referenced-member change is new to the repo |
