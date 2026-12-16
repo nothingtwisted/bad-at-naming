@@ -86,3 +86,21 @@ our TacoTaco1); confirm with Nate that this is how teams are counted.
   score needs >= ~0.755.
 - Several roster members have no row yet (not submitted, or unrecognised usernames), incl. two whose
   past usernames we know. New TeamIds near 17612000-17615000 are worth a look in `lb_diff.py` output.
+
+## Snapshot Wed Dec 16 2026, ~5:25 PM CT (Tada): two new team submissions, still pending
+
+| checked (CT) | team (exact) | rank | public score | entries | last submit (UTC) | change |
+|---|---|---|---|---|---|---|
+| Wed Dec 16 2026, ~5:25 PM CT | LCO Make No Mistakes | 389 | 0.744 | 5 | 2026-12-16 05:47:11 UTC (Tue Dec 15, 11:47 PM CT) | unchanged (rank only) |
+| Wed Dec 16 2026, ~5:25 PM CT | LCO \| 🥴 Bad at Naming | 1454 | 0.738 | 6 | 2026-12-15 21:03:57 UTC (Tue Dec 15, 3:03 PM CT) | unchanged (rank only) |
+| Wed Dec 16 2026, ~5:25 PM CT | TacoTaco1 | 3637 | 0.712 | 3 | 2026-12-15 22:25:23 UTC (Tue Dec 15, 4:25 PM CT) | unchanged (rank only) |
+
+- Leaderboard CSV snapshot 23:24:58 UTC (5:24 PM CT), Kaggle CLI. Member lists unchanged (Bad at Naming:
+  akennedy1947, nitramnaes; TacoTaco1: tacotaco1). No LCO-prefix team appeared or disappeared; TacoTaco1 still present.
+- Our team's standing: better of Bad at Naming 0.738 and TacoTaco1 0.712 = 0.738. Gap to LCO Make No
+  Mistakes (0.744): 0.006, unchanged.
+- Change logged: two new submissions from our Kaggle team since the 4:08 PM CT check, both PENDING:
+  - 59984152 lco-sm-744-r60-nokimi-hz0, submitted 5:06 PM CT (23:06 UTC)
+  - 59984292 lco-sm-744-r60-nokimi copy 2 (runtime draw), submitted 5:14 PM CT (23:14 UTC)
+- Still PENDING, not yet scored: 59972881 lco-sm-744-r60 (submitted 9:44 AM CT, ~7 h 40 min ago),
+  59980943 lco-sm-744-r60-nokimi (2:19 PM CT), 59982631 lco-ak-744-clmgate-r60-nokimi (3:35 PM CT).
