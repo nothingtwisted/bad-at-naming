@@ -40,9 +40,9 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 
 | SM | experiments/sm-gem37/member | gem37 follow-ups: pool-trained 3.7-vs-3.8 member on the stack OOF's 3.7/3.8 rows (nested weight); tongyuexiao 37/38 collection + matched pairs. CPU, no slot | DONE: no-go, best +0.002 [-0.002, +0.007] (see findings) |
 | SM | experiments/sm-744-edge | `lco-sm-744-edge`: GB's `lco-744-edge` + AK's thresholds + reserve 20 + try/finally (built by SM's Antigravity session; Claude diffed it vs GB's). Also built, not pushed: `lco-sm-743-edge` (Wed 0.743 vs 0.744), `lco-sm-744-desync-fix` (DROPPED, G1 resolved not a bug) | v1 pushed Dec 15 22:57 UTC; Slot 5 candidate. **GB: if you are submitting your own copy, tell SM so we don't burn two** |
-| SM | experiments/sm-cousin-v2 | Mass-preserving cousin_eval v2 on saved Gemma4/gptoss features + stack_oof fold audit. CPU, no slot | built (Antigravity), not reviewed, not run |
+| SM | experiments/sm-cousin-v2 | Mass-preserving cousin_eval v2 on saved Gemma4/gptoss features + stack_oof fold audit. CPU, no slot | DONE Dec 16: no-go; stack_oof folds clean (see findings) |
 | SM | experiments/sm-glm-queue | GLM queue reorder replay (TOKEN_LIMIT / shared_priority / ramp) + claude-fable-5 recall drop. CPU, no slot | built (Antigravity), not reviewed, not run; low priority (AK: GLM saturates ~23%) |
-| SM | experiments/sm-744-oof | 0.744 Part 3 knob replay (CL6_M/CL6_C/HOUSE_ZERO), calibration, GPT-gate bound. CPU, no slot | built (Antigravity), not reviewed, not run |
+| SM | experiments/sm-744-oof | 0.744 Part 3 knob replay (CL6_M/CL6_C/HOUSE_ZERO), calibration, GPT-gate bound. CPU, no slot | DONE Dec 16: all no-go; CL6/HOUSE_ZERO sweep not in script (see findings) |
 | SM | tools/sub_watch.py + .github/workflows/sub-watch.yml | GitHub Action polls pending submissions every 60 s and logs landing time / runtime to `docs/submission-watch.md` | needs repo secret `KAGGLE_API_TOKEN` |
 
 ## Submission slots (5/day, reset 00:00 UTC = 6 PM CST)
@@ -57,4 +57,4 @@ Add a line before starting an experiment or using a submission slot. Remove or m
 Note (GB, Dec 14): GB's Kaggle account is not merged into the team. Open question for the team before GB submits: Kaggle's standard rules forbid private code sharing outside a team and using separate entries to get around the daily limit. Check the competition Rules tab and with Nate.
 | Dec 15 | 1 | SM | lco-fa-margin30 v1 | 0.738 |
 | Dec 15 | 2-4 | SM | lco-fm-sk0 / sk60 / sk100 v1 | submitted 21:04 UTC (refs 59936489 / 59936495 / 59936498), pending |
-| Dec 15 | 5 | SM | lco-sm-744-edge v1 (guarded 0.744; replaces lco-fb-margin30) | commit run started 22:57 UTC; submit before 00:00 UTC unless GB submits his copy |
+| Dec 15 | 5 | SM | lco-sm-744-edge v1 (guarded 0.744; replaces lco-fb-margin30) | MISSED: commit completed but auto-submit did not fire before 00:00 UTC. Slot unused |

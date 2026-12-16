@@ -20,7 +20,9 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | lco-fm-sk100 | 1 | lco-fa-margin30 (0.738) | `--sinkhorn 0.30 -> 1.0` | E0 offline +0.0061 vs 0.30; forum says flat | Dec 15 21:04 UTC, ref 59936498 | pending | |
 | lco-gem37 | 1 | ours (analysis, CPU) | pool gemini-3.7 provenance + host-fitted 3.7/3.8 classifier; not a submission | n/a | no | | ~3 min |
 | lco-gem37-member | 1 | ours (analysis, CPU) | pool-trained 3.7-vs-3.8 member on stack OOF, nested weight; tongyuexiao collection; not a submission | n/a | no | | ~5 min |
-| lco-sm-744-edge | 1 | public 0.744 + GB's edge guard (`lco-744-edge`) | edge guard with AK's thresholds (GLM 80 / Kimi 50 min), `EDGE_RESERVE_MIN` 20 (+ cell [59] 15->20 min), try/finally guard release in Kimi/CLM/ATLAS | ~0.744 (guard only acts on a slow run) | pushed Dec 15 ~22:57 UTC (SM), not yet submitted | | |
+| lco-sm-744-edge | 1 | public 0.744 + GB's edge guard (`lco-744-edge`) | edge guard with AK's thresholds (GLM 80 / Kimi 50 min), `EDGE_RESERVE_MIN` 20 (+ cell [59] 15->20 min), try/finally guard release in Kimi/CLM/ATLAS | ~0.744 (guard only acts on a slow run) | pushed Dec 15 ~22:57 UTC (SM); commit COMPLETE; Dec 15 slot 5 MISSED (auto-submit did not fire before 00:00 UTC), not yet submitted | | |
+| lco-cousin-v2 | 1 | ours (analysis, CPU) | mass-preserving cousin fusion on Gemma4/gpt-oss + stack_oof fold audit | | not submitted | stack_oof +0.002 [-0.002,+0.006]; no-go | 194 s |
+| lco-744-oof | 1 | ours (analysis, CPU) | [45] desync replay, calibration, GPT bound, stylometry, links, em_marginals | | not submitted | all no-go (see findings) | 545 s |
 
 Notes
 - Forks also set `is_private: true`, `enable_internet: false` (banany338 source had internet on), `machine_shape: NvidiaTeslaT4` (= T4 x2). Not counted as "changes".

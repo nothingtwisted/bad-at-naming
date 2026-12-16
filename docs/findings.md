@@ -816,3 +816,19 @@ Dec 15 slot 5 closes at 6 PM CST (00:00 UTC); whether it goes to `lco-744-edge` 
 - G3: rebase to 0.744 for score, not for tiebreaker eligibility (the window is measured against the top NRG team).
 - G4: `em_marginals` repulsion not divided by `T` is an upstream design choice. Only an OOF knob sweep, not a bug.
 - C1: edge guard uses AK's `EDGE_NEED_MIN` (GLM 80, Kimi 50, CLM 10, ATLAS 10) + `EDGE_RESERVE_MIN = 20` (tie-break cell [59] matched). Built as `lco-sm-744-edge`.
+
+## Offline: cousin v2 and 0.744 OOF diagnostics (SM, Dec 16; `experiments/sm-cousin-v2`, `experiments/sm-744-oof`). No slot
+Kaggle CPU runs `lco-cousin-v2` v1 and `lco-744-oof` v1 (built by Antigravity; Claude read the logs). Nothing earns a slot.
+- **Cousin likelihoods, lab mass preserved:** the old +0.003 for Gemma4 on readers was mostly the leak. Fixed: readers +0.000,
+  readers+native -0.002, stack_oof +0.002 [-0.002, +0.006] (prompt bootstrap). gpt-oss is 0 to -0.003 everywhere.
+  **Gemma4/gpt-oss cousin line closed.** (The script's "CI on mean" over 200 sparse draws is too narrow: the draws are resamples of the
+  same 2,699 rows, not independent. Use the prompt-bootstrap CI.)
+- **`stack_oof` folds are cleanly prompt-grouped** (150 prompts, 0 spanning folds). Gemini's inflation worry about the 0.797 reference does not hold.
+- **G1 confirmed offline:** the `[45]` desync replay changes BA by exactly 0.0000.
+- **Calibration** (19-parameter temperature+bias, length-bucket T): all within +/-0.002, CIs straddle 0. No-go.
+- **Length-invariant stylometry** (46 features) vs pngy_residual: -0.002 to +0.0015. No-go.
+- **GPT-error bound (stack_oof):** 155 GPT errors; 0.744's Part 3 can reach only 10 (max +0.004). Most of the rest are GPT-predicted with
+  margin >= 0.2 (105 rows, max +0.039 if all fixed, 60-160w mostly). A ceiling, not a gain: a better GPT within-family reader is the only route.
+- **links.py proxy:** 0 to 22 joins, purity and pair precision unchanged, pair recall +0.02 to +0.03 at most. Not worth porting.
+- **em_marginals repel/T (G4):** worse than upstream on readers (b30 -0.02 to -0.03, CIs below 0). Upstream setting stays.
+- Not tested: the CL6_M / CL6_C / HOUSE_ZERO knob sweep (no such test in the script).
