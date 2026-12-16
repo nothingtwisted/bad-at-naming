@@ -1,8 +1,10 @@
 name: submission-watch
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/30 * * * *"
+    inputs:
+      max_min:
+        description: "minutes to keep polling (0 = one poll, then commit and exit)"
+        default: "340"
 concurrency:
   group: sub-watch
   cancel-in-progress: false
@@ -25,3 +27,4 @@ jobs:
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           GIT_PUSH: "1"
+          MAX_MIN: ${{ inputs.max_min }}
