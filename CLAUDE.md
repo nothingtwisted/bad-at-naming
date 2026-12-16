@@ -60,6 +60,18 @@ we can explain (keep `docs/findings.md` and `docs/ledger.md` current).
   - `kaggle competitions submissions name-that-llm`
 - If a CLI command fails on auth or the corporate network, stop and tell the user; the fallback is
   uploading the notebook in the browser.
+- **CLI setup gotchas (SM, Dec 16):** `pip install kaggle six`: Kaggle CLI 2.x imports `six` without
+  declaring it (both GitHub Actions failed on this Dec 15 and cost a slot). On the NRG network also
+  `pip install pip-system-certs` (SSL inspection). Run as `python -m kaggle` if not on PATH, with
+  `PYTHONIOENCODING=utf-8` (our team name has an emoji). No admin? Use the portable `gh` zip, not winget.
+- **Measuring scored runtime:** Kaggle exposes no completion time, only the submit time, so poll.
+  `tools/sub_watch.py` logs each landing (window + runtime + score) to `docs/submission-watch.md`.
+  Local: `GIT_PUSH=1 MAX_MIN=720 python tools/sub_watch.py`. Cloud (laptop offline): Actions ->
+  `submission-watch` -> Run workflow (`gh workflow run submission-watch -f max_min=340`; one run
+  lasts about 5.5 h). Run one or the other, never both (same files). It only watches submissions that
+  exist when it starts, so restart it after a new submit. GitHub `schedule:` cron never fired for us; don't rely on it.
+- While the local watcher runs it rewrites `docs/submission-watch.json` every minute: use
+  `git pull --rebase --autostash` and commit with explicit paths in that checkout.
 
 ## Working style
 - One change per submission, so each score teaches something.

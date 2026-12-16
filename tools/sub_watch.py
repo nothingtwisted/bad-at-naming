@@ -40,12 +40,13 @@ def fmt(d: datetime) -> str:
 def git_push(msg: str) -> None:
     if os.environ.get("GIT_PUSH") != "1":
         return
-    subprocess.run(["git", "add", str(STATE), str(LOG)], cwd=ROOT, check=True)
-    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
+    paths = [str(STATE), str(LOG)]
+    subprocess.run(["git", "add", *paths], cwd=ROOT, check=True)
+    if subprocess.run(["git", "diff", "--cached", "--quiet", "--", *paths], cwd=ROOT).returncode == 0:
         return
-    subprocess.run(["git", "commit", "-qm", msg], cwd=ROOT, check=True)
+    subprocess.run(["git", "commit", "-qm", msg, "--", *paths], cwd=ROOT, check=True)
     for _ in range(5):
-        subprocess.run(["git", "pull", "-q", "--rebase"], cwd=ROOT)
+        subprocess.run(["git", "pull", "-q", "--rebase", "--autostash"], cwd=ROOT)
         if subprocess.run(["git", "push", "-q"], cwd=ROOT).returncode == 0:
             return
         time.sleep(10)
