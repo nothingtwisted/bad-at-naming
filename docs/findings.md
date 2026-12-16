@@ -938,3 +938,15 @@ Why: scored runs leave no log, and GB's two timeouts cannot be told apart (base 
   machine; SM's three sk runs spread over about 1 h.
 - Tested: build asserts (66 source cells unchanged, 2 inserted), synthetic smoke test of both cells in preview and scored mode.
   Not run on Kaggle.
+
+## Edge-guard kill works on real GPU workers: GB's timeout cause 3 ruled out (SM's Claude, Dec 16; `lco-sm-744-killtest` v1/v2, 0 slots)
+500-row rehearsal of `lco-sm-744-edge` (GLM / Kimi / ATLAS off in rehearsal), clock reset right before the CLM guard.
+- v1 (CLM given 10.5 min): CLM routed 104 rows and finished in 3.4 min, so nothing was killed. Inconclusive.
+- v2 (CLM need 10 -> 1 min, 1.5 min left): CLM started its GPU workers, **the watchdog stopped them at the edge** (log: "edge reached
+  ... stopping worker processes" at +1.5 min), CLM returned `skipped`, and the notebook carried on through part 3 and final validation
+  (500 rows verified) in about 10 s. So the kill + `try/finally` path works on Kaggle Linux with real GPU children.
+- Caveat: tested on CLM only. GLM / Kimi / ATLAS use the same `edge_begin` / `edge_end` wrapper but their own worker code.
+- **Side finding on cause 1:** the identical 500-row base (setup + readers + GSQ + native) reached CLM at 108, 92 and 57 min in the
+  three rehearsal runs. Same code, same rows: a ~2x spread in machine speed. The unguarded base is the part that varies, which fits
+  GB's cause 1 (the base runs long on a slow machine) better than causes 2 or 3. Tonight's `lco-sm-744-r60` and `nokimi` results
+  separate it further.
