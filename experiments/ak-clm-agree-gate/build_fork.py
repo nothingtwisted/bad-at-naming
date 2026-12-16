@@ -13,6 +13,7 @@ If the views file is missing or malformed the CLM stage falls back to today's be
 usage:
   python -I experiments/ak-clm-agree-gate/build_fork.py                 # base lco-sm-744-edge
   python -I experiments/ak-clm-agree-gate/build_fork.py --base r60      # base lco-sm-744-r60
+  python -I experiments/ak-clm-agree-gate/build_fork.py --base r60-nokimi  # base lco-sm-744-r60-nokimi (SM slot 3, Dec 16)
   python -I experiments/ak-clm-agree-gate/build_fork.py --rehearsal 500 # 500 train rows as test (commit only)
   add --owner akennedy1947 to push from AK's own Kaggle account
 """
@@ -24,6 +25,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 BASES = {
     "edge": ROOT / "experiments/sm-744-edge/lco-sm-744-edge",
     "r60": ROOT / "experiments/sm-744-edge/lco-sm-744-r60",
+    "r60-nokimi": ROOT / "experiments/sm-744-edge/lco-sm-744-r60-nokimi",
 }
 
 # ---- A. infer.py ------------------------------------------------------------------------------
