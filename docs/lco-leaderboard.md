@@ -28,10 +28,12 @@ Notes
 | as of | team | public score | source |
 |---|---|---|---|
 | Tue Dec 15 2026 | LCO Make No Mistakes | 0.491 | reported by Star (confirmed Dec 16) |
-| Tue Dec 15 2026 | Bad at Naming | 0.717 | reported by Star (confirmed Dec 16) |
+| Tue Dec 15 2026 | Bad at Naming | 0.712 | corrected from 0.717 (misremembered); GB's lco-fa-distinct from GB's own Kaggle account (ledger.md) |
 
 - These are Star's own observations from Tuesday. We did not fetch them from the leaderboard, and
   the repo does not record them. Star noted the other team's history is not visible to us and that
   one team member is not on our Kaggle team yet.
 - Change from Tuesday (Star-reported) to this morning's fetched snapshot:
-  LCO Make No Mistakes 0.491 -> 0.744; Bad at Naming 0.717 -> 0.738.
+  LCO Make No Mistakes 0.491 -> 0.744; Bad at Naming 0.712 -> 0.738.
+- The 0.712 was not on the team board: the team's only scores before margin30 (0.738, landed ~12:20 PM CT Tue)
+  were the two Dec 14 runtime errors.
