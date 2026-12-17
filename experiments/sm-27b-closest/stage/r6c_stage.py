@@ -56,5 +56,6 @@ def run(wheel_dir, ids, texts, work, labels, log=print, deadline=0.0, root="/kag
     probs = np.exp(logits)
     probs /= probs.sum(1, keepdims=True)
     probs[~ok] = 1.0 / len(labels)
+    np.savez(work / "q27_final.npz", ids=np.array([str(i) for i in ids]), labels=np.array(labels), probs=probs, ok=ok)  # for the end re-rank
     log(f"r6c 27B scored {int(ok.sum())}/{len(ids)} rows in {time.monotonic() - started:.0f} s")
     return probs, ok

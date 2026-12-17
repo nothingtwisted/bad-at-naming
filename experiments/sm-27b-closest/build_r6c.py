@@ -10,6 +10,7 @@ ap.add_argument("--slug", required=True)
 ap.add_argument("--base", default="experiments/sm-744-edge/lco-sm-744-r60")
 ap.add_argument("--rehearsal", type=int, default=0)
 ap.add_argument("--deadline-h", type=float, default=5.5)
+ap.add_argument("--fam-w", type=float, default=0.0)
 a = ap.parse_args()
 
 root = pathlib.Path(__file__).resolve().parents[2]
@@ -60,6 +61,12 @@ gi = next(i for i, c in enumerate(nb["cells"]) if code(c).startswith("%%writefil
 for k, name in enumerate(("r6c_stage.py", "r6c_infer.py")):
     nb["cells"].insert(gi + 1 + k, {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
                                     "source": f"%%writefile {name}\n" + (stage_dir / name).read_text(encoding="utf-8")})
+
+if a.fam_w > 0:
+    pi = [i for i, c in enumerate(nb["cells"]) if code(c).startswith("# ---- ours: part 3")]
+    assert len(pi) == 1
+    cell = (stage_dir / "fam_rerank_cell.py").read_text(encoding="utf-8").replace("__W__", str(a.fam_w))
+    nb["cells"].insert(pi[0] + 1, {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": cell})
 
 dst = root / "experiments" / "sm-27b-closest" / a.slug
 dst.mkdir(parents=True, exist_ok=True)
