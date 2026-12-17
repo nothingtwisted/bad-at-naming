@@ -121,7 +121,7 @@ function scene(t){
  ctx.globalAlpha=1-answer;
  const countdown=clamp((13-t)/5);
  line(310,709,1610,709,'#333d58',2);line(310,709,310+1300*countdown,709,gold,3);
- label(film?'Raise your hand for A, B or C.':'Vote with A, B or C, or click an author.',960,950,28,muted,450,'center');
+ label(film?'Drop A, B or C in the chat.':'Drop A, B or C in the chat.',960,950,28,muted,450,'center');
  ctx.globalAlpha=answer*(1-dissolve);
  label(vote<0?'GPT wrote this passage.':vote===1?'You got it. GPT wrote this.':'You picked '+choices[vote]+'. GPT wrote it.',960,950,31,mint,500,'center');
  ctx.globalAlpha=dissolve;
