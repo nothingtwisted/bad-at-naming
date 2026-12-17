@@ -50,6 +50,10 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | lco-ak-r6c15-r90-rehearsal (akennedy1947) | 1 | lco-sm-744-r60-r6c15 v1 | T1 timeout-safe: EDGE_RESERVE_MIN 60 -> 90 (+ tie-break reserve), 27B deadline NB_T0+5.5 h -> 5.0 h, + REHEARSAL_N 300 | commit only; never submit | no | | COMPLETE ~17:30 UTC: 27B 300/300 in 352 s (load 1.0 min), edge guard shows the 90 min reserve (400.5 min to edge, 490.5 to 9 h), Verified rows 300; BA 0.9582 (train rows, leaky) |
 | lco-ak-r6c15-r90 (akennedy1947) | 1 | lco-sm-744-r60-r6c15 v1 | T1 timeout-safe (same two runtime edits, no rehearsal); fallback for tonight's branch D/E in docs/tonight-plan.md | ~r6c15 if r6c fits; trades a little 27B coverage and late-stage time for margin | no (held for tonight) | | commit COMPLETE ~17:00 UTC, clean (34 mounts verified, Verified rows 3) |
 | lco-iris-stack | 1 | ours (analysis, CPU) | 18x18 confusion counts of public stack OOF (tbn12321) on train, for presentation request 001; aggregates only | n/a | no | | COMPLETE, <1 min; BA 0.7969 |
+| lco-sm-p27-r60 | 1 | paysis/ntl-743-pub27lp20 (0.752) | our edge guard inserted before GLM (4 stage guards, reserve 60 min, same thresholds as r60) | ~0.752 if it fits; guard only acts on a slow run | no (held for the Dec 18 UTC quota) | | commit COMPLETE, 34 mounts, Verified rows 3 |
+| lco-sm-p27-r60-rehearsal | 1 | lco-sm-p27-r60 v1 | + REHEARSAL_N 300 (743-style rehearsal cell; GLM / Kimi / ATLAS off) | commit only; never submit | no | | |
+| lco-sm-p27-r60-w30 | 1 | lco-sm-p27-r60 v1 | r27 reader weight 2.0 -> 3.0 | paysis is sweeping w 1.5-4.0 (unscored at 4:15 PM CT) | no (held) | | |
+| lco-gb-p27-r60 (GB's account, tacotaco1) | - (built, GB pushes) | paysis/ntl-743-pub27lp20 (0.752) | same code as lco-sm-p27-r60 | ~0.752; also tests whether GB's account lands when pushed via CLI with pinned docker/machine (0 of 6 via browser) | | | |
 
 Notes
 - Forks also set `is_private: true`, `enable_internet: false` (banany338 source had internet on), `machine_shape: NvidiaTeslaT4` (= T4 x2). Not counted as "changes".
