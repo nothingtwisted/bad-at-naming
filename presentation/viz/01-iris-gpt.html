@@ -106,14 +106,23 @@ function draw(t){
   const hot=s.i===focus?amount:0;
   const alpha=s.light*(1-amount+hot);
   if(alpha<.01)continue;
-  let v=(t/s.duration+s.phase)%1;
-  if(t<3)v=t/(3+s.phase*2);
+  const v=Math.max(0,(t-s.phase*.92)/s.duration)%1;
   const n=Math.floor(v*128)*2,f=v*128-n/2,p=s.path;
   const x=p[n]*(1-f)+p[n+2]*f,y=p[n+1]*(1-f)+p[n+3]*f;
   const c=nodes[s.i].c;
   ctx.globalAlpha=alpha*.58;
   line(p[Math.max(0,n-4)],p[Math.max(0,n-4)+1],x,y,c,1+hot);
   ctx.globalAlpha=alpha;ctx.fillStyle=c;ctx.fillRect(x-1.1,y-1.1,2.2+hot,2.2+hot);
+  // A second wave traces just the highlighted error, from author to guess.
+  if(hot && s.j===(focus===8?7:12)){
+   const progress=((t-(focus===8?5:11)+2.4)%2.4-.45*s.phase)/1.95;
+   if(progress>0&&progress<1){
+    const step=progress*128,h=Math.floor(step)*2,l=step%1;
+    const px=p[h]*(1-l)+p[h+2]*l,py=p[h+1]*(1-l)+p[h+3]*l;
+    haze(ctx,px,py,16,c,.24*hot);
+    ctx.globalAlpha=hot;ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(px,py,1.9,0,TAU);ctx.fill();
+   }
+  }
  }
  ctx.globalAlpha=1;
  for(let k=0;k<360;k++){
@@ -143,9 +152,9 @@ function drawCopy(t){
  label('this?',84,402,98,'#f4f6ff',350,'left',-4);
  const beats=[
   ['18','LANGUAGE MODELS','Each thread starts at the true author.','Follow the light to the baseline’s guess.','#f2f6ff'],
-  [m[8][7],'GEMINI 3.8 FLASH','Of '+sum(m[8])+' passages, the baseline attributed','these to Gemini 3.7 Flash.',nodes[8].c],
-  [m[13][13],'GPT 5.6 SOL','Only '+m[13][13]+' of '+sum(m[13])+' identified correctly.','Twice as many went to Luna ('+m[13][12]+').',nodes[13].c],
-  [(100*correct/total).toFixed(1)+'%','BASELINE ACCURACY',correct.toLocaleString('en-US')+' correct guesses out of '+total.toLocaleString('en-US')+'.','Mistakes connect the models.','#ffd47a']
+  [m[8][7],'GEMINI 3.8 FLASH','of '+sum(m[8])+' passages were mistaken for','the work of Gemini 3.7 Flash.',nodes[8].c],
+  [m[13][13],'GPT 5.6 SOL','of '+sum(m[13])+' passages identified correctly.','The baseline credited Luna with '+m[13][12]+'.',nodes[13].c],
+  [(100*correct/total).toFixed(1)+'%','BASELINE ACCURACY',correct.toLocaleString('en-US')+' correct guesses out of '+total.toLocaleString('en-US')+'.','Wrong guesses link different models.','#ffd47a']
  ];
  for(let i=0;i<4;i++){
   const a=[0,5,11,17][i],b=[5,11,17,30][i];
@@ -155,7 +164,7 @@ function drawCopy(t){
   const [stat,title,l1,l2,c]=beats[i],y=650+(1-fade)*15;
   label(title,90,y-130,20,c,550,'left',3);
   label(String(stat),83,y,118,c,320,'left',-4);
-  label(l1,90,y+63,27,'#dae0f1');label(l2,90,y+102,27,'#dae0f1');
+  label(l1,90,y+63,26,'#dae0f1');label(l2,90,y+102,26,'#dae0f1');
  }
  ctx.globalAlpha=1;
  line(90,930,530,930,'#34394b',2);line(90,930,90+440*t/END,930,'#d8dff4',2);
