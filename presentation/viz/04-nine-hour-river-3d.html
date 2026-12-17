@@ -58,7 +58,9 @@ const yTop = LANE_TOP - 40, yBot = runs[runs.length - 1].y + 40;
 // ---------- stage / renderer ----------
 const stage = document.getElementById('stage');
 const ui = document.getElementById('ui'), g = ui.getContext('2d');
+THREE.ColorManagement.enabled = false;  // display-space pipeline: hex colours used as-is
 const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
 renderer.setClearColor(0x06070b, 1);
 renderer.toneMapping = THREE.NoToneMapping;
 stage.insertBefore(renderer.domElement, ui);
@@ -126,13 +128,13 @@ const wallU = { uT: { value: 0 }, uTop: { value: yBot }, uFlash: { value: 0 }, u
         float d = dx + sh;
         float streak = 0.75 + 0.35*snoise(vec3(d*0.02, ys*0.006 - uT*1.6, uT*0.4));
         float core = exp(-d*d/(2.*2.2*2.2));
-        float inner = exp(-d*d/(2.*14.*14.));
+        float inner = exp(-d*d/(2.*8.*8.));
         float halo = exp(-d*d/(2.*70.*70.));
         float haze = exp(-d*d/(2.*190.*190.));
-        float pulse = 0.82 + 0.18*sin(uT*2.4) + uFlash*1.1;
+        float pulse = 0.82 + 0.18*sin(uT*2.4) + uFlash*0.6;
         float mask = smoothstep(uTop - 2., uTop + 60., ys) * (1. - smoothstep(uBot - 10., uBot + 30., ys));
         vec3 hot = vec3(1.0, 0.62, 0.45), red = vec3(1.0, 0.11, 0.05);
-        vec3 c = hot*core*1.6 + mix(red, hot, 0.25)*inner*0.75*streak + red*halo*0.20*streak + red*haze*0.03;
+        vec3 c = hot*core*0.95 + mix(red, hot, 0.2)*inner*0.32*streak + red*halo*0.09*streak + red*haze*0.015;
         // a rising cap of embers at the top edge
         float cap = exp(-pow((ys - uTop)/18., 2.)) * inner * 0.8;
         gl_FragColor = vec4((c + hot*cap) * pulse * mask, 1.);
@@ -302,7 +304,7 @@ function buildComposer(w, h) {
       }`,
   });
   composer.addPass(shimmer);
-  bloom = new THREE.UnrealBloomPass(new THREE.Vector2(w, h), 0.7, 0.45, 0.16);
+  bloom = new THREE.UnrealBloomPass(new THREE.Vector2(w, h), 0.5, 0.4, 0.28);
   composer.addPass(bloom);
   composer.addPass(new THREE.OutputPass());
   finish = new THREE.ShaderPass({

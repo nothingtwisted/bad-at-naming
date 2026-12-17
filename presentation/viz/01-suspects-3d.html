@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>18 suspects (WebGL)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #06070b; overflow: hidden; }
+  canvas { position: absolute; left: 0; top: 0; }
+  #hint { position: absolute; right: 14px; bottom: 10px; color: #8a91a8; font: 14px Inter, "Segoe UI", system-ui; letter-spacing: .08em; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="ui"></canvas>
+<div id="hint">SPACE pause · R restart · ← → scrub · H hide</div>
+<script src="data.js"></script>
+<script src="vendor/three-bundle.js"></script>
+<script>
+const W = 1920, H = 1080, CX = 1160, CY = 545, R = 350;
+const NP = 220000;
+const LAB = {
+  claude: ['#ff7a59', 'Claude'], gemini: ['#7b8cff', 'Gemini'], glm: ['#ffc145', 'GLM'],
+  gpt: ['#3ee6b0', 'GPT'], kimi: ['#ff4fa3', 'Kimi'], qwen: ['#38d6ff', 'Qwen'],
+};
+const HIRED = new Set(['claude', 'gemini', 'gpt']);
+const C = DATA.confusion, N = C.labels.length;
+const labOf = l => Object.keys(LAB).find(k => l.startsWith(k));
+const short = l => l.replace('claude-', '').replace('gemini-', '').replace('-preview', '')
+  .replace('glm-', 'glm ').replace('gpt-', '').replace('kimi-', 'kimi ').replace('qwen', 'qwen ');
+
+// ---- matrices: baseline (ours, real) and an illustrative stack-like matrix ----
+const rowNorm = m => m.map(r => { const s = r.reduce((a, b) => a + b, 0); return r.map(v => v / s); });
+const base = rowNorm(C.m);
+// Per-class recall of the public stack OOF (docs/01_brief.md, secondhand, at 0.717); others assumed 0.85.
+const STACK_RECALL = { 'claude-fable-5': .49, 'gemini-3.7-flash': .52, 'gpt-5.6-sol': .60, 'kimi-k3': .61,
+  'gemini-3.8-flash': .64, 'gpt-5.6-terra': .65, 'gpt-5.6-luna': .65, 'claude-opus-4-8': .69,
+  'glm-5.3': .73, 'glm-5.3-flash': .79 };
+const stack = base.map((r, i) => {
+  const rec = STACK_RECALL[C.labels[i]] ?? 0.85, off = 1 - r[i];
+  return r.map((v, j) => j === i ? rec : v / off * (1 - rec));
+});
+
+// ---- layout: ring grouped by lab with gaps (stage px, same as the 2D version) ----
+const nodes = [];
+{
+  const gap = 1.1, groups = [];
+  C.labels.forEach((l, i) => { const g = labOf(l); if (!groups.length || groups.at(-1).g !== g) groups.push({ g, ids: [] }); groups.at(-1).ids.push(i); });
+  const slots = N + gap * groups.length;
+  let s = gap / 2;
+  for (const grp of groups) { for (const i of grp.ids) { const a = -Math.PI / 2 + (s + .5) / slots * Math.PI * 2;
+      nodes[i] = { i, a, lab: grp.g, col: LAB[grp.g][0], name: short(C.labels[i]) }; s += 1; }
+    s += gap; }
+}
+// ring-local world coords: x right, y up (stage y is down)
+const local = (a, r) => new THREE.Vector3(r * Math.cos(a), -r * Math.sin(a), 0);
+
+// ---- timeline ----
+const T = { ignite: 0, hired: 5, flow: 9.5, morph: 24, tangle: 31, end: 38 };
+const CAPTIONS = [
+  [0.6, 5, '18 suspects', 'Which LLM wrote this paragraph?'],
+  [5, 9.5, 'We hired their relatives', 'Claude · Gemini · GPT worked on our team'],
+  [9.5, 16.5, 'Every particle is a passage', 'It flows from the model that wrote it to the model we guessed'],
+  [16.5, 24, 'Our first classifier: 0.36', 'Mistakes stay inside the family'],
+  [24, 31, 'The full stack', 'Most of the fluid finds its way home'],
+  [31, 99, 'What is left is siblings', 'Gemini 3.7 ↔ 3.8   ·   GPT-5.6 luna / sol / terra   ·   Fable → GLM'],
+];
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+let clock = +(new URLSearchParams(location.search).get('t') || 0), playing = true, hint = true, last = performance.now();
+addEventListener('keydown', e => {
+  if (e.code === 'Space') playing = !playing;
+  else if (e.key === 'r' || e.key === 'R') clock = 0;
+  else if (e.key === 'ArrowRight') clock = Math.min(T.end, clock + 2);
+  else if (e.key === 'ArrowLeft') clock = Math.max(0, Math.min(T.end, clock) - 2);
+  else if (e.key === 'h' || e.key === 'H') { hint = !hint; document.getElementById('hint').style.display = hint ? '' : 'none'; }
+});
+
+// ---- renderer / scene ----
+const glc = document.getElementById('gl'), ui = document.getElementById('ui'), uc = ui.getContext('2d');
+const renderer = new THREE.WebGLRenderer({ canvas: glc, antialias: false, powerPreference: 'high-performance' });
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // display-space pipeline, no output conversion
+renderer.setClearColor(new THREE.Color().setRGB(6 / 255, 7 / 255, 11 / 255, THREE.LinearSRGBColorSpace), 1);
+const scene = new THREE.Scene();
+const FOV = 35, Z0 = (H / 2) / Math.tan(FOV * Math.PI / 360);
+const camera = new THREE.PerspectiveCamera(FOV, W / H, 10, 6000);
+camera.position.set(0, 0, Z0);
+const ring = new THREE.Group();
+ring.position.set(CX - W / 2, H / 2 - CY, 0);
+scene.add(ring);
+
+// ---- particles: positions computed entirely in the vertex shader ----
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const rnd = mulberry(1817);
+const pick = row => { let r = rnd(), acc = 0; for (let j = 0; j < N; j++) { acc += row[j]; if (r <= acc) return j; } return N - 1; };
+const aIdx = new Float32Array(NP * 4), aSeed = new Float32Array(NP * 4), aOrb = new Float32Array(NP * 2);
+for (let k = 0; k < NP; k++) {
+  const i = k % N;
+  aIdx.set([i, pick(base[i]), pick(stack[i]), rnd()], k * 4);
+  aSeed.set([rnd() * 1000, 0.16 + rnd() * 0.22, (rnd() - .5) * 2, rnd()], k * 4);
+  aOrb.set([rnd() * Math.PI * 2, 18 + Math.pow(rnd(), 0.7) * 52], k * 2);
+}
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NP * 3), 3));
+geo.setAttribute('aIdx', new THREE.BufferAttribute(aIdx, 4));
+geo.setAttribute('aSeed', new THREE.BufferAttribute(aSeed, 4));
+geo.setAttribute('aOrb', new THREE.BufferAttribute(aOrb, 2));
+geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 2000);
+
+// display-space colours: set raw channel values, no sRGB->linear conversion
+const linCol = hex => { const v = parseInt(hex.slice(1), 16); return new THREE.Color().setRGB((v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255, THREE.LinearSRGBColorSpace); };
+const uNode = nodes.map(n => local(n.a, R)), uCol = nodes.map(n => linCol(n.col));
+const NOISE = `
+vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 permute(vec4 x){return mod289(((x*34.0)+10.0)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+float snoise(vec3 v){
+  const vec2 C=vec2(1.0/6.0,1.0/3.0); const vec4 D=vec4(0.0,0.5,1.0,2.0);
+  vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);
+  vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.0-g; vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);
+  vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy;
+  i=mod289(i);
+  vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+  float n_=0.142857142857; vec3 ns=n_*D.wyz-D.xzx;
+  vec4 j=p-49.0*floor(p*ns.z*ns.z); vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.0*x_);
+  vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.0-abs(x)-abs(y);
+  vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);
+  vec4 s0=floor(b0)*2.0+1.0; vec4 s1=floor(b1)*2.0+1.0; vec4 sh=-step(h,vec4(0.0));
+  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+  p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w;
+  vec4 m=max(0.5-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0); m=m*m;
+  return 105.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+}`;
+const pmat = new THREE.ShaderMaterial({
+  uniforms: {
+    uClock: { value: 0 }, uEnd: { value: T.end }, uMorph: { value: T.morph }, uFlow: { value: T.flow },
+    uNode: { value: uNode }, uCol: { value: uCol }, uR: { value: R }, uPix: { value: 1 }, uZ0: { value: Z0 },
+    uGain: { value: 1 },
+  },
+  vertexShader: `
+    uniform float uClock, uEnd, uMorph, uFlow, uR, uPix, uZ0, uGain;
+    uniform vec3 uNode[${N}]; uniform vec3 uCol[${N}];
+    attribute vec4 aIdx; attribute vec4 aSeed; attribute vec2 aOrb;
+    varying vec3 vCol; varying float vA;
+    const float PI = 3.14159265;
+    ${NOISE}
+    float ease(float x){ return x < 0.5 ? 4.0*x*x*x : 1.0 - pow(-2.0*x + 2.0, 3.0)/2.0; }
+    void main(){
+      float sp = aSeed.y, s0 = aSeed.x, off = aSeed.z;
+      float x = uClock * sp + s0; float cyc = floor(x); float u = fract(x);
+      float cs = (cyc - s0) / sp;                       // clock time this trip started
+      float b = ease(clamp((min(cs, uEnd) - uMorph) / 6.0, 0.0, 1.0));
+      int i = int(aIdx.x + 0.5);
+      int j = aIdx.w < b ? int(aIdx.z + 0.5) : int(aIdx.y + 0.5);
+      float vis = step(uFlow + 2.5 * aSeed.w, cs);      // streams leave the nodes in a ramp
+      vec3 a = uNode[i], c = uNode[j], p;
+      float alpha, size;
+      if (i == j) {                                      // correctly attributed: orbit home
+        float ang = aOrb.x + u * 4.0 * sign(off);
+        float r = aOrb.y * (0.6 + 0.4 * sin(PI * u));
+        p = a + vec3(cos(ang) * r, sin(ang) * r, sin(ang * 1.3 + s0) * r * 0.7);
+        alpha = 0.4; size = 3.0;
+      } else {
+        vec3 mid = 0.5 * (a + c);
+        float d = length(c - a), pull = 0.25 + 0.55 * d / (2.0 * uR);
+        vec3 ctrl = mid * (1.0 - pull);
+        p = mix(mix(a, ctrl, u), mix(ctrl, c, u), u);
+        float w = sin(u * PI);
+        float t = uClock * 0.25;
+        vec3 q = p * 0.004;
+        float n1 = snoise(vec3(q.xy + s0 * 0.013, t)), n2 = snoise(vec3(q.yx - s0 * 0.017, -t)), n3 = snoise(vec3(q.xy * 1.7, t + s0));
+        p += vec3(n1 * 30.0 + off * 7.0, n2 * 30.0 + off * 7.0, n3 * 70.0 + off * 40.0) * w;
+        alpha = 0.85 * sin(PI * min(1.0, u * 1.15)) + 0.15; size = 3.8;
+      }
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      gl_Position = projectionMatrix * mv;
+      gl_PointSize = size * uPix * (uZ0 / -mv.z);
+      vCol = uCol[i]; vA = alpha * vis * uGain;
+    }`,
+  fragmentShader: `
+    varying vec3 vCol; varying float vA;
+    void main(){
+      vec2 d = gl_PointCoord - 0.5; float r = dot(d, d) * 4.0;
+      float a = exp(-r * 3.5) * vA;
+      if (a < 0.002) discard;
+      gl_FragColor = vec4(vCol * a, a);
+    }`,
+  transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
+});
+ring.add(new THREE.Points(geo, pmat));
+
+// ---- suspects: glowing orbs (halo + core) ----
+function glowTex(stops) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  stops.forEach(([o, a]) => gr.addColorStop(o, `rgba(255,255,255,${a})`));
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.NoColorSpace; return tx;
+}
+const haloTex = glowTex([[0, 1], [0.12, .75], [0.35, .22], [0.7, .05], [1, 0]]);
+const coreTex = glowTex([[0, 1], [0.25, .9], [0.6, .15], [1, 0]]);
+const spr = (tex, col, op = 1) => new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: col, transparent: true, opacity: op,
+  blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false }));
+for (const n of nodes) {
+  n.pos = local(n.a, R);
+  n.halo = spr(haloTex, linCol(n.col)); n.core = spr(coreTex, new THREE.Color(1, 1, 1)); n.ring = spr(haloTex, linCol(n.col), .35);
+  for (const s of [n.ring, n.halo, n.core]) { s.position.copy(n.pos); ring.add(s); }
+}
+
+// faint dust far behind for depth parallax
+{
+  const M = 2500, pos = new Float32Array(M * 3);
+  for (let k = 0; k < M; k++) pos.set([(rnd() - .5) * 3600, (rnd() - .5) * 2200, -400 - rnd() * 1800], k * 3);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0x5a6284, size: 2, sizeAttenuation: true, transparent: true, opacity: .28,
+    blending: THREE.AdditiveBlending, depthWrite: false })));
+}
+
+// ---- post: trails + bloom ----
+const composer = new THREE.EffectComposer(renderer);
+composer.addPass(new THREE.RenderPass(scene, camera));
+const after = new THREE.AfterimagePass(0.8); composer.addPass(after);
+const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(W, H), 0.7, 0.35, 0.42); composer.addPass(bloom);
+// final pass, display space (no OutputPass: colours are authored as screen values like the 2D piece).
+// Black point keeps the background ink-dark under the bloom haze.
+composer.addPass(new THREE.ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uFloor: { value: 0.012 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uFloor; varying vec2 vUv;
+    void main(){ vec4 c = texture2D(tDiffuse, vUv); vec3 k = 1.0 - exp(-max(c.rgb - uFloor, 0.0) * 1.5);  // soft shoulder: faint flow lifts, dense cores don't clip
+      gl_FragColor = vec4(max(k, vec3(0.0235, 0.0275, 0.043)), 1.0); }`,
+}));
+
+// ---- sizing (letterboxed 16:9 stage) ----
+let scale = 1, ox = 0, oy = 0, dpr = 1;
+function resize() {
+  dpr = Math.min(2, devicePixelRatio || 1); const w = innerWidth, h = innerHeight;
+  scale = Math.min(w / W, h / H); ox = (w - W * scale) / 2; oy = (h - H * scale) / 2;
+  renderer.setPixelRatio(dpr); renderer.setSize(W * scale, H * scale);
+  glc.style.left = ox + 'px'; glc.style.top = oy + 'px';
+  composer.setPixelRatio(dpr); composer.setSize(W * scale, H * scale);
+  ui.width = w * dpr; ui.height = h * dpr; ui.style.width = w + 'px'; ui.style.height = h + 'px';
+  uc.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * ox, dpr * oy);
+  pmat.uniforms.uPix.value = dpr * scale;
+}
+addEventListener('resize', resize); resize();
+
+// ---- projection helpers for the 2D overlay ----
+const tmpV = new THREE.Vector3();
+function toStage(v) { tmpV.copy(v).applyMatrix4(ring.matrixWorld).project(camera); return [(tmpV.x + 1) / 2 * W, (1 - tmpV.y) / 2 * H]; }
+
+function drawSpaced(s, x, y, sp) {
+  const w = [...s].reduce((a, ch) => a + uc.measureText(ch).width + sp, -sp); let cx = x - w / 2; uc.textAlign = 'left';
+  uc.save(); uc.globalAlpha = 1; uc.lineWidth = 6; uc.strokeStyle = 'rgba(6,7,11,0.85)';
+  for (const ch of s) { uc.strokeText(ch, cx, y); cx += uc.measureText(ch).width + sp; } uc.restore(); cx = x - w / 2;
+  for (const ch of s) { uc.fillText(ch, cx, y); cx += uc.measureText(ch).width + sp; }
+}
+function wrap(s, x, y, maxW, lh, halo) {
+  const lines = []; let line = '';
+  for (const w of s.split(' ')) { const test = line ? line + ' ' + w : w; if (uc.measureText(test).width > maxW && line) { lines.push(line); line = w; } else line = test; }
+  lines.push(line);
+  lines.forEach((ln, k) => { if (halo) { uc.save(); uc.lineWidth = 8; uc.strokeStyle = 'rgba(6,7,11,0.8)'; uc.strokeText(ln, x, y + k * lh); uc.restore(); } uc.fillText(ln, x, y + k * lh); });
+  return lines.length;
+}
+
+// ---- frame ----
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (playing) clock += dt * (clock >= T.end ? 0.35 : 1);
+  const t = Math.min(clock, T.end);
+  const flowOn = clamp((t - T.flow) / 2.5);
+
+  // gentle camera drift; tilt into depth once the stack appears
+  const tilt = ease(clamp((t - T.morph) / 10));
+  ring.rotation.x = 0.05 * Math.sin(clock * 0.21) - 0.30 * tilt;
+  ring.rotation.y = 0.07 * Math.sin(clock * 0.13) + 0.10 * tilt * Math.sin(clock * 0.09);
+  ring.rotation.z = 0.02 * Math.sin(clock * 0.07);
+  camera.position.x = 30 * Math.sin(clock * 0.11); camera.position.y = 18 * Math.sin(clock * 0.17);
+  camera.lookAt(0, 0, 0);
+  ring.updateMatrixWorld(); camera.updateMatrixWorld();
+
+  pmat.uniforms.uClock.value = clock;
+  pmat.uniforms.uGain.value = 0.62 * flowOn;
+  after.uniforms.damp.value = 0.78 + 0.08 * flowOn;
+
+  for (const n of nodes) {
+    const ig = ease(clamp((t - T.ignite - 0.6 - n.i * 0.22) / 0.8));
+    const hired = HIRED.has(n.lab) ? ease(clamp((t - T.hired) / 1.2)) * (1 - clamp((t - T.flow - 1) / 2)) : 0;
+    const pulse = 1 + 0.06 * Math.sin(clock * 2 + n.i) + 0.12 * flowOn * Math.max(0, Math.sin(clock * 3.1 + n.i * 1.7)) ** 8;
+    const s = (30 + 26 * hired) * ig * pulse;
+    n.halo.scale.setScalar(Math.max(0.01, s * 3.2)); n.halo.material.opacity = ig;
+    n.ring.scale.setScalar(Math.max(0.01, s * 3.6)); n.ring.material.opacity = (0.05 + 0.5 * hired) * ig;
+    n.core.scale.setScalar(Math.max(0.01, 16 * ig)); n.core.material.opacity = ig;
+  }
+  composer.render(dt);
+
+  // ---- overlay ----
+  uc.clearRect(-ox / scale, -oy / scale, innerWidth / scale, innerHeight / scale);
+  const vg = uc.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.95);
+  vg.addColorStop(0, 'rgba(6,7,11,0)'); vg.addColorStop(1, 'rgba(6,7,11,0.8)');
+  uc.fillStyle = vg; uc.fillRect(0, 0, W, H);
+
+  uc.textBaseline = 'middle';
+  for (const n of nodes) {
+    const ig = clamp((t - T.ignite - 0.9 - n.i * 0.22) / 0.8); if (ig <= 0) continue;
+    const [lx, ly] = toStage(local(n.a, R + 46));
+    const right = Math.cos(n.a) >= 0;
+    uc.textAlign = Math.abs(Math.cos(n.a)) < 0.2 ? 'center' : right ? 'left' : 'right';
+    const hired = HIRED.has(n.lab) && t > T.hired && t < T.flow + 2;
+    uc.font = `${hired ? 600 : 400} 23px Inter, "Segoe UI", system-ui`;
+    uc.globalAlpha = ig; uc.lineWidth = 6; uc.strokeStyle = 'rgba(6,7,11,0.75)'; uc.strokeText(n.name, lx, ly);
+    uc.globalAlpha = ig * (hired ? 1 : 0.92); uc.fillStyle = hired ? n.col : '#e3e7f1'; uc.fillText(n.name, lx, ly);
+  }
+  // lab arcs + names (inside the ring)
+  const seen = {}; nodes.forEach(n => (seen[n.lab] ??= []).push(n.a));
+  uc.font = '700 17px Inter, "Segoe UI", system-ui';
+  for (const [lab, as] of Object.entries(seen)) {
+    const la = clamp((t - 2.5) / 1.5); if (la <= 0) continue;
+    uc.globalAlpha = la * 0.45; uc.strokeStyle = LAB[lab][0]; uc.lineWidth = 1.6; uc.beginPath();
+    const a0 = as[0] - 0.07, a1 = as.at(-1) + 0.07;
+    for (let k = 0; k <= 24; k++) { const [x, y] = toStage(local(a0 + (a1 - a0) * k / 24, R - 66)); k ? uc.lineTo(x, y) : uc.moveTo(x, y); }
+    uc.stroke();
+    const [mx, my] = toStage(local((as[0] + as.at(-1)) / 2, R - 92));
+    uc.globalAlpha = la * 0.95; uc.fillStyle = LAB[lab][0]; drawSpaced(LAB[lab][1].toUpperCase(), mx, my, 4);
+  }
+  // captions (left column)
+  uc.textAlign = 'left'; uc.textBaseline = 'alphabetic';
+  for (const [a, b, title, sub] of CAPTIONS) {
+    const al = clamp((t - a) / 0.8) * (1 - clamp((t - b + 0.6) / 0.6));
+    if (al <= 0) continue;
+    const dy = (1 - ease(clamp((t - a) / 0.8))) * 14;
+    uc.globalAlpha = al; uc.fillStyle = '#f1f3f9'; uc.font = '200 56px Inter, "Segoe UI", system-ui';
+    const nl = wrap(title, 96, 470 + dy, 470, 64, true);
+    uc.fillStyle = '#d9dde9'; uc.font = '400 26px Inter, "Segoe UI", system-ui';
+    wrap(sub, 98, 470 + dy + nl * 64 + 22, 450, 36, true);
+  }
+  uc.globalAlpha = 0.88; uc.fillStyle = '#aeb5c8'; uc.font = '400 16px Inter, "Segoe UI", system-ui';
+  uc.fillText(t < T.morph ? `Baseline: TF-IDF + typography, LinearSVC, prompt-grouped CV (balanced accuracy ${C.ba}).`
+    : 'Stack: per-class recall from the public stack OOF; off-diagonal shape from our baseline. Illustrative until we pull the real stack confusion.', 96, 1030);
+  uc.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
