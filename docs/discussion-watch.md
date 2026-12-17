@@ -128,3 +128,19 @@ a search-result summary; not verified.
   https://www.kaggle.com/code/aikhmelnytskyy/0-744-qwen27b-kimi-paired-atlas-tiebreak-lora24-cl
 - banany338 V12 (n_exact 7) still has no score after ~4h.
 
+
+## Check, Thu Dec 17 2026, ~7:35 AM CT (Tada, early run at Star's request)
+- Discussion (Kaggle API, all 200 topics): no new threads since the Dec 16 ~5:15 PM CT check. New replies only on three threads, none useful:
+  - D-768425 "Baseline 0.340 with stylometry + TF-IDF": courtesy replies overnight (10:02 PM CT - 3:06 AM CT), no new method.
+  - D-768488 "How much did the GLM likelihood features contribute": cosmorin's reply (7:51 PM CT Dec 16): their 0.725 / 0.738 reproductions use no likelihood features; a likelihood member in an older ~0.70 stack added +0.0022 nested-OOF (noise). Author thanks.
+  - D-752197 (glm-5.3 / flash / claude-fable-5 corner): a merge offer from zenggaoshan (9:17 PM CT Dec 16) claiming a GLM token-likelihood white-box, OOF AUC 0.8698 on claude-fable-5 vs glm-5.3. Not usable for us.
+- Notebooks: no public notebook found claiming a score above 0.744 (CLI has no scores; judged from notebook text and source diffs). Overnight activity is mostly forks of the 0.744 code (cosmorin published ~20 "How to Reach 0.744" editions, all the same 0.744 code; piloli / bigbag1983 / kagglebbgg fork0744 variants; alaricer "V65 S1" ports adding Qwen3-14B / ATLAS8 readers, no score in text).
+- Worth knowing, none above 0.744:
+  - kirilltym "Which Vote Changed the Score?", new edition "Two replies, one author" (run 3:30 AM CT Dec 17), from V50: a second reply to the same prompt can sway a close ATLAS decision only if linked by meaning and vocabulary; offline +0.0022 to +0.0029 on training replay; author says it may leave the LB unchanged (earlier neighbour check V36 tied). Optional workers now share an 8 h 52 min deadline. No LB score for this version in the text. https://www.kaggle.com/code/kirilltym/glm-kimi-atlas-which-vote-changed-the-score
+  - banany338 "0.744 explained" latest run 6:52 PM CT Dec 16: version table lists V12 (n_exact 7), V13 (MIX_FROM 8), V14 (GLM_ALPHA 0.60) and V15 (areebbb logistic sibling check for close Gemini/Claude pairs) all as "scoring"; best stays V11 0.744. https://www.kaggle.com/code/banany338/name-that-llm-0-744-explained-readers-glm-kimi
+  - flexonafft "When the Ensemble Disagrees" 124 "Double Consensus" (run 4:08 AM CT Dec 17): combines kirilltym's GPT-5.6 consensus rule (V47) with the V50 ATLAS style check; no score in text. https://www.kaggle.com/code/flexonafft/ntl-when-the-ensemble-disagrees
+  - kalidenaiarys "Gemini Flash after ATLAS" V10 (run 6:29 AM CT Dec 17): guarded Gemini 3.7 vs 3.8 Flash review after ATLAS; training replay only, "awaiting competition evaluation". https://www.kaggle.com/code/kalidenaiarys/gemini-flash-after-atlas-paired-error-audit
+  - aikhmelnytskyy tie-break notebook (run 1:14 AM CT Dec 17): current source has CL6_M = 0.15 (our repo copy of it has 0.2); score not checked.
+  - csvyyds/ntl-745-cosmorin-w045-fork has "745" in the title but its code matches cosmorin's 0.744 editions; bigbag1983 w045 notes that 0.745 claim as unverified.
+- Web search: nothing above 0.744 found.
+- Takeaway: nothing public beats 0.744; our team is now at 0.744 itself.
