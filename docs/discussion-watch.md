@@ -144,3 +144,14 @@ a search-result summary; not verified.
   - csvyyds/ntl-745-cosmorin-w045-fork has "745" in the title but its code matches cosmorin's 0.744 editions; bigbag1983 w045 notes that 0.745 claim as unverified.
 - Web search: nothing above 0.744 found.
 - Takeaway: nothing public beats 0.744; our team is now at 0.744 itself.
+
+## Thu Dec 17, ~12:15 PM CT (Tada, Kaggle API check)
+
+- **Imran Khan, "How noisy is the public LB? A ±0.02 public-to-private swing is normal here"**, https://www.kaggle.com/competitions/name-that-llm/discussion/769318, posted Thu Dec 17 11:37 AM CT. Notebook: https://www.kaggle.com/code/ik786786/name-that-llm-how-noisy-is-the-leaderboard (no score; analysis only).
+  - Simulation from prompt-grouped OOF: ~4,000 test passages, 40/60 public/private split by passage, random class counts.
+  - One submission's public balanced accuracy has SD ~0.010-0.012; in 9 of 10 simulated test sets public and private differ by < 0.019-0.026.
+  - For two submissions that disagree on 6% of passages, the true gain must be ~0.0075 before the public LB orders them correctly 95% of the time; at 0.005 it is wrong ~1 time in 10. Roughly the same from 0.34 to 0.84. Picking the best of many public scores adds luck; prompt-grouped CV is the safer guide for finals.
+  - Limit: assumes a passage-level split (host has not said passage vs prompt).
+  - Why it matters / vs our approach: our docs treat ~0.005 per public score as noise and ±0.002 as same-code rerun noise (tonight-plan.md, findings.md). This is the first estimate of the *paired* threshold (~0.0075 at 6% disagreement) and of the public-to-private swing. It argues that tonight-plan case B (0.745-0.746 vs 0.744) is not readable on the public LB alone, and that final picks should lean on our OOF/CV and on how many rows two candidates disagree on.
+- Also seen, not useful on their own: D-769307 (Rajueded, 11:18 AM CT) asks what separates 0.74 from 0.84; its null-result list (other reader families, pseudo-labels, per-class calibration, GBM stacker, prompt grouping hurting LB) matches what we have. D-769304 (naminorin, 11:15 AM CT) is a fork of cosmorin's 0.744. zehaozhao/ntl-v38-clm-claude (run 11:59 AM CT) is a second Claude class-tagged CLM on dennis6886 V42, like monya1's, unscored.
+
