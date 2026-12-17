@@ -38,6 +38,11 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | lco-sm-744-r60-nokimi (copy 2) | 1 | same version as ref 59980943 | none: second draw on runtime (machine speed varied ~2x in rehearsals) | same as ref 59980943 | Dec 16 23:14 UTC, ref 59984292 | **0.739** | 6.37 h submit-to-landed (sub_watch, +/-0.5 min) |
 | lco-gb-clock-probe | - (built locally, not pushed) | ours (one cell; inputs and accelerator copied from lco-sm-744-edge) | TF-IDF char 1-5 + word 1-2, LinearSVC on train; timing probe, not a score attempt | about 0.3 (train CV of the same family: 0.31 to 0.36); the reading is the submit-to-score time | no | | |
 | lco-ak-744-clmgate-r60-nokimi (akennedy1947, on the team) | 1 | lco-sm-744-r60-nokimi v1 | kirilltym V47 GPT-5.6 class-LM agreement gate, verbatim (`record_gpt_views` in infer.py + `corroborate_gpt` in CLM); everything else byte-identical to the base | ~same as r60-nokimi: rehearsal gate reverted 0 of 4 rows, kirilltym's LB tie 0.744; doubles as a second runtime draw of r60-nokimi | Dec 16 21:35 UTC, ref 59982631 (slot 4) | **0.739** | 6.73 h submit-to-landed (sub_watch, +/-0.5 min) |
+| lco-27b-closest-oof | 1 | ours (fork of tarunnn123 sample notebook, analysis) | score all train with the public 27B closest adapter + blend eval vs stack_oof/q38r4; not a submission | n/a | no | | GPU commit 39 min |
+| lco-r6c-envtest | 1 | ours | r6c stage on 54 train rows in r60's docker image; not a submission | n/a | no | | ~3 min, 54/54 ok |
+| lco-27b-blend-eval | 1 | ours (CPU) | 27B fold-0 blend gain over stack_oof / readers / readers+native; not a submission | n/a | no | | CPU minutes |
+| lco-sm-744-r60-r6c15-rehearsal | 1 | lco-sm-744-r60 v1 | r6c15 + REHEARSAL_N 0 -> 300 | commit only; never submit | no | | |
+| lco-sm-744-r60-r6c15 | 1 | lco-sm-744-r60 v1 | GSQ 27B -> public 27B closest reader (tarunnn123), gsq_share 0.0325 -> 0.15 | +0.005 to +0.02 offline (see findings) | no | | |
 
 Notes
 - Forks also set `is_private: true`, `enable_internet: false` (banany338 source had internet on), `machine_shape: NvidiaTeslaT4` (= T4 x2). Not counted as "changes".

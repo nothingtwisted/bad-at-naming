@@ -1020,3 +1020,29 @@ at 03:02:25 UTC and landed at 03:03:25, 9.18 h after the submit (17:52:32). Sour
 - **Runtime:** nokimi runs took 6.4-6.9 h vs 8.08 h with Kimi, so the Kimi vote costs ~1.2-1.7 h; r60 with Kimi finished with ~55 min to spare on that machine.
 - **GPT-5.6 gate and HOUSE_ZERO off:** both 0.739, identical to plain nokimi at 3 decimals. No measurable effect; HOUSE_ZERO's offline +0.0026 was not visible.
 - **Decision for Thu Dec 17 (last 5 slots):** base = lco-sm-744-r60 (Kimi on). Any further change rides on r60, not on nokimi.
+
+## A public 27B reader trained on host-closest data beats the stack's 27B; swap it in (SM's Claude, Dec 17; `experiments/sm-27b-closest`, 0 slots so far)
+**Why look.** ~20 private teams sit at 0.80-0.84 while every public notebook stops at 0.744. A research pass over all 188 discussion
+topics (Kaggle API, metadata only) points to one recipe: big dense readers trained pool -> host-closest subset -> train, plus private
+settings-calibrated generations. Free generation is out (only Gemini 3.6/3.8 ~20 RPD and GLM/Kimi via NIM; no GPT/Claude route), but team
+Shilbii published that reader: `tarunnn123/ntl-run6a-closest-fold0` (Qwen3.8-27B LoRA r16 + head, Apache-2.0, 0.648 public LB alone,
+trained on 2,159 train rows = folds 1-4). Our 0.744 already runs a 27B ("GSQ", pool-trained) for ~1 h but gives it a 3.25% share.
+**Offline (lco-27b-closest-oof GPU commit + lco-27b-blend-eval CPU):** scored all 2,699 train rows (NF4 on 2xT4, 0.82 s/row). Its held-out
+fold is recoverable from the scores: 29 prompts with per-prompt acc <= 0.83 vs >= 0.89 for the 121 it trained on (gap 0.47 nats). On those
+522 honest rows: 27B alone 0.672; prompt-bootstrap dBA when mixed into each base (probability space, as `infer.py` mixes GSQ):
+
+| base (fold-0 BA) | s=0.10 | s=0.15 | s=0.20 | s=0.30 |
+|---|---|---|---|---|
+| readers+native (0.686) | +0.012 | **+0.021 [+0.004,+0.038]** | +0.019 [+0.001,+0.036] | +0.015 |
+| stack_oof (0.774) | +0.004 | +0.008 | +0.004 | +0.013 |
+| (stack_oof, log-mix w=0.2) | | | +0.017 [+0.000,+0.033] | |
+
+Positive at every share 0.1-0.3 on every base; fix/break ~2:1. Large shares (0.5) hurt the stack. Gains spread over fable, opus-4-8,
+glm pair, qwen. Caveats: one fold (29 prompts), so wide CIs; the base-level gain is diluted by GLM/Kimi/ATLAS downstream, so expect
+somewhere between the stack_oof and readers+native rows. **Runtime-neutral:** 0.80-0.82 s/row = ~55 min on 4k rows vs GSQ's ~61 min.
+**Env test** (`lco-r6c-envtest`, r60's docker image + its qwen38 wheels): 54/54 rows, 0.80 s each, loads in 0.6 min.
+**Build** (`build_r6c.py`): r60 with `_gs.run` replaced by `r6c_stage.run` (same wheels, own subprocess, both GPUs), `--gsq_share`
+0.0325 -> S, scoring deadline NB_T0 + 5.5 h (unscored rows keep the blend). Any stage error falls into infer.py's existing
+`GSQ SKIPPED` path (base blend without a 27B), so the failure mode is ~r60 minus GSQ, not a crash.
+Kernels: `lco-sm-744-r60-r6c15` (S=0.15), `lco-sm-744-r60-r6c25` (S=0.25), `lco-sm-744-r60-r6c15-rehearsal` (300 train rows end to end).
+**Not submitted.** Waiting on SM's go.

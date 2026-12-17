@@ -166,7 +166,10 @@ def main27():
     L27 = align_mat(z["logits"], tr_ids, z["ids"], z["labels"])
     per = pd.Series(L27[np.arange(len(y)), y]).groupby(prompts).mean().sort_values()
     print("27B per-prompt mean logp(true), lowest 36:", np.round(per.values[:36], 2).tolist(), flush=True)
-    f0 = np.isin(prompts, per.index[:30])
+    gaps = np.diff(per.values[:40])
+    k = int(np.argmax(gaps)) + 1
+    print("fold-0 cut at", k, "prompts (largest gap", round(float(gaps.max()), 3), ")", flush=True)
+    f0 = np.isin(prompts, per.index[:k])
     pf = np.unique(prompts[f0])
     rng = np.random.default_rng(0)
     boot = [np.concatenate([np.flatnonzero(prompts == g) for g in rng.choice(pf, len(pf))]) for _ in range(500)]
@@ -186,7 +189,7 @@ def main27():
         b0 = B.argmax(1)
         print(f"\n== {name}: fold0 BA {bacc(y[f0], b0[f0]):.4f} (all {bacc(y, b0):.4f}) | agreement with 27B {np.mean(b0[f0] == L27[f0].argmax(1)):.3f}", flush=True)
         rows = []
-        for kind, ws in (("prob", (0.0325, 0.1, 0.2, 0.3, 0.4, 0.5)), ("log", (0.1, 0.25, 0.5, 0.75, 1.0)), ("fam", (0.25, 0.5, 1.0))):
+        for kind, ws in (("prob", (0.0325, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5)), ("log", (0.1, 0.15, 0.2, 0.3, 0.5)), ("fam", (0.15, 0.2, 0.3, 0.5))):
             for w in ws:
                 if kind == "prob":
                     M = np.log((1 - w) * np.exp(B) + w * np.exp(L27) + 1e-300)
