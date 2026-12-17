@@ -8,3 +8,4 @@ Landed in (last seen pending, first seen complete], UTC. Runtime = landed - subm
 | 59936498 | lco-fm-sk100: margin30 (0.738) + sinkhorn 0.30 -> 1.0 | 12-15 21:03:57 | 12-16 04:47:41 | 12-16 04:48:42 | 7.74 | 0.5 | 0.737 |  |
 | 59936489 | lco-fm-sk0: margin30 (0.738) + sinkhorn 0.30 -> 0.0 | 12-15 21:03:42 | 12-16 05:08:07 | 12-16 05:09:08 | 8.08 | 0.5 | 0.727 |  |
 | 59972881 | lco-sm-744-r60: guarded 0.744, EDGE_RESERVE_MIN 20 -> 60 | 12-16 15:44:40 | 12-16 23:23:15 | 12-17 00:15:11 | 8.08 | 26.0 | 0.744 |  |
+| 59980943 | lco-sm-744-r60-nokimi: guarded 0.744, reserve 60 + skip Kimi vote | 12-16 20:19:58 | 12-17 03:12:48 | 12-17 03:13:48 | 6.89 | 0.5 | 0.739 |  |
