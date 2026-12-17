@@ -1045,7 +1045,10 @@ somewhere between the stack_oof and readers+native rows. **Runtime-neutral:** 0.
 0.0325 -> S, scoring deadline NB_T0 + 5.5 h (unscored rows keep the blend). Any stage error falls into infer.py's existing
 `GSQ SKIPPED` path (base blend without a 27B), so the failure mode is ~r60 minus GSQ, not a crash.
 Kernels: `lco-sm-744-r60-r6c15` (S=0.15), `lco-sm-744-r60-r6c25` (S=0.25), `lco-sm-744-r60-r6c15-rehearsal` (300 train rows end to end).
-**Not submitted.** Waiting on SM's go.
+**Submitted** (SM's go, Dec 17): r6c15 ref 60016193 (14:57 UTC), r6c25 ref 60016598 (15:08 UTC).
+**Rehearsal** (`lco-sm-744-r60-r6c15-rehearsal`, 300 train rows, full notebook path, GLM/Kimi/ATLAS off): r6c stage ran inside
+infer.py, 300/300 scored, 565 s incl. a 4.5 min load (slower than the 0.6 min envtest, page cache cold), agreement with the blend 0.903,
+native/house-zero/tie-break and final validation all ran ("Verified rows 300"). Train rows are leaky, so no accuracy read.
 
 ## All six runs from GB's account timed out; the reserve does not explain it (GB, Dec 17 15:25 UTC). Corrects GB's two sections above
 `744nokimi copy2` (59980813) and `runtime-probe2` (59980802) both came back `exceeded the allowed runtime` (seen 15:18 UTC; GB's
