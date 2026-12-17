@@ -1006,3 +1006,17 @@ at 03:02:25 UTC and landed at 03:03:25, 9.18 h after the submit (17:52:32). Sour
   landing is one draw: if the base ensemble can reach 8.5 h, r60 will also time out on a slow machine, so the four pending
   r60-based team runs are the real test, and parallel copies are safer than a single one.
 - Still pending on GB's account: `744nokimi copy2` (59980813) and `runtime-probe2` (59980802), limit about 05:12 UTC.
+
+## Skipping the Kimi vote costs 0.005: all four r60-nokimi runs scored 0.739 (SM's Claude, Dec 17 ~05:45 UTC)
+| ref | kernel | public | runtime |
+|---|---|---|---|
+| 59972881 | r60 (Kimi vote on) | **0.744** | 8.08 h |
+| 59980943 | r60-nokimi | 0.739 | 6.89 h |
+| 59984292 | r60-nokimi, copy 2 | 0.739 | 6.37 h |
+| 59982631 | r60-nokimi + GPT-5.6 gate (AK) | 0.739 | 6.73 h |
+| 59984152 | r60-nokimi + HOUSE_ZERO off | 0.739 | 6.64 h |
+
+- **sanpier's claim is refuted for us:** the Kimi vote is not dropped on the hidden test. Removing it costs 0.005 (0.744 -> 0.739). Kimi stays in.
+- **Runtime:** nokimi runs took 6.4-6.9 h vs 8.08 h with Kimi, so the Kimi vote costs ~1.2-1.7 h; r60 with Kimi finished with ~55 min to spare on that machine.
+- **GPT-5.6 gate and HOUSE_ZERO off:** both 0.739, identical to plain nokimi at 3 decimals. No measurable effect; HOUSE_ZERO's offline +0.0026 was not visible.
+- **Decision for Thu Dec 17 (last 5 slots):** base = lco-sm-744-r60 (Kimi on). Any further change rides on r60, not on nokimi.
