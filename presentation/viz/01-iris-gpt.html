@@ -12,7 +12,7 @@ canvas{width:min(100vw,177.77778dvh);aspect-ratio:16/9;height:auto;display:block
 <script>
 'use strict';
 const {labels,m}=DATA.confusion, canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
-const W=1920,H=1080,X=1220,Y=540,R=369,TAU=Math.PI*2,END=24;
+const W=1920,H=1080,X=1220,Y=540,R=369,TAU=Math.PI*2,END=34;
 const colors={claude:'#ff7a59',gemini:'#7b8cff',glm:'#ffc145',gpt:'#3ee6b0',kimi:'#ff4fa3',qwen:'#38d6ff'};
 const names=['Fable 5','Opus 4.6','Opus 4.8','Opus 5','Sonnet 5','3.1 Pro Preview','3.6 Flash','3.7 Flash','3.8 Flash','5.3','5.3 Flash','5.5','5.6 Luna','5.6 Sol','5.6 Terra','6 Astra','K3','3.8 Max'];
 const order=[0,1,2,3,4,9,10,16,17,15,14,13,12,11,8,7,6,5];
@@ -97,7 +97,9 @@ function draw(t){
  const flash=ease((t-5)/1.1)-ease((t-10)/1.1),sol=ease((t-11)/1.1)-ease((t-16)/1.1);
  const focus=flash>sol?8:13, amount=Math.max(flash,sol),open=ease(t/2.6);
  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.drawImage(bg.canvas,0,0);
- ctx.save();ctx.translate(X,Y);ctx.scale(.91+.09*open,.91+.09*open);ctx.translate(-X,-Y);
+ const shift=ease((t-16.5)/2);
+ if(shift<1){
+ ctx.save();ctx.translate(X,Y);ctx.rotate(shift*.19);ctx.scale(.91+.09*open-.2*shift,.91+.09*open-.2*shift);ctx.translate(-X,-Y);
  ctx.globalCompositeOperation='lighter';
  ctx.globalAlpha=open*(1-.93*amount);
  ctx.drawImage(layers[0],X-420,Y-420,840,840);
@@ -143,30 +145,68 @@ function draw(t){
   label(name,u+side*25,v+7,21,c,520,side<0?'right':'left');
  });
  ctx.restore();
+ ctx.globalAlpha=shift;ctx.drawImage(bg.canvas,0,0);ctx.globalAlpha=1;
+ }
+ if(shift)clock(t,shift);
  drawCopy(t);
 }
 let hidden=false;
+const run=DATA.submissions.find(s=>s.desc==='lco-sm-744-r60');
+const gold='#ffd47a',labs=['#ff7a59','#7b8cff','#3ee6b0','#cfd6e6'];
+function clock(t,shift){
+ const dial=ease((t-22)/2),finish=ease((t-27)/2),progress=ease((t-23)/4)*run.hours/9;
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ for(let i=0;i<4;i++){
+  const c=labs[i],phase=i*TAU/4+(t-18)*.23;
+  for(let j=0;j<48;j++){
+   ctx.beginPath();
+   for(let n=0;n<=240;n++){
+    const a=n*TAU/240,z=a*3+phase+j*.012;
+    const r=301+Math.sin(z)*(81-50*dial)+(j-24)*1.35*Math.cos(2*a-phase)+12*Math.cos(5*a+phase);
+    ctx.lineTo(...polar(a,r));
+   }
+   ctx.globalAlpha=shift*(.16-.065*dial);ctx.strokeStyle=c;ctx.lineWidth=1.1;ctx.stroke();
+   const a=(t-18)*.55+j*2.4+i,r=301+Math.sin(a*3+phase+j*.012)*(81-50*dial)+(j-24)*1.35*Math.cos(2*a-phase)+12*Math.cos(5*a+phase);
+   const [x,y]=polar(a,r);ctx.globalAlpha=.9*shift;ctx.fillStyle=c;ctx.fillRect(x,y,2.6,2.6);
+  }
+ }
+ ctx.restore();ctx.globalAlpha=shift*(1-dial);
+ ['Claude','Gemini','GPT','Grok'].forEach((l,i)=>label(l,X,Y-78+i*61,44,labs[i],500,'center'));
+ ctx.globalAlpha=dial;
+ for(let i=0;i<108;i++){
+  const a=i*TAU/108-Math.PI/2;
+  line(...polar(a,386),...polar(a,i%12?395:409),i%12?'#73798d':'#edf2ff',i%12?1:3);
+  if(i%12===0)label(String(i/12||9)+'h',...polar(a,444).map((v,k)=>v+8*k),24,'#d6def1',450,'center');
+ }
+ const a=-Math.PI/2+TAU*progress;
+ arc(-Math.PI/2,a,374,gold,5);
+ if(dial)haze(ctx,...polar(a,374),47,gold,dial*.85);
+ ctx.globalAlpha=dial;label('RUN TIME',X,Y-77,20,'#c1c9df',550,'center',4);
+ label((progress*9).toFixed(2)+' h',X,Y+19,78,'#f5f7ff',360,'center',-2);
+ ctx.globalAlpha=finish;label('TIED FOR FIRST',X,Y+88,24,gold,600,'center',3);
+ ctx.globalAlpha=1;
+}
 function drawCopy(t){
  label('BAD AT NAMING',90,105,19,'#b0b9d0',550,'left',4);
- label('Who wrote',84,300,98,'#f4f6ff',350,'left',-4);
- label('this?',84,402,98,'#f4f6ff',350,'left',-4);
  const beats=[
-  ['18','LANGUAGE MODELS','Each thread starts at the true author.','Follow the light to the baseline’s guess.','#f2f6ff'],
-  [m[8][7],'GEMINI 3.8 FLASH','of '+sum(m[8])+' passages were mistaken for','the work of Gemini 3.7 Flash.',nodes[8].c],
-  [m[13][13],'GPT 5.6 SOL','of '+sum(m[13])+' passages identified correctly.','The baseline credited Luna with '+m[13][12]+'.',nodes[13].c],
-  [(100*correct/total).toFixed(1)+'%','BASELINE ACCURACY',correct.toLocaleString('en-US')+' correct guesses out of '+total.toLocaleString('en-US')+'.','Wrong guesses link different models.','#ffd47a']
+ [0,'Who wrote','this?',18,'LANGUAGE MODELS','Each thread starts at the true author.','Light travels to our first model’s guess.','#f2f6ff'],
+ [5,'Almost','identical.',m[8][7],'GEMINI 3.8 FLASH','of 150 passages were attributed','to Gemini 3.7 Flash instead.',nodes[8].c],
+ [11,'Sol or','Luna?',m[13][13],'GPT 5.6 SOL','of 150 Sol passages identified correctly.','Luna got credit for '+m[13][12]+'.',nodes[13].c],
+ [17,'We hired','the family.','4 labs','ONE SHARED REPO','Claude, Gemini and GPT joined forces','with Grok to investigate the suspects.','#f2f6ff'],
+ [22.5,'Beat the','clock.','9 h','KAGGLE TIME LIMIT','Our first two runs timed out. We set','a 60-minute reserve on a later run.',gold],
+ [28,'We tied','for first.',run.score,'PUBLIC LEADERBOARD','The full stack finished with nearly','an hour to spare.',gold]
  ];
- for(let i=0;i<4;i++){
-  const a=[0,5,11,17][i],b=[5,11,17,30][i];
-  const fade=(i?ease((t-a)/.65):1)*(1-ease((t-b+.45)/.45));
-  if(!fade)continue;
+ beats.forEach(([a,h1,h2,stat,title,l1,l2,c],i)=>{
+  const b=beats[i+1]?.[0]||99,fade=(i?ease((t-a)/.6):1)*(1-ease((t-b+.4)/.4));
+  if(!fade)return;
   ctx.globalAlpha=fade;
-  const [stat,title,l1,l2,c]=beats[i],y=650+(1-fade)*15;
-  label(title,90,y-130,20,c,550,'left',3);
-  label(String(stat),83,y,118,c,320,'left',-4);
+  label(h1,84,300,94,'#f4f6ff',350,'left',-4);label(h2,84,402,94,'#f4f6ff',350,'left',-4);
+  const y=650+(1-fade)*15;
+  label(title,90,y-130,20,c,550,'left',3);label(String(stat),83,y,118,c,320,'left',-4);
   label(l1,90,y+63,26,'#dae0f1');label(l2,90,y+102,26,'#dae0f1');
- }
+ });
  ctx.globalAlpha=1;
+ if(t<17)label('FIRST MODEL   /   '+(DATA.confusion.ba*100).toFixed(1)+'% BALANCED ACCURACY IN CV',90,842,16,'#abb6cd',500,'left',1);
  line(90,930,530,930,'#34394b',2);line(90,930,90+440*t/END,930,'#d8dff4',2);
  if(!hidden)label('SPACE  Play / pause     ← →  Seek     R  Replay     H  Hide',90,982,17,'#959fb7');
 }
