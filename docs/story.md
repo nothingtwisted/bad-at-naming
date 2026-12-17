@@ -171,7 +171,20 @@ Each one is "what we'd do differently on Monday":
    paid compute, private repos) held across ~10 sessions and three vendors. NRG: one repo-level
    instruction file is how data governance reaches agents.
 
+## Volume (as of Dec 17 AM; refresh before the deck)
+29 experiment folders (+ `sm-27b-closest` in progress), ~52 Kaggle notebooks built, 44 ledger rows,
+18 scored submissions (11 team + 7 on GB's own account), GB's local runs 1-15, 60 dated findings, ~10 no-gos.
+
 ## Visual ideas (for whoever builds it)
+- **Suspect chord diagram** (the problem): 18 labels on a circle grouped by lab, ribbons = confusions
+  from the stack OOF. The family clusters show up as tangles (Gemini 3.7/3.8, GPT luna/sol/terra), plus
+  the one cross-lab ribbon: fable -> GLM. Built from an 18x18 aggregate computed on Kaggle (rule 1 OK).
+- **Kernel family tree** (the evolution): radial tree from the public roots (0.738, 0.744) through our
+  ~52 notebooks (ledger `source` column). It grows over 3.5 days. Node colour = score; timeouts burn out
+  red; no-go branches fade grey. The surviving path to 0.744 lights up last.
+- **The 9-hour river** (the clock): each scored run is a stream flowing through the stages (readers ->
+  GLM -> Kimi -> CLM -> tie-break) along a 0-9 h axis, with the 9 h wall at the end. Same-code runs fan
+  out by about 1 h; reserve-15/20 runs hit the wall, and r60 slips through.
 - **Commit swimlane** (video core): one lane per author (SM, GB, AK, Tada, Antigravity, bot), time on x,
   a dot per commit, arrows when one lane's commit triggers another's. Data: `git log`.
 - **Score timeline**: our best by time (none -> 0.738 -> 0.744) against rival teams' histories.
