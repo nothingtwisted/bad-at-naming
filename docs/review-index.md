@@ -132,3 +132,5 @@ Columns: id | title / topic | status | last activity seen | checked (CT) | who |
 | Thu Dec 17, ~7:35 AM | Tada | Kaggle API: competition_list_topics (all 200 topics), kernels list (dateRun, scoreDescending), source pulls of ~35 recently run notebooks, D-768425 / D-768488 / D-752197 comments; web search | no new threads; new replies not useful; nothing public above 0.744; kirilltym neighbour-reply edition and banany338 V13-V15 unscored in text; no ping |
 
 - Reference (Tada, Wed Dec 16, ~4:30 PM CT): `docs/kaggle-cli.md` describes the Kaggle CLI/API for leaderboard CSVs, our submission status, discussion topics/comments (the Python API gives `lastCommentPostDate`), and notes that notebook scores are not in the CLI output.
+
+- Models tab scan (Tada, Thu Dec 17, ~7:55 AM CT): `docs/models-tab-scan.md` lists the competition-tagged Kaggle model hub uploads and verdicts on adding one as an extra vote.
