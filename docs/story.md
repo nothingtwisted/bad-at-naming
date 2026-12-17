@@ -53,16 +53,16 @@ On this leaderboard **the 9-hour clock is the opponent**, not the classifier.
   - Dec 16: "did AK finally finish his rehearsal???" The agent already knew from the repo, flagged
     that waiting would let the day's slots expire, and assigned the slot. It also caught a
     slot-numbering error that hid one unused slot, which we then used.
-- **About 10 models worked in one repo:**
+- **10 models from 4 labs worked in one repo:**
   | family | models | role |
   |---|---|---|
   | Claude | Fable 5.2 (GB, 44 commits), Opus 5.5 (SM + AK, 78), Sonnet 5.5 (AK, 2) | main workforce |
-  | Gemini (Antigravity) | Neon (main), Carbon; subagents on pro / inherit / flash tiers | code audit, experiment builds |
-  | GPT (Codex) | Astra 6.3 (main); subagents on Astra / Sol / Luna | independent review |
+  | Gemini (Antigravity) | Neon (main), Carbon; subagents: Gemini 4 Hydrogen (pro = XHigh effort, flash = High), inherit = clone of caller | code audit, experiment builds |
+  | GPT (Codex) | Astra 6.3 (main, newest GPT); subagents on Astra / Sol / Luna | independent review |
   | Grok (Tada) | Grok | hourly watches |
-  Distinct named models: 9 (3 Claude + Neon, Carbon + Astra 6.3, Sol, Luna + Grok). That is 10-11 if
-  Gemini's pro/flash tiers are models other than Neon/Carbon. On the slide, say "10 models" only after
-  confirming that; otherwise say "9 named models across 4 labs".
+  **10 distinct models across 4 labs**: 3 Claude (Fable 5.2, Opus 5.5, Sonnet 5.5), 3 Gemini (Neon,
+  Carbon, Hydrogen), 3 GPT (Astra 6.3, Sol, Luna), 1 Grok. Pro and flash are one model (Hydrogen) at two
+  effort levels, so they count once.
   GPT's review is `48104fa`, Gemini's `460aa19`, Tada's commits are the `docs(tada)` ones.
 - **Hook gold:** GPT's subagent tiers are Astra, Sol and Luna, and the lineup contains `gpt-6-astra`,
   `gpt-5.6-sol` and `gpt-5.6-luna`. These are newer versions, but **the suspects' own family was literally
