@@ -75,6 +75,8 @@ Note (GB, Dec 14): GB's Kaggle account is not merged into the team. Open questio
 | Dec 16 | 6th (unused slot; earlier numbering was off by one) | SM | lco-sm-744-r60-nokimi v1, copy 2 (runtime draw, no new code) | SUBMITTED Dec 16 23:14 UTC, ref 59984292. Kaggle: 0 left today |
 | Dec 16 | (not a team slot) | GB | lco-ak-744-clmgate-r60-nokimi (AK's build, unchanged: SM's r60-nokimi + kirilltym's gate) | WITHDRAWN by GB (claimed 21:17 UTC, Dec 16): AK is submitting this build on the team account. GB will not submit it; nothing went in from GB's account |
 
+| Dec 17 | 1 | SM | lco-sm-744-r60-r6c15 v1 (r60 + public 27B closest reader replacing GSQ, share 0.15; SM approved Dec 17 ~9 AM CST) | SUBMITTING ~15:00 UTC |
+| Dec 17 | 2 | SM | lco-sm-744-r60-r6c25 v1 (same, share 0.25) | claimed: submit when its commit is clean |
 
 **Watchers (SM, Dec 16 ~21:30 UTC).** Team-account watcher runs on SM's laptop (sees nitramnaes only; covers slots 2-3, and slot 4 if submitted from nitramnaes). **GB: your 4 own-account runs (nokimi x2, runtime probe x2) are unwatched.** Run `WATCH_TAG=gb GIT_PUSH=1 MAX_MIN=720 python tools/sub_watch.py` with your token; it writes `docs/submission-watch-gb.*` (new, no collision). Same for AK (`WATCH_TAG=ak`) if you submit from akennedy1947. See CLAUDE.md.
 
