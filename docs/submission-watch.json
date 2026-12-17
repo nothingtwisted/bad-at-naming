@@ -66,16 +66,29 @@
  "60016193": {
   "desc": "lco-sm-744-r60-r6c15: r60 + public 27B closest reader (tarunnn123) replacing GSQ, share 0.15",
   "submitted": "2026-12-17T14:57:12.857000+00:00",
-  "last_pending": "2026-12-17T16:16:35.614544+00:00"
+  "last_pending": "2026-12-17T22:58:14.649690+00:00",
+  "landed": "2026-12-17T22:59:14.760907+00:00",
+  "score": "0.719",
+  "error": ""
  },
  "60016598": {
   "desc": "lco-sm-744-r60-r6c25: r60 + public 27B closest reader (tarunnn123) replacing GSQ, share 0.25",
   "submitted": "2026-12-17T15:08:01.737000+00:00",
-  "last_pending": "2026-12-17T16:16:35.614544+00:00"
+  "last_pending": "2026-12-17T22:59:14.760907+00:00"
  },
  "60018812": {
   "desc": "lco-sm-744-r60-r6c15 copy 2 (timeout hedge, same version)",
   "submitted": "2026-12-17T16:13:14.950000+00:00",
-  "last_pending": "2026-12-17T16:16:35.614544+00:00"
+  "last_pending": "2026-12-17T22:59:14.760907+00:00"
+ },
+ "60020594": {
+  "desc": "lco-sm-744-r60-r6c15-fam20: r6c15 + end within-family re-rank with 27B probs, w=0.2",
+  "submitted": "2026-12-17T17:12:45.950000+00:00",
+  "last_pending": "2026-12-17T22:59:14.760907+00:00"
+ },
+ "60019270": {
+  "desc": "lco-sm-744-r60-r6c30: r60 + public 27B closest reader replacing GSQ, share 0.30",
+  "submitted": "2026-12-17T16:29:19.563000+00:00",
+  "last_pending": "2026-12-17T22:59:14.760907+00:00"
  }
 }

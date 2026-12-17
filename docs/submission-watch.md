@@ -12,3 +12,4 @@ Landed in (last seen pending, first seen complete], UTC. Runtime = landed - subm
 | 59982631 | lco-ak-744-clmgate-r60-nokimi: r60-nokimi + kirilltym GPT-5.6 class-LM agreement gate | 12-16 21:35:24 | 12-17 04:18:25 | 12-17 04:19:26 | 6.73 | 0.5 | 0.739 |  |
 | 59984292 | lco-sm-744-r60-nokimi copy 2 (runtime draw) | 12-16 23:14:38 | 12-17 05:36:10 | 12-17 05:37:10 | 6.37 | 0.5 | 0.739 |  |
 | 59984152 | lco-sm-744-r60-nokimi-hz0: slot-3 base + HOUSE_ZERO stack -> off | 12-16 23:06:32 | 12-17 05:44:19 | 12-17 05:45:20 | 6.64 | 0.5 | 0.739 |  |
+| 60016193 | lco-sm-744-r60-r6c15: r60 + public 27B closest reader (tarunnn123) replacing GSQ, share 0.15 | 12-17 14:57:12 | 12-17 22:58:14 | 12-17 22:59:14 | 8.03 | 0.5 | 0.719 |  |
