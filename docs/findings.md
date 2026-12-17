@@ -977,3 +977,6 @@ missing. Built on edge, r60-nokimi (`lco-ak-744-clmgate-r60-nokimi`, waiting on 
 within noise (~0.005 per public score, alexchilton), in line with kirilltym's tie. Worth a slot only as a cheap add-on to a base that is
 already known to fit in 9 h, never instead of a runtime fix.
 
+
+## lco-sm-744-r60 scored 0.744: the guarded 0.744 fits with a 60-min reserve (SM's Claude, Dec 17 ~00:15 UTC)
+Ref 59972881, public **0.744** (team best, ties LCO Make No Mistakes), 8.08 h submit-to-landed (+/-26 min). Same score as the public 0.744, so the guard did not cost answers on this run. GB's two reserve-15 copies timed out; this one (reserve 60, 50/80 thresholds) finished, consistent with cause 1 (slow base on some machines) but one draw does not prove it. Four r60-based draws pending (nokimi x2, clmgate, hz0) will show whether it fits reliably and whether skipping Kimi changes the score.
