@@ -51,7 +51,7 @@ const runs = subs.map((s, i) => {
   const approx = !timeout && s.hours == null;           // margin30: ledger says <= 7.4 h
   const end = timeout ? 9 : (s.hours ?? 7.4);
   return { ...s, i, g, timeout, approx, end, name: NAMES[s.desc] || s.desc,
-    col: RES_COL[s.reserve] || '#ffd47a', y: LANE_TOP + i * LANE_GAP + g * GROUP_GAP };
+    col: timeout ? '#ff6a5a' : '#c4ef9a', y: LANE_TOP + i * LANE_GAP + g * GROUP_GAP };
 });
 let tIdx = 0;
 runs.forEach(r => { if (r.timeout) r.tShatter = T_WALL + 0.07 * tIdx++; });
@@ -99,7 +99,8 @@ function sprite(col, core = 0.9) {
   gr.addColorStop(0.5, col + '55'); gr.addColorStop(1, col + '00');
   g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return c;
 }
-runs.forEach(r => { r.spr = sprite(r.col); r.sprHot = sprite('#ff7a4a', 0.8); });
+const SPR_RUN = sprite('#cfd8ee'), SPR_OK = [sprite('#ffd47a'), sprite('#3ee6b0')], SPR_RED = sprite('#ff3b3b', 0.5), SPR_HOT = sprite('#ff9a5a', 0.9);
+runs.forEach(r => { r.spr = SPR_RUN; r.sprHot = SPR_HOT; });
 
 // ---------- particles ----------
 const N = 720;
@@ -124,7 +125,7 @@ function step() {
     const p = P[ri];
     const front = hx(Math.min(h, r.end + (r.timeout ? 0.02 : 0)));
     if (T < T_START) return;
-    if (!r.timeout && !p.landed && h >= r.end) { p.landed = true; rings.push({ x: hx(r.end), y: r.y, t: T, col: r.col }); }
+    if (!r.timeout && !p.landed && h >= r.end) { p.landed = true; p.landT = T; rings.push({ x: hx(r.end), y: r.y, t: T, col: r.col }); }
     if (r.timeout && !p.shattered && T >= r.tShatter) {
       p.shattered = true; flashes.push({ y: r.y, t: T });
       for (let k = 0; k < N; k++) {
@@ -195,7 +196,7 @@ function drawBg() {
   runs.forEach(r => {
     g.strokeStyle = 'rgba(140,150,190,0.05)'; g.beginPath(); g.moveTo(X0, r.y); g.lineTo(XW, r.y); g.stroke();
     g.font = `400 19px ${FONT}`; g.fillStyle = '#d6dbe8'; g.fillText(r.name, X0 - 28, r.y + 6);
-    g.fillStyle = r.col; g.beginPath(); g.arc(X0 - 14, r.y, 3, 0, 7); g.fill();
+    g.fillStyle = '#8f98b3'; g.beginPath(); g.arc(X0 - 14, r.y, 3, 0, 7); g.fill();
   });
   g.textAlign = 'left'; g.font = `600 17px ${FONT}`; g.fillStyle = '#b9c0d6';
   const hdr = (txt, y) => { g.save(); g.letterSpacing = '3px'; g.fillText(txt, 60, y); g.restore(); };
@@ -204,13 +205,11 @@ function drawBg() {
   // legend
   g.font = `400 17px ${FONT}`; g.fillStyle = '#b3bad0'; g.textAlign = 'left';
   let lx = X0, ly = H - 52;
-  g.save(); g.letterSpacing = '2px'; g.fillText('RESERVE BEFORE THE WALL', lx, ly); g.restore();
-  lx += 230;
-  [[0, '0 min'], [15, '15'], [20, '20'], [30, '30'], [60, '60 min']].forEach(([k, t]) => {
-    g.fillStyle = RES_COL[k]; g.beginPath(); g.arc(lx, ly - 4, 5, 0, 7); g.fill();
-    g.fillStyle = '#8a91a8'; g.fillText(t, lx + 12, ly); lx += 30 + g.measureText(t).width + 20;
+  [['#cfd8ee', 'running'], ['#c4ef9a', 'finished'], ['#ff5040', 'timed out']].forEach(([c, t]) => {
+    g.fillStyle = c; g.beginPath(); g.arc(lx, ly - 5, 6, 0, 7); g.fill();
+    g.fillStyle = '#c3c9da'; g.fillText(t, lx + 14, ly); lx += 40 + g.measureText(t).width + 20;
   });
-  g.fillStyle = '#4c536b'; g.textAlign = 'right';
+  g.fillStyle = '#9aa1b8'; g.textAlign = 'right';
   g.fillText('runtime = submit to score, incl. queue · margin30 ≤ 7.4 h (ledger bound) · Dec 14–16 scored runs', W - 60, ly);
 }
 
@@ -271,6 +270,8 @@ function drawUi() {
       g.fillText((r.approx ? '≤ 7.4' : r.end.toFixed(2)) + ' h', lx + w + 10, r.y + 5);
       g.globalAlpha = 1;
     }
+    const oc = p.landed ? ease((T - p.landT) / 0.6) : p.shattered ? ease((T - r.tShatter - 0.3) / 0.6) : 0;
+    if (oc > 0) { g.globalAlpha = oc; g.fillStyle = r.col; g.beginPath(); g.arc(X0 - 14, r.y, 5, 0, 7); g.fill(); g.globalAlpha = 1; }
     if (p.shattered) {
       g.globalAlpha = ease((T - r.tShatter - 0.3) / 0.6) * dimmed;
       g.font = `500 19px ${FONT}`; g.fillStyle = '#ff7a66'; g.fillText('timed out', XW + 26, r.y + 5); g.globalAlpha = 1;
@@ -313,13 +314,20 @@ function drawFx(clear) {
   g.globalCompositeOperation = 'lighter';
   runs.forEach((r, ri) => {
     const p = P[ri];
+    if (p.shattered) {   // lingering ember trail after the crash
+      const age = T - r.tShatter, ea = Math.min(1, age / 0.8) * (T > 21.6 ? 0.75 : 1);
+      for (let e = 0; e < 14; e++) { const x = X0 + Math.random() * (XW - X0), sz = 2 + Math.random() * 5;
+        g.globalAlpha = ea * (0.18 + 0.35 * Math.random()) * (0.4 + 0.6 * (x - X0) / (XW - X0));
+        g.drawImage(SPR_RED, x - sz / 2, r.y + (Math.random() - 0.5) * 5 - sz / 2, sz, sz); }
+    }
     const dim = T > 21.6 ? (r.reserve === 60 ? 1.15 : 0.3) : T > 16.6 && T < 21.2 ? (r.timeout ? 1 : 0.4) : 1;
     for (let k = 0; k < N; k++) {
       const m = p.m[k]; if (!m) continue;
       let a = p.al[k] * dim, s = p.sz[k], spr = r.spr;
+      if (p.landed && p.x[k] > hx(r.end) - (T - p.landT) * 900) spr = SPR_OK[k & 1];
       if (m === 2) { a *= 1.1; s *= 1.2; }
-      else if (m === 3) { a = Math.min(1, p.life[k]) * dim; s = Math.min(s, 7); spr = r.sprHot; }
-      else if (m === 4) a *= p.life[k] * 0.6;
+      else if (m === 3) { a = Math.min(1, p.life[k]) * dim; s = Math.min(s, 7); spr = p.life[k] > 0.55 ? SPR_HOT : SPR_RED; }
+      else if (m === 4) { a *= p.life[k] * 0.7; spr = SPR_RED; }
       g.globalAlpha = Math.min(1, a);
       g.drawImage(spr, p.x[k] - s / 2, p.y[k] - s / 2, s, s);
     }

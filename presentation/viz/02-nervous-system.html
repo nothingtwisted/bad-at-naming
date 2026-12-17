@@ -117,11 +117,24 @@ for (const l of links) {
   c.t0 = Math.min(c.t0, l.t0); if (l.t1 > c.t1) { c.t1 = l.t1; c.x = l.B.x; c.y = l.B.y; }
 }
 caps.sort((a, b) => a.t0 - b.t0);
+// Featured moments get a caption + slow motion; the rest still fire arcs. ?all shows every caption.
+const FEATURED = new URLSearchParams(location.search).has('all') ? null
+  : new Set(['31 seconds', 'two minutes', 'edge-guard hour', 'Gemini keeled over', '32 minutes to first place', 'slot negotiation']);
+for (let i = caps.length - 1; i >= 0; i--) if (FEATURED && !FEATURED.has(caps[i].label)) caps.splice(i, 1);
+const SLOW = 0.4, SLOW_LEN = 2.2, CAP_LEN = 3.6;   // anim-seconds; ~6.5 s real per caption
 caps.forEach((c, i) => {
-  c.show0 = Math.max(c.t0, i ? caps[i - 1].show0 + 1.6 : 0); c.row = 0;
-  c.show1 = Math.max(c.t1 + 2.4, c.show0 + 3.2);
+  c.show0 = Math.max(c.t0, i ? caps[i - 1].show0 + CAP_LEN : 0); c.row = 0;
+  c.show1 = c.show0 + CAP_LEN;
 });
 caps.forEach((c, i) => { if (caps[i + 1]) c.show1 = Math.min(c.show1, caps[i + 1].show0); });
+function speedAt(tt) {
+  let s = 1;
+  for (const c of caps) {
+    const u = (tt - c.show0 + 0.3) / (SLOW_LEN + 0.6);
+    if (u > 0 && u < 1) s = Math.min(s, 1 - (1 - SLOW) * Math.sin(Math.PI * u));
+  }
+  return s;
+}
 // proximity weave
 const prox = [];
 if (WEAVE_PROXIMITY) for (let i = 0; i < commits.length; i++) for (let j = i + 1; j < commits.length; j++) {
@@ -221,7 +234,7 @@ function text(s, x, y, size, col, a, opts = {}) {
 // ---------- frame ----------
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (playing) t += dt;
+  if (playing) t += dt * speedAt(t);
   const head = clamp(tToX(t), X0, X1);
   const intro = ss(0, 1.6, t), endU = ss(T_SWEEP1, T_END, t);
   const tt = now / 1000;
@@ -355,8 +368,9 @@ function frame(now) {
     const cy = 1012, cx = clamp(c.x, 560, 1600);
     ctx.strokeStyle = `rgba(255,230,190,${0.22 * a})`; ctx.setLineDash([2, 5]); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(c.x, c.y + 14); ctx.lineTo(c.x, cy - 58); ctx.lineTo(cx, cy - 40); ctx.stroke(); ctx.setLineDash([]);
-    text(title, cx, cy, 30, [255, 228, 190], a, { align: 'center', ls: 3, weight: 500 });
-    text(sub, cx, cy + 36, 22, [222, 226, 238], a, { align: 'center', ls: 0.2, weight: 400 });
+    const pop = ss(c.show0, c.show0 + 0.45, t), rise = (1 - pop) * 18;
+    text(title, cx, cy + rise, 30 + 6 * (1 - pop), [255, 228, 190], a, { align: 'center', ls: 3, weight: 500 });
+    text(sub, cx, cy + 36 + rise, 22, [222, 226, 238], a * ss(c.show0 + 0.25, c.show0 + 0.8, t), { align: 'center', ls: 0.2, weight: 400 });
   }
 
   // header / counter
