@@ -7,12 +7,12 @@
 *{margin:0}body{background:#06070b;height:100dvh;display:grid;place-items:center;overflow:hidden}
 canvas{width:min(100vw,177.77778dvh);aspect-ratio:16/9;height:auto;display:block}
 </style>
-<canvas aria-label="Baseline author predictions for 18 language models. Light travels from the actual author to the predicted author. Space pauses, arrows seek, R restarts and H hides controls."></canvas>
+<canvas aria-label="Baseline and public stack author predictions for 18 language models. Light travels from the actual author to the predicted author. Space pauses, arrows seek, R restarts and H hides controls."></canvas>
 <script src="data.js"></script>
 <script>
 'use strict';
 const {labels,m}=DATA.confusion, canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
-const W=1920,H=1080,X=1220,Y=540,R=369,TAU=Math.PI*2,END=32;
+const W=1920,H=1080,X=1220,Y=540,R=369,TAU=Math.PI*2,END=36;
 const colors={claude:'#ff7a59',gemini:'#7b8cff',glm:'#ffc145',gpt:'#3ee6b0',kimi:'#ff4fa3',qwen:'#38d6ff'};
 const names=['Fable 5','Opus 4.6','Opus 4.8','Opus 5','Sonnet 5','3.1 Pro Preview','3.6 Flash','3.7 Flash','3.8 Flash','5.3','5.3 Flash','5.5','5.6 Luna','5.6 Sol','5.6 Terra','6 Astra','K3','3.8 Max'];
 const order=[0,1,2,3,4,9,10,16,17,15,14,13,12,11,8,7,6,5];
@@ -26,8 +26,13 @@ const nodes=labels.map((id,i)=>{
  return {a,c:colors[lab],name:({claude:'Claude',gemini:'Gemini',glm:'GLM',gpt:'GPT',kimi:'Kimi',qwen:'Qwen'})[lab]+' '+names[i]};
 });
 // Sample each cubic once. Equal arc-length steps keep sparks moving through tight turns.
+// Snapshot from main presentation/requests/001-iris-stack.json. Same 2699 train rows.
+// Public tbn12321/ntl-stack-oof, argmax lp, 5 prompt-grouped folds. Training overlap
+// and refitting cannot be verified. This is NOT the team's hidden-test submission.
+const strong=[[104, 4, 8, 6, 6, 0, 0, 0, 0, 9, 7, 0, 0, 0, 0, 0, 5, 0], [5, 133, 2, 0, 6, 1, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0], [10, 4, 118, 1, 13, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 1], [11, 0, 0, 131, 2, 0, 0, 0, 0, 3, 2, 0, 0, 0, 0, 0, 1, 0], [13, 5, 8, 2, 114, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 1, 1], [0, 1, 0, 0, 0, 130, 12, 2, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 5, 128, 9, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 6, 17, 67, 60, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 2, 8, 33, 106, 0, 0, 0, 0, 0, 0, 0, 0, 1], [8, 3, 2, 8, 2, 0, 0, 0, 0, 126, 1, 0, 0, 0, 0, 0, 0, 0], [7, 0, 1, 3, 3, 0, 0, 0, 0, 1, 135, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 117, 1, 5, 12, 0, 7, 6], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 3, 118, 10, 13, 3, 2, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 18, 103, 15, 1, 4, 1], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 11, 118, 2, 0, 2], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 5, 2, 0, 139, 0, 1], [7, 1, 1, 1, 4, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 128, 0], [0, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 6, 2, 0, 3, 0, 0, 136]];
+function make(matrix){
 const strands=[];
-m.forEach((row,i)=>row.forEach((count,j)=>{
+matrix.forEach((row,i)=>row.forEach((count,j)=>{
  const a=nodes[i].a,b=nodes[j].a,d=Math.atan2(Math.sin(b-a),Math.cos(b-a));
  for(let k=0;k<count;k++){
   const u=(k+rand())/count-.5, self=i===j, bend=rand()-.5;
@@ -52,6 +57,8 @@ m.forEach((row,i)=>row.forEach((count,j)=>{
   strands.push({i,j,path,start,end,p,q,phase:rand(),duration:(self?1.8:3.7)+rand()*2.1,light:.35+.65*rand()});
  }
 }));
+return strands;
+}
 function surface(w,h){const e=document.createElement('canvas');e.width=w;e.height=h;return e.getContext('2d')}
 function haze(g,x,y,r,c,alpha){
  const grad=g.createRadialGradient(x,y,0,x,y,r);
@@ -69,7 +76,7 @@ for(let n=0;n<2500;n++){
  bg.fillStyle='rgba(200,215,255,'+rand()*.38+')';bg.fillRect(x,y,1.4,1.4);
 }
 // Pre-render the silk and diffuse glow separately from moving light.
-function weave(focus){
+function weave(focus,strands){
  const g=surface(1680,1680);
  g.scale(2,2);g.translate(420-X,420-Y);g.globalCompositeOperation='lighter';
  for(const s of strands){
@@ -82,7 +89,9 @@ function weave(focus){
  g.globalAlpha=.55;g.filter='blur(10px)';g.drawImage(bloom.canvas,X-420,Y-420,840,840);
  return g.canvas;
 }
-const layers=[weave(-1),weave(8),weave(13)];
+const banks=[m,strong].map(matrix=>{
+ const strands=make(matrix);return {strands,layers:[-1,8,13].map(i=>weave(i,strands))};
+});
 function label(str,x,y,size,color='#edf2ff',weight=400,align='left',spacing=0){
  ctx.font=weight+' '+size+'px Inter,"Segoe UI",system-ui,sans-serif';
  ctx.textAlign=align;ctx.letterSpacing=spacing+'px';ctx.fillStyle=color;ctx.fillText(str,x,y);
@@ -94,23 +103,35 @@ function arc(a,b,r,c,w){
  ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(X,Y,r,a,b);ctx.stroke();
 }
 function iris(t){
- const flash=ease((t-4)/1.1)-ease((t-7.4)/1.1),sol=ease((t-8)/1.1)-ease((t-11.6)/1.1);
+ const change=ease((t-10.7)/3.8),second=t>=13;
+ const {layers,strands}=banks[+second];
+ const flash=second?ease(t-16)-ease(t-20):ease(t-3.5)-ease(t-6.5);
+ const sol=second?ease(t-21)-ease(t-25):ease(t-7)-ease(t-10);
  const focus=flash>sol?8:13, amount=Math.max(flash,sol),open=ease(t/2.6);
  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.drawImage(bg.canvas,0,0);
  ctx.save();ctx.translate(X,Y);ctx.scale(.91+.09*open,.91+.09*open);ctx.translate(-X,-Y);
  ctx.globalCompositeOperation='lighter';
  ctx.globalAlpha=open*(1-.93*amount);
- ctx.drawImage(layers[0],X-420,Y-420,840,840);
+ for(let h=0;h<2;h++){
+  ctx.globalAlpha=open*(1-.93*amount)*(h?change:1-change);
+  if(ctx.globalAlpha)ctx.drawImage(banks[h].layers[0],X-420,Y-420,840,840);
+ }
  if(amount){ctx.globalAlpha=amount;ctx.drawImage(layers[focus===8?1:2],X-420,Y-420,840,840)}
- for(const s of strands){
+ // Interpolate aggregate distributions within author, never claim matched predictions.
+ for(let idx=0;idx<strands.length;idx++){
+  const s=strands[idx],src=banks[0].strands[idx],dst=banks[1].strands[idx];
   const hot=s.i===focus?amount:0;
   const alpha=s.light*(1-amount+hot);
   if(alpha<.01)continue;
-  const v=Math.max(0,(t-s.phase*.92)/s.duration)%1;
-  const n=Math.floor(v*128)*2,f=v*128-n/2,p=s.path;
-  const x=p[n]*(1-f)+p[n+2]*f,y=p[n+1]*(1-f)+p[n+3]*f;
+  const along=v=>Math.max(0,(t-v.phase*.92)/v.duration)%1;
+  const p=s.path,n=Math.floor(along(s)*128)*2;
+  function sample(v,l){
+   const u=along(v)*128,k=Math.floor(u)*2,f=u%1;return v.path[k+l]*(1-f)+v.path[k+2+l]*f;
+  }
+  const blend=ease((change-.3*src.phase)/.7);
+  const x=sample(src,0)*(1-blend)+sample(dst,0)*blend,y=sample(src,1)*(1-blend)+sample(dst,1)*blend;
   const c=nodes[s.i].c;
-  ctx.globalAlpha=alpha*.58;
+  ctx.globalAlpha=alpha*.58*Math.abs(2*blend-1)**16;
   line(p[Math.max(0,n-4)],p[Math.max(0,n-4)+1],x,y,c,1+hot);
   ctx.globalAlpha=alpha;ctx.fillStyle=c;ctx.fillRect(x-1.1,y-1.1,2.2+hot,2.2+hot);
   // A second wave traces just the highlighted error, from author to guess.
@@ -137,7 +158,7 @@ function iris(t){
   ctx.globalAlpha=power;
   arc(a-.144,a+.144,R,c,2.5);arc(a-.012,a+.012,R,'#fffefa',6);
   arc(a-.144,a+.144,R+9,c+'55',4);
-  arc(a-.144,a-.144+.288*m[i][i]/sum(m[i]),R+9,c,4);
+  arc(a-.144,a-.144+.288*((1-change)*m[i][i]+change*strong[i][i])/sum(m[i]),R+9,c,4);
   const [u,v]=polar(a,414);
   line(...polar(a,397),u,v,c+'aa');line(u,v,u+side*15,v,c+'aa');
   label(name,u+side*25,v+7,21,c,520,side<0?'right':'left');
@@ -145,61 +166,38 @@ function iris(t){
  ctx.restore();
 }
 let hidden=false;
-// Reported public stack OOF recalls from docs/01_brief.md. No inferred off-diagonal counts.
-const recall=[.64,.60],ids=[8,13],gold='#ffd47a';
-const scores=DATA.scores.filter(s=>s.team==='Bad at Naming').map(s=>s.v.toFixed(3));
-const bits=Array.from({length:2699},()=>[rand(),rand(),rand(),rand()]);
+const gold='#ffd47a',scores=DATA.scores.filter(s=>s.team==='Bad at Naming').map(s=>s.v.toFixed(3));
 function scene(t){
- const shift=ease((t-11.8)/1.8),last=ease((t-22)/2.1);
- if(shift<1)iris(t);
- if(shift){
-  ctx.globalAlpha=shift;ctx.drawImage(bg.canvas,0,0);ctx.globalAlpha=1;
+ const final=ease((t-27.7)/1.7);
+ if(final<1)iris(t);
+ if(final){
+  ctx.globalAlpha=final;ctx.drawImage(bg.canvas,0,0);ctx.globalAlpha=1;
   ctx.save();ctx.globalCompositeOperation='lighter';
-  for(let i=0;i<bits.length;i++){
-   const [a,b,d,e]=bits[i],k=i%2;
-   const theta=TAU*(a+.013*t),v=theta*5+t*.7+e*1.4;
-   const r=184+18*Math.cos(v)+b*20,home=polar(theta,320+Math.sin(3*theta+t)*42+b*35);
-   const x=home[0]*(1-shift)+(915+k*572+r*Math.cos(theta))*shift;
-   const y=home[1]*(1-shift)+(513+r*Math.sin(theta))*shift;
-   const end=polar(theta,300+Math.sin(6*theta+t*.65+e*1.6)*44+b*45);
-   ctx.globalAlpha=shift*(.2+.78*d);
-   ctx.fillStyle=last>.5?(i%6?gold:'#fff9ed'):nodes[ids[k]].c;
-   ctx.fillRect(x+(end[0]-x)*last,y+(end[1]-y)*last,1+2*d,1+2*d);
+  for(const {phase,light,i} of banks[1].strands){
+   const a=TAU*phase+t*.16,r=340+Math.sin(5*a+t*.5+i*.12)*43+light*42;
+   const [x,y]=polar(a,r);
+   ctx.globalAlpha=final*light;ctx.fillStyle=i%5?gold:'#ffffff';ctx.fillRect(x,y,2.7,2.7);
   }
   ctx.restore();
-  for(let k=0;k<2;k++){
-   const id=ids[k],x=915+572*k,y=513,c=nodes[id].c,f=shift*(1-last);
-   const start=m[id][id]/sum(m[id]),p=ease((t-14-k*2.8)/2);
-   ctx.globalAlpha=f;
-   label(nodes[id].name,x,227,32,c,540,'center');
-   for(let j=0;j<100;j++){
-    const a=TAU*j/100-Math.PI/2,lit=j<Math.round(100*(start+p*(recall[k]-start)));
-    line(x+147*Math.cos(a),y+147*Math.sin(a),x+164*Math.cos(a),y+164*Math.sin(a),lit?c:'#33394d',5);
-   }
-   ctx.globalAlpha=f*(1-p);label(Math.round(start*100)+'%',x,y+33,85,'#edf2ff',350,'center',-3);
-   label('BASELINE',x,817,19,'#a5aec6',550,'center',3);
-   ctx.globalAlpha=f*p;
-   label(Math.round(recall[k]*100)+'%',x,y+33,85,c,420,'center',-3);
-   label('PUBLIC STACK',x,817,19,c,550,'center',3);
-  }
-  ctx.globalAlpha=last;
-  label('OUR PUBLIC SCORE',X,433,22,'#c5cbe0',520,'center',4);
-  const up=ease((t-25.7)/1.3);
+  const up=ease((t-31)/1.2);
+  ctx.globalAlpha=final;label('TEAM LEADERBOARD SCORE',X,429,22,'#c5cbe0',520,'center',4);
   for(let i=0;i<2;i++){
-   ctx.globalAlpha=last*(i?up:1-up);
+   ctx.globalAlpha=final*(i?up:1-up);
    label(scores[i],X,595+(i-up)*48,145,i?gold:'#f2f5ff',320,'center',-6);
-   label(i?'FULL STACK':'FIRST TEAM SCORE',X,660,20,i?gold:'#c5cbe0',550,'center',3);
+   label(i?'BEST SUBMISSION':'FIRST TEAM SCORE',X,660,20,i?gold:'#c5cbe0',550,'center',3);
   }
  }
  ctx.globalAlpha=1;label('BAD AT NAMING     /     01',90,105,19,'#b0b9d0',550,'left',4);
  const beats=[
  [0,'Who wrote','this?','18 authors','Each light travels from the true','author to our first classifier’s guess.','#edf2ff'],
- [4,'Flash or','Flash?','47 of 150','Our baseline mistook these Gemini 3.8','passages for Gemini 3.7 Flash.',nodes[8].c],
- [8,'Sol or','Luna?','15 of 150','Our baseline identified just 15 Sol','passages. It credited Luna with 31.',nodes[13].c],
- [12,'A closer','read.','0.717','A public ensemble combined readers','and likelihoods. Watch recall change.','#edf2ff'],
- [18.8,'Sol came','into focus.','10% → 60%','The stack recognized six in ten Sol','passages. Four in ten still escaped.',nodes[13].c],
- [23,'Our first','score.',scores[0],'Our team matched the first public','notebook on the leaderboard.','#edf2ff'],
- [26.5,'We tied','for first.',scores[1],'Our strongest submission matched','the higher-scoring public stack.',gold]];
+ [3.5,'Flash or','Flash?','47 of 150','Our baseline mistook these Gemini 3.8','passages for Gemini 3.7 Flash.',nodes[8].c],
+ [7,'Sol or','Luna?','15 of 150','Our baseline identified just 15 Sol','passages. It credited Luna with 31.',nodes[13].c],
+ [10.7,'Same text.','New eyes.','0.363 → 0.797','A public stack combined several','readers. More light returns home.','#edf2ff'],
+ [16,'Flash got','clearer.','58 → 106','Correct calls out of 150. The stack','still credited 33 to Gemini 3.7.',nodes[8].c],
+ [21,'Sol came','into focus.','15 → 103','Correct calls out of 150. Luna still','got credit for 18 Sol passages.',nodes[13].c],
+ [25.6,'Fewer','mistakes.','2,151 right','Our baseline identified 979 of','the same 2,699 passages.','#edf2ff'],
+ [28.5,'On unseen','prompts.','First score','Our first scoring submission matched','the public notebook we built on.','#edf2ff'],
+ [31.5,'We tied','for first.','+0.006','Our strongest submission matched','the higher-scoring public stack.',gold]];
  beats.forEach(([a,h,l,n,b,d,c],i)=>{
   const f=(i?ease((t-a)/.5):1)*(1-ease((t-(beats[i+1]?.[0]||99)+.4)/.4));if(!f)return;
   ctx.globalAlpha=f;label(h,84,320,91,'#f4f6ff',350,'left',-4);label(l,84,420,91,'#f4f6ff',350,'left',-4);
@@ -207,7 +205,7 @@ function scene(t){
   label(b,90,676,26,'#dae0f1');label(d,90,716,26,'#dae0f1');
  });
  ctx.globalAlpha=1;
- label(t<12?'BASELINE   /   0.363 GROUPED CV':t<23?'PUBLIC STACK   /   REPORTED OUT-OF-FOLD RESULTS':'TEAM   /   PUBLIC LEADERBOARD',90,844,16,'#b5bdd2',530,'left',1);
+ label(t<10.7?'BASELINE   /   0.363 GROUPED CV':t<28.5?'PUBLIC STACK   /   OUT-OF-FOLD ON TRAINING DATA':'TEAM   /   PUBLIC LEADERBOARD',90,844,16,'#b5bdd2',530,'left',1);
  line(90,930,530,930,'#34394b',2);line(90,930,90+440*t/END,930,'#d8dff4',2);
  if(!hidden)label('SPACE  Play / pause     ← →  Seek     R  Replay     H  Hide',90,982,17,'#959fb7');
 }
