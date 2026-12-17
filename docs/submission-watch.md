@@ -9,3 +9,4 @@ Landed in (last seen pending, first seen complete], UTC. Runtime = landed - subm
 | 59936489 | lco-fm-sk0: margin30 (0.738) + sinkhorn 0.30 -> 0.0 | 12-15 21:03:42 | 12-16 05:08:07 | 12-16 05:09:08 | 8.08 | 0.5 | 0.727 |  |
 | 59972881 | lco-sm-744-r60: guarded 0.744, EDGE_RESERVE_MIN 20 -> 60 | 12-16 15:44:40 | 12-16 23:23:15 | 12-17 00:15:11 | 8.08 | 26.0 | 0.744 |  |
 | 59980943 | lco-sm-744-r60-nokimi: guarded 0.744, reserve 60 + skip Kimi vote | 12-16 20:19:58 | 12-17 03:12:48 | 12-17 03:13:48 | 6.89 | 0.5 | 0.739 |  |
+| 59982631 | lco-ak-744-clmgate-r60-nokimi: r60-nokimi + kirilltym GPT-5.6 class-LM agreement gate | 12-16 21:35:24 | 12-17 04:18:25 | 12-17 04:19:26 | 6.73 | 0.5 | 0.739 |  |
