@@ -1,6 +1,8 @@
 # Bad at Naming · offline presentation cuts
 
-Open any HTML file beside the shared data.js. No build or network required. Use Space to pause or resume, R to replay, arrows to step one second, H to hide the controls and ?t=SECONDS to start at a cue. Each film holds its last frame. The HTML is the source of truth. Keep changes on gpt/suspects-iris and leave shared files and the other prototypes untouched.
+For the latest film, open [film-stealth-gpt.html](film-stealth-gpt.html) from a local checkout of `main`. See [the presenter cues](STEALTH-CUT-GPT.md). The table below covers the original four cuts.
+
+Open any HTML file beside the shared data.js. No build or network required. Use Space to pause or resume, R to replay, arrows to step one second, H to hide the controls and ?t=SECONDS to start at a cue. Each film holds its last frame. The HTML is the source of truth. Push updates directly to `main` as you go so everyone can see the latest version.
 
 | Cut | Length | Presenter cues |
 | --- | --- | --- |
@@ -11,7 +13,7 @@ Open any HTML file beside the shared data.js. No build or network required. Use 
 
 ## Data and editorial decisions
 
-Use the frozen aggregate data.js and docs/story.md on this branch. Recheck the captions and layout if the data changes. No competition rows are needed.
+Use the frozen aggregate data.js and docs/story.md on `main`. Recheck the captions and layout if the data changes. No competition rows are needed.
 
 - Iris uses one strand per baseline confusion count. Cross-validation and public scores come from different evaluations. The four-lab braid depicts collaboration. The dial shows the measured r60 runtime. Neither represents a reconstructed final confusion matrix.
 - Relay uses Central time. The 32 minutes run from the failure report to submission, rounded to the nearest minute. The result came later. The final point in that close-up comes from the submission record.
