@@ -54,6 +54,7 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | lco-sm-p27-r60-rehearsal | 1 | lco-sm-p27-r60 v1 | + REHEARSAL_N 300 (743-style rehearsal cell; GLM / Kimi / ATLAS off) | commit only; never submit | no | | |
 | lco-sm-p27-r60-w30 | 1 | lco-sm-p27-r60 v1 | r27 reader weight 2.0 -> 3.0 | paysis is sweeping w 1.5-4.0 (unscored at 4:15 PM CT) | no (held) | | |
 | lco-gb-p27-r60 (GB's account, tacotaco1) | 1 (CLI push Dec 17 23:11 UTC; commit COMPLETE, Verified 34 mounts, Verified rows 3) | paysis/ntl-743-pub27lp20 (0.752) | same code as lco-sm-p27-r60 | ~0.752; also tests whether GB's account lands when pushed via CLI with pinned docker/machine (0 of 6 via browser) | Dec 17 by GB's Claude from tacotaco1, GB approved: copy 1 23:13:32 UTC ref 60031000, copy 2 23:13:45 UTC ref 60031006 (from `kaggle competitions submissions`) | pending | |
+| lco-gb-p27-r120 (GB's account, tacotaco1) | 1 (CLI push Dec 17 23:16 UTC; commit COMPLETE, Verified 34 mounts, Verified rows 3) | lco-gb-p27-r60 v1 | `EDGE_RESERVE_MIN` 60 -> 120 | finishes by about 7.2 h; at or below r60's score, since the guard cuts GLM / Kimi / CLM / ATLAS an hour earlier | no | | |
 
 Notes
 - Forks also set `is_private: true`, `enable_internet: false` (banany338 source had internet on), `machine_shape: NvidiaTeslaT4` (= T4 x2). Not counted as "changes".
