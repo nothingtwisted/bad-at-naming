@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Hidden Leaderboard</title>
+<style>
+*{margin:0}body{background:#06070b;height:100dvh;display:grid;place-items:center;overflow:hidden}
+canvas{width:min(100vw,177.77778dvh);aspect-ratio:16/9;height:auto;display:block}
+</style>
+<canvas aria-label="The Hidden Leaderboard. Space pauses, arrows seek, R restarts and H hides controls."></canvas>
+<script src="data.js"></script>
+<script>
+'use strict';
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const W=1920,H=1080,TAU=Math.PI*2,END=34;
+const white='#edf2ff',muted='#abb6cd',gold='#ffd47a',red='#ff3b3b',mint='#3ee6b0',blue='#7b8cff',coral='#ff7a59';
+let hidden=false;
+const clamp=v=>Math.max(0,Math.min(1,v)), ease=v=>clamp(v)**2*(3-2*clamp(v));
+let seed=85;
+function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+function surface(w,h){const e=document.createElement('canvas');e.width=w;e.height=h;return e.getContext('2d')}
+function haze(g,x,y,r,c,alpha){
+ const grad=g.createRadialGradient(x,y,0,x,y,r);
+ grad.addColorStop(0,c);grad.addColorStop(1,c+'00');
+ g.globalAlpha=alpha;g.fillStyle=grad;g.fillRect(x-r,y-r,2*r,2*r);g.globalAlpha=1;
+}
+function label(str,x,y,size,color='#edf2ff',weight=400,align='left',spacing=0){
+ ctx.font=weight+' '+size+'px Inter,"Segoe UI",system-ui,sans-serif';
+ ctx.textAlign=align;ctx.letterSpacing=spacing+'px';ctx.fillStyle=color;ctx.fillText(str,x,y);
+}
+function line(x,y,u,v,c,w=1){
+ ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
+}
+
+const bg=surface(W,H);bg.fillStyle='#06070b';bg.fillRect(0,0,W,H);
+haze(bg,1080,530,1000,'#1e2847',.48);
+for(let n=0;n<95000;n++){
+ bg.fillStyle='rgba(199,214,255,.05)';bg.fillRect(rand()*W,rand()*H,1,1);
+}
+function dot(x,y,r,c){
+ ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+}
+function stage(t,chapter){
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.drawImage(bg.canvas,0,0);
+ label('BAD AT NAMING     /     '+chapter,90,82,19,muted,550,'left',4);
+ line(90,980,1830,980,'#34394b',2);line(90,980,90+1740*t/END,980,'#d8dff4',2);
+ if(!hidden)label('SPACE  Play / pause     ← →  Seek     R  Replay     H  Hide',90,1028,18,muted);
+}
+function captions(t,beats){
+ beats.forEach(([a,title,body,stat,c],i)=>{
+ const b=beats[i+1]?.[0]||99;
+ const f=(i?ease((t-a)/.55):1)*(1-ease((t-b+.35)/.35));
+ if(!f)return;
+ ctx.globalAlpha=f;
+ label(title,86,181+(1-f)*10,76,white,360,'left',-2);
+ label(body,90,245,30,'#c6cfe4');
+ label(stat,1825,183,80,c,370,'right',-3);
+ });
+ ctx.globalAlpha=1;
+}
+// docs/lco-leaderboard.md, Dec 16 16:48 CT. One best observed score per team.
+// Anonymous markers are symbolic. The two commit timestamps bound documentation,
+// not total effort. Later we update only our score against the earlier snapshot.
+const ids=['60707b5','ac9043c'].map(h=>DATA.commits.find(c=>c.h===h));
+const gap=ids[1].t-ids[0].t;
+const stamp=c=>new Date((c.t-21600)*1000).toISOString().slice(11,19);
+const scores=[.744,.743,.743,.743,.739,.738];
+const team=DATA.scores.filter(r=>r.team==='Bad at Naming').at(-1).v;
+const colors=['#d2e5ff','#aabaff','#9ccdeb','#bfbfff','#b5e5ed',gold];
+const dots=Array.from({length:5700},()=>[rand(),rand(),rand(),rand()]);
+const X=s=>460+(s-.734)*117000;
+function scene(t){
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.drawImage(bg.canvas,0,0);
+ const group=ease((t-3.6)/3.9),chart=ease((t-10.1)/2.45),tie=ease((t-21.6)/2.75);
+ const band=ease((t-16.2)/1.8),out=ease((t-28.1)/2.2);
+ label('BAD AT NAMING     /     THE HIDDEN LEADERBOARD',88,82,18,muted,550,'left',3);
+ const beats=[
+ [0,'We were bad at naming.','Some teams left “LCO” out of their Kaggle names. Others entered separately.','',white],
+ [4.5,'You were great at hiding.','Small problem. You were hiding from a team building an author detector.','',white],
+ [8,'We found all six teams.','From the first note on how to match teams to the standings in Git, December 16.',Math.floor(gap/60)+'m '+gap%60+'s',mint],
+ [12.5,'The bad news? We were last.','Our reconstruction put just six thousandths between first and last.','0.006',gold],
+ [16.5,'The good news? All six were in it.','All six teams were within 0.010 of the leader. A live vote would decide the winner.','',mint],
+ [21.5,'Then our submission landed.','We went from last to tied for first. All six teams were still inside the voting window.','0.744',gold],
+ [25.6,'The score alone couldn’t win it.','We had another way to stand out.','',white], [28.4,'','','',white]
+ ];
+ ctx.save();if(out<1)captions(t,beats);ctx.restore();
+ const base=i=>[320+i*254,573+Math.sin(1.25*i+t*.48)*46];
+ const row=i=>[X(i===5?scores[i]+(team-scores[i])*tie:scores[i]),395+i*89];
+ const panel=chart*(1-out);
+ ctx.save();
+ if(panel){
+  ctx.globalAlpha=panel*band*.10;ctx.fillStyle=mint;ctx.fillRect(X(.734),341,1170,550);
+  ctx.globalAlpha=panel;
+  for(let j=0;j<=10;j++){
+   const x=X(.734+j*.001);line(x,340,x,895,'#acc5f438');
+   if(!(j%2))label((.734+j*.001).toFixed(3),x,930,21,muted,450,'center');
+  }
+  label('DEC 16   /   CENTRAL TIME',90,319,17,muted,520,'left',2);
+  label(t<21.6?'4:48 PM   /   RECONSTRUCTED STANDINGS':'6:16 PM   /   OUR SCORE UPDATED',1630,318,18,white,530,'right',2);
+  for(let i=0;i<6;i++){
+   const [x,y]=row(i),c=colors[i];
+   line(460,y,1630,y,'#afbdd933',1);
+   label(i===5?'Bad at Naming':'Team '+String.fromCharCode(65+i),90,y+10,29,c,i===5?600:420);
+   if(i===5)line(X(scores[5]),y,x,y,gold,2);
+   if(i!==5||tie===0||tie===1)label((i===5&&tie===1?team:scores[i]).toFixed(3),x+53,y+11,30,c,510);
+   haze(ctx,x,y,52,c,.38*panel);ctx.globalAlpha=panel;
+  }
+  ctx.globalAlpha=panel*band;line(460,341,1630,341,mint,2);line(460,890,1630,890,mint,2);
+ }
+ if(t>6&&t<12.5){
+  ctx.globalAlpha=ease(t-6)*(1-chart);
+  label(stamp(ids[0])+'     METHOD LOGGED',369,858,21,muted,520,'center',2);
+  label(stamp(ids[1])+'     STANDINGS POSTED',1538,858,21,muted,520,'center',2);
+  line(659,850,1224,850,'#bac9e077',1.5);
+  dot(659+565*ease((t-6.8)/3),850,5,mint);
+ }
+ ctx.restore();
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ const order=[0,2,4,1,3,5];
+ for(let k=0;k<dots.length;k++){
+  const [a,b,d,f]=dots[k],i=order[k%6],c=colors[i];
+  const [bx,by]=base(i),[rx,ry]=row(i);
+  const z=ease((group-.21*b)/.79),q=ease((chart-.13*f)/.87);
+  const u=TAU*a+t*(.21+.05*i),v=TAU*b+Math.sin(t*.76+i)*.72;
+  const r=92+15*Math.sin(4*u+v*3+t)+7*d;
+  const sx=bx+r*Math.cos(u)*Math.cos(v),sy=by+r*Math.sin(u);
+  const cloudX=100+1720*a+Math.cos(t*.54+v)*71,cloudY=600+(d-.5)*550+41*Math.sin(u+t);
+  const arc=Math.sin(z*Math.PI)*132;
+  const x0=cloudX*(1-z)+sx*z+arc*Math.cos(v),y0=cloudY*(1-z)+sy*z+arc*Math.sin(v);
+  const x=x0*(1-q)+(rx+(b-.5)*46+Math.cos(u)*11)*q;
+  const y=y0*(1-q)+(ry+Math.sin(u)*15*f)*q+Math.sin(q*Math.PI)*75*Math.cos(v);
+  const pull=ease((out-.2*f)/.8);
+  const ex=960+(a-.5)*1430,ey=545+Math.sin(TAU*a+v*.21+t*.4)*85+(d-.5)*54;
+  ctx.globalAlpha=(.16+.73*b)*(1-q*.61+pull*.39);
+  dot(x+(ex-x)*pull,y+(ey-y)*pull,1+1.2*d,z>.3?c:'#becdeb');
+ }
+ if(group<1){
+  const beam=90+1740*clamp((t-1.1)/5);
+  ctx.globalAlpha=.63*(1-group);line(beam,315,beam,892,'#b3efff',2);
+  for(let j=1;j<=45;j++){ctx.globalAlpha=(1-group)*.036*(1-j/45);line(beam-j*3,315,beam-j*3,892,'#70bbff',3)}
+ }
+ ctx.restore();
+ if(group>0&&chart<1){
+  ctx.globalAlpha=group*(1-chart);
+  for(let i=0;i<6;i++){
+   const [x,y]=base(i);label(i===5?'Bad at Naming':'Team '+String.fromCharCode(65+i),x,y+159,24,colors[i],510,'center');
+  }
+ }
+ if(out){
+  ctx.globalAlpha=out;
+  label('So we built this presentation.',960,402,86,white,380,'center',-3);
+  label('SIX TEAMS     /     ONE LIVE VOTE',960,789,21,gold,540,'center',4);
+ }
+ ctx.globalAlpha=1;if(!hidden)label('SPACE  Play / pause     ← →  Seek     R  Replay     H  Hide',90,1020,18,muted);
+}
+// A continuous field across film edits. Standalone playback holds the result.
+const film=new URLSearchParams(location.search).has('film');
+function draw(t){
+ scene(t);
+ if(!film)return;
+ const z=t<END/2?t:t-END,f=ease(1-Math.abs(z)/1.28);
+ if(!f)return;
+ ctx.save();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=f;
+ ctx.fillStyle='#06070b';ctx.fillRect(0,0,1920,1080);
+ ctx.globalCompositeOperation='lighter';
+ for(let j=0;j<3600;j++){
+  const a=(j*.61803398875+z*.34+1)%1,b=Math.sin(j*876.97),r=(j%113)/113;
+  const x=a*2060-70,y=540+Math.sin(a*6.28-z+r*3)*128+b*(65+290*(1-f)+75*Math.cos(a*11+r*3))+32*Math.cos(j);
+  ctx.globalAlpha=f*(.24+.74*r);
+  line(x,y,x+2+r*7,y+Math.cos(a*6.28-z+r*3)*r*3,['#ff7a59','#7b8cff','#3ee6b0','#ffd47a'][Math.floor(4*r)],.7+1.8*r);
+ }
+ ctx.restore();
+}
+let time=Math.min(END,Math.max(0,Number(new URLSearchParams(location.search).get('t'))||0));
+let playing=time<END,last=performance.now();
+function resize(){
+ const scale=Math.min(2,canvas.clientWidth*devicePixelRatio/W);
+ canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
+ ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);draw(time);
+}
+function frame(now){
+ if(playing&&!document.hidden){
+  time=Math.min(END,time+Math.max(0,now-last)/1000);draw(time);
+  if(time===END)playing=false;
+ }
+ last=now;requestAnimationFrame(frame);
+}
+addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ if(k===' '){if(time===END){time=0;playing=true}else playing=!playing}
+ else if(k==='r'){time=0;playing=true}
+ else if(k==='h')hidden=!hidden;
+ else if(k==='arrowleft'||k==='arrowright'){time=Math.max(0,Math.min(END,time+(k==='arrowleft'?-1:1)));playing=false}
+ else return;
+ e.preventDefault();last=performance.now();draw(time);
+});
+addEventListener('resize',resize);
+document.addEventListener('visibilitychange',()=>last=performance.now());
+resize();last=performance.now();requestAnimationFrame(frame);
+</script>
+</html>
