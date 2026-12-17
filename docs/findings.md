@@ -991,3 +991,18 @@ between 00:59 and 02:25 UTC (GB's watcher was cut off by the company network fil
 - **Runtime probe 1 (ref 59977053) was still running at 8.56 h** (02:26 UTC). It has no GLM, Kimi or ATLAS, so the base ensemble
   plus CLM and the tie-break took over 8.5 h on that machine. Its score or timeout is due by 02:52 UTC.
 - **For Thursday's slots:** keep reserve 60 (r60 or r60-nokimi). Do not walk the reserve back toward 20.
+
+## Runtime probe 1 timed out: with GLM, Kimi and ATLAS all off, the notebook still did not fit (GB, Dec 17 03:05 UTC)
+`runtime probe 1` (ref 59977053, `lco-gb-runtime-probe` v1, GB's account): `exceeded the allowed runtime`. GB's watcher saw it pending
+at 03:02:25 UTC and landed at 03:03:25, 9.18 h after the submit (17:52:32). Source: `docs/submission-watch-gb.md`.
+- **What ran:** SM's `lco-sm-744-edge` (reserve 20) with GLM V1, Kimi and ATLAS switched off right after the base ensemble. Only the
+  base ensemble, the sibling/typography steps, CLM and the tie-break were left, the last two still behind the guard.
+- **What it shows:** the three heaviest optional stages were not what pushed this run over. Either the base ensemble itself ran to
+  about 8.5 h or more on that machine, or Kaggle counts well over 20 min that the notebook's own clock (`NB_T0`) does not see.
+  The probe cannot tell these two apart: a timeout carries no score, so the time bins were never read. That is a limit of the design.
+- **Tally by reserve (GB's account unless noted):** reserve 15 full pipeline 0 of 2; reserve 20 without Kimi 0 of 1; reserve 20 with
+  GLM, Kimi and ATLAS off 0 of 1; reserve 60 full pipeline 1 of 1 (SM, team account, 0.744 at 8.08 h +- 26 min).
+- **For Thursday (last day):** nothing with a reserve under 60 has finished in 4 tries, so submit reserve-60 builds only. One r60
+  landing is one draw: if the base ensemble can reach 8.5 h, r60 will also time out on a slow machine, so the four pending
+  r60-based team runs are the real test, and parallel copies are safer than a single one.
+- Still pending on GB's account: `744nokimi copy2` (59980813) and `runtime-probe2` (59980802), limit about 05:12 UTC.
