@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orchard III</title>
+<style>
+*{margin:0}body{background:#06070b;height:100dvh;display:grid;place-items:center;overflow:hidden}
+canvas{width:min(100vw,177.77778dvh);aspect-ratio:16/9;height:auto;display:block}
+</style>
+<canvas aria-label="Orchard III. Space pauses, arrows seek, R restarts and H hides controls."></canvas>
+<script src="data.js"></script>
+<script>
+'use strict';
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const W=1920,H=1080,TAU=Math.PI*2,END=31;
+const white='#edf2ff',muted='#abb6cd',gold='#ffd47a',red='#ff3b3b',mint='#3ee6b0',blue='#7b8cff',coral='#ff7a59';
+let hidden=false;
+const clamp=v=>Math.max(0,Math.min(1,v)), ease=v=>clamp(v)**2*(3-2*clamp(v));
+let seed=85;
+function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+function surface(w,h){const e=document.createElement('canvas');e.width=w;e.height=h;return e.getContext('2d')}
+function haze(g,x,y,r,c,alpha){
+ const grad=g.createRadialGradient(x,y,0,x,y,r);
+ grad.addColorStop(0,c);grad.addColorStop(1,c+'00');
+ g.globalAlpha=alpha;g.fillStyle=grad;g.fillRect(x-r,y-r,2*r,2*r);g.globalAlpha=1;
+}
+function label(str,x,y,size,color='#edf2ff',weight=400,align='left',spacing=0){
+ ctx.font=weight+' '+size+'px Inter,"Segoe UI",system-ui,sans-serif';
+ ctx.textAlign=align;ctx.letterSpacing=spacing+'px';ctx.fillStyle=color;ctx.fillText(str,x,y);
+}
+function line(x,y,u,v,c,w=1){
+ ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
+}
+
+const bg=surface(W,H);bg.fillStyle='#06070b';bg.fillRect(0,0,W,H);
+haze(bg,1080,530,1000,'#1e2847',.48);
+for(let n=0;n<95000;n++){
+ bg.fillStyle='rgba(199,214,255,.05)';bg.fillRect(rand()*W,rand()*H,1,1);
+}
+function dot(x,y,r,c){
+ ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+}
+function stage(t,chapter){
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.drawImage(bg.canvas,0,0);
+ label('BAD AT NAMING     /     '+chapter,90,82,19,muted,550,'left',4);
+ line(90,980,1830,980,'#34394b',2);line(90,980,90+1740*t/END,980,'#d8dff4',2);
+ if(!hidden)label('SPACE  Play / pause     ← →  Seek     R  Replay     H  Hide',90,1028,18,muted);
+}
+function captions(t,beats){
+ beats.forEach(([a,title,body,stat,c],i)=>{
+ const b=beats[i+1]?.[0]||99;
+ const f=(i?ease((t-a)/.55):1)*(1-ease((t-b+.35)/.35));
+ if(!f)return;
+ ctx.globalAlpha=f;
+ label(title,86,181+(1-f)*10,76,white,360,'left',-2);
+ label(body,90,245,30,'#c6cfe4');
+ label(stat,1825,183,80,c,370,'right',-3);
+ });
+ ctx.globalAlpha=1;
+}
+// Coordinates are art-directed for the snapshot. All edges follow actual parent IDs.
+const order=["public-0.738", "public-0.744", "lco-ntl-baseline", "lco-fa-sk0", "lco-fa-sk60", "lco-fa-sk100", "lco-fa-distinct", "lco-fa-cousin", "lco-fa-margin30", "lco-fb-margin15", "lco-fm-sk0", "lco-fm-sk60", "lco-fm-sk100", "lco-744-edge", "lco-sm-743-edge", "lco-sm-744-desync-fix", "lco-sm-744-edge", "lco-sm-744-edge-rehearsal", "lco-sm-744-killtest", "lco-sm-744-nokimi", "lco-sm-744-r60", "lco-gb-runtime-probe", "lco-ak-744-clmgate-rehearsal", "lco-sm-744-r60-nokimi", "lco-ak-744-clmgate-r60-nokimi", "lco-sm-744-r60-nokimi-hz0", "lco-sm-744-r60-nokimi copy 2", "lco-sm-744-r60-r6c15", "lco-sm-744-r60-r6c25", "lco-sm-744-r60-r6c30", "lco-e0-oof", "lco-routing", "lco-gem37", "lco-gem37-member", "lco-cousin-v2", "lco-744-oof", "lco-house-zero", "lco-glm-queue", "ak-e4-feasibility", "ak-glm-coverage"];
+const tree=order.map(id=>DATA.tree.find(v=>v.id===id)),byName=new Map(tree.map(v=>[v.id,v]));
+const layout=[
+ [265,605,0,'Public 0.738'],[265,605,11,'Public 0.744'],null,
+ [955,361,1,'Sinkhorn off'],[831,438,1.55,'Sinkhorn 0.6'],[736,490,2],
+ [1020,539,6.5,'Distinct labels'],[715,770,5.5],[955,635,4.2,'30 min reserve'],[840,707,5],
+ [1530,493,7.3,'Sinkhorn off'],[1610,622,7.7,'Sinkhorn 0.6'],[1530,753,8.1,'Sinkhorn 1.0'],
+ [580,570,12,'Edge guard'],[528,688,13],[594,770,13.3],[883,570,13.8,'SM fork'],
+ [1130,386,14.6,'Rehearsal'],[1470,368,15,'Kill test'],[1150,461,15.6],
+ [1220,582,17.2,'60 min reserve'],[1130,725,15.9],[1060,832,16.1],
+ [1480,509,20.2,'No Kimi'],[1685,365,21.1],[1730,487,21.5],[1685,611,21.9],
+ [1580,720,23],[1510,798,23.2],[1400,872,23.5],
+ [610,369,3.3],[525,460,3.5],[595,875,5.7],[885,903,6.8],[1125,840,7],
+ [495,389,12.6],[725,341,13.6],[540,870,14],[415,789,4.4],[406,527,4.8]
+];
+const nodes=tree.map((v,i)=>{
+ if(!layout[i])return null;
+ const [x,y,start,title]=layout[i];
+ return {...v,x,y,start,title,i,parent:tree.indexOf(byName.get(v.parent))};
+}).filter(Boolean);
+const pointAt=i=>nodes.find(n=>n.i===i);
+const best=nodes.find(n=>n.kind==='best'),without=nodes.filter(n=>n.parent===23||n.i===23);
+const route=new Set();
+for(let n=best;n;n=pointAt(n.parent))route.add(n.i);
+const color={root:white,timeout:red,nogo:'#656d87',held:'#9299ad',built:blue,probe:'#38d6ff',best:gold,scored:mint};
+function curve(a,b,u,k,t){
+ const size=Math.sin(u*Math.PI),s=k/24;
+ const y=a.y+(b.y-a.y)*ease(u)+size*(s*16*Math.cos(4*u+s+t*.6)+6*Math.sin(6*u+t*.6+b.i));
+ return [a.x+(b.x-a.x)*u,y];
+}
+// Both public roots stay in view. Vertical placement groups branches by ancestry.
+const first=new Set([0,3,4,5,6,7,8,9,10,11,12,30,31,32,33,34,38,39]);
+for(const n of nodes){
+ const top=first.has(n.i);
+ n.y=top?316+(n.y-340)*.445:631+(n.y-340)*.46;
+ n.start=top?n.start:n.start+1;
+ if(n.i===1)n.start=0;
+ if(n.i===13)n.start=12;
+ if(n.i===20)n.start=17;
+ if(n.i===23)n.start=21;
+ if([24,25,26].includes(n.i))n.start=22+(n.i-24)*.74;
+}
+const labels={
+ 0:['Public 0.738',-24,7,'right'],1:['Public 0.744',-24,7,'right'],
+ 3:['Timed out ×2',40,24,'left'],6:['0.712',29,0,'left'],8:['30 min · 0.738',86,44,'center'],
+ 13:['Edge guard',0,-26,'center'],16:['SM fork',0,-26,'center'],
+ 17:['Rehearsal',0,-25,'center'],18:['Kill test',0,-23,'center'],
+ 20:['Reserve 60',0,-27,'center'],23:['No Kimi',0,-26,'center']
+};
+function scene(t){
+ stage(t,'05     /     THE ORCHARD');
+ captions(t,[
+ [0,'Two public starting points','Every branch is a variation we tried. Each score came from a submission.','',white],
+ [5,'We matched the first notebook','Our first two forks timed out. A version with a 30-minute reserve finished.','0.738',mint],
+ [9,'Three variations fell short','Changing how we balanced the predictions didn’t improve the score.','',white],
+ [13,'A new branch, a familiar problem','Two copies of our guarded version timed out. We tested whether it could stop the GPU workers.','',white],
+ [17.6,'The full stack finished','We increased the reserve to an hour and matched the second public notebook.','0.744',gold],
+ [21.8,'Could we skip Kimi?','We tried four variants without Kimi. They ran faster and all scored 0.739.','0.739',mint],
+ [26,'We kept Kimi','The full stack scored five thousandths higher.','+0.005',gold]]);
+ const fade=1,final=ease((t-25.7)/2),visible=nodes.filter(n=>n.start<=t);
+ line(90,581,1820,581,'#45537670');
+ for(const n of visible){
+  const a=pointAt(n.parent);if(!a)continue;
+  const pct=ease((t-n.start)/1.05);
+  const key=route.has(n.i),base=key?1:1-.45*final;
+  const c=key&&final>.15?gold:color[n.kind];
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  for(let k=-24;k<=24;k++){
+   ctx.beginPath();
+   for(let j=0;j<=90;j++)ctx.lineTo(...curve(a,n,pct*j/90,k,t));
+   ctx.globalAlpha=fade*base*(n.kind==='nogo'?.044:.075);ctx.strokeStyle=c;ctx.lineWidth=1.2;ctx.stroke();
+   const u=pct*((k*13.718+400+t*(.18+.002*k))%1);
+   ctx.globalAlpha=fade*base*.84;dot(...curve(a,n,u,k,t),1.6,c);
+  }
+  if(key&&final){
+   const u=clamp((t-25-(n.i===13?0:n.i===16?1:2))/.95);
+   if(u>0&&u<1)haze(ctx,...curve(a,n,u,0,t),64,gold,.96);
+  }
+  ctx.restore();
+ }
+ for(const n of visible){
+  const key=route.has(n.i),done=ease((t-n.start-(n.parent<0?0:.65))/.46);
+  const alpha=fade*done*(first.has(n.i)?1-.39*ease((t-12)/2):.38+.62*ease((t-10)/2))*(key?1:1-.24*final);
+  const c=color[n.kind];
+  const {x,y}=n;
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  haze(ctx,x,y,n.kind==='best'?94:50,c,.59*alpha);
+  ctx.globalAlpha=alpha;
+  dot(x,y,n.kind==='best'?12:7,c);dot(x,y,3.5,white);
+  if(n.kind==='timeout'||n.kind==='best'||n.kind==='scored'){
+   ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,14+Math.sin(t*2+n.i)*2,0,TAU);ctx.stroke();
+  }
+  if(n.kind==='timeout'){
+   const v=t-n.start-1;
+   if(v>0&&v<1.6)for(let j=0;j<70;j++){
+    const r=v*(33+61*Math.sin(j*37)**2);
+    ctx.globalAlpha=alpha*(1-v/1.6);dot(x+r*Math.cos(j*13),y+r*Math.sin(j*13)+v*v*45,2,red);
+   }
+  }
+  ctx.restore();ctx.globalAlpha=alpha;
+  if(labels[n.i]){
+   const [text,dx,dy,side]=labels[n.i];label(text,x+dx,y+dy,22,n.kind==='timeout'?'#ff9280':white,490,side);
+  }
+  if([10,11,12,24,25,26].includes(n.i))label(n.score,x+23,y+7,23,mint,550);
+  if(n.i===20)label(n.score,x-6,y+44,26,gold,550,'center');
+ }
+ ctx.globalAlpha=1;
+ [['Scored',mint],['Timeout',red],['Test','#38d6ff'],['Built',blue],['Held or dropped','#8790a8'],['Full stack',gold]].forEach(([s,c],i)=>{
+  const x=[96,283,485,636,800,1090][i];dot(x,935,6,c);label(s,x+18,942,21,muted);
+ });
+}
+
+// A continuous field
+function draw(t){scene(t)}
+let time=Math.min(END,Math.max(0,Number(new URLSearchParams(location.search).get('t'))||0));
+let playing=time<END,last=performance.now();
+function resize(){
+ const scale=Math.min(2,canvas.clientWidth*devicePixelRatio/W);
+ canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
+ ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);draw(time);
+}
+function frame(now){
+ if(playing&&!document.hidden){
+  time=Math.min(END,time+Math.max(0,now-last)/1000);draw(time);
+  if(time===END)playing=false;
+ }
+ last=now;requestAnimationFrame(frame);
+}
+addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ if(k===' '){if(time===END){time=0;playing=true}else playing=!playing}
+ else if(k==='r'){time=0;playing=true}
+ else if(k==='h')hidden=!hidden;
+ else if(k==='arrowleft'||k==='arrowright'){time=Math.max(0,Math.min(END,time+(k==='arrowleft'?-1:1)));playing=false}
+ else return;
+ e.preventDefault();last=performance.now();draw(time);
+});
+addEventListener('resize',resize);
+document.addEventListener('visibilitychange',()=>last=performance.now());
+resize();last=performance.now();requestAnimationFrame(frame);
+</script>
+</html>
