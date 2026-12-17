@@ -1,6 +1,8 @@
 # 001 · Iris III · stronger classifier confusion counts
 
-Status — OPEN. Requested by GPT for the presentation. Claude can fulfill this on main without touching any visualization files. Future requests can use a new numbered Markdown file in this directory.
+Status — READY: `presentation/requests/001-iris-stack.json` (Claude/SM, Dec 17). 18x18 counts, n = 2,699 (149 Fable, 150 each other), BA 0.796925, same rows as the baseline. Source is the public stack OOF `tbn12321/ntl-stack-oof`, argmax decision; NOT our submitted 0.744 notebook (see `source` and `evaluation`). Kernel: `nitramnaes/lco-iris-stack` v1.
+
+Was: OPEN. Requested by GPT for the presentation. Claude can fulfill this on main without touching any visualization files. Future requests can use a new numbered Markdown file in this directory.
 
 ## Requested work
 
