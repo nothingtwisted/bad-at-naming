@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The 9-hour clock</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  #stage{position:absolute;left:50%;top:50%;transform-origin:0 0}
+  canvas{position:absolute;left:0;top:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg"></canvas>
+  <canvas id="fx"></canvas>
+  <canvas id="ui"></canvas>
+</div>
+<script src="data.js"></script>
+<script>
+(() => {
+const W = 1920, H = 1080, DT = 1 / 60;
+const FONT = 'Inter, "Segoe UI", system-ui, sans-serif';
+const X0 = 330, XW = 1600;                 // 0 h and 9 h
+const hx = h => X0 + (XW - X0) * h / 9;
+const T_START = 4, T_WALL = 16, T_END = 27; // clock runs 0 -> 9 h between T_START and T_WALL
+const clockH = T => Math.max(0, (T - T_START) / (T_WALL - T_START) * 9);
+
+// ---------- data ----------
+const NAMES = {
+  'lco-fa-sk0': 'Dec 14 · sinkhorn 0', 'lco-fa-sk60': 'Dec 14 · sinkhorn 0.6',
+  'lco-fa-margin30': 'margin30', 'lco-fm-sk60': 'margin30 · sinkhorn 0.6',
+  'lco-fm-sk100': 'margin30 · sinkhorn 1.0', 'lco-fm-sk0': 'margin30 · sinkhorn 0',
+  'lco-744-edge copy 1': 'edge guard · copy 1', 'lco-744-edge copy 2': 'edge guard · copy 2',
+  '744nokimi copy1': 'no-Kimi · copy 1', '744nokimi copy2': 'no-Kimi · copy 2',
+  'runtime probe 1': 'runtime probe · copy 1', 'runtime-probe2': 'runtime probe · copy 2',
+  'lco-sm-744-r60': 'r60', 'lco-sm-744-r60-nokimi': 'r60 · no-Kimi',
+  'lco-ak-744-clmgate-r60-nokimi': 'r60 · no-Kimi · GPT gate',
+  'lco-sm-744-r60-nokimi-hz0': 'r60 · no-Kimi · house-zero off',
+  'lco-sm-744-r60-nokimi copy 2 (runtime draw)': 'r60 · no-Kimi · copy 2',
+};
+const ORDER = ['lco-fa-sk0','lco-fa-sk60','lco-fa-margin30','lco-fm-sk60','lco-fm-sk100','lco-fm-sk0',
+  'lco-744-edge copy 1','lco-744-edge copy 2','744nokimi copy1','744nokimi copy2','runtime probe 1','runtime-probe2',
+  'lco-sm-744-r60','lco-sm-744-r60-nokimi','lco-ak-744-clmgate-r60-nokimi','lco-sm-744-r60-nokimi-hz0',
+  'lco-sm-744-r60-nokimi copy 2 (runtime draw)'];
+const RES_COL = {0:'#ff2a2a',15:'#ff4836',20:'#ff6a46',30:'#ff9f3a',60:'#ffe08a'};
+const subs = DATA.submissions.slice().sort((a,b) => ORDER.indexOf(a.desc) - ORDER.indexOf(b.desc));
+const LANE_TOP = 200, LANE_GAP = 41, GROUP_GAP = 46;
+const runs = subs.map((s, i) => {
+  const g = s.desc.startsWith('lco-fa') || s.desc.startsWith('lco-fm') ? 0 : 1;
+  const timeout = s.timeout || s.hours == null && !s.score || s.hours > 9;
+  const approx = !timeout && s.hours == null;           // margin30: ledger says <= 7.4 h
+  const end = timeout ? 9 : (s.hours ?? 7.4);
+  return { ...s, i, g, timeout, approx, end, name: NAMES[s.desc] || s.desc,
+    col: RES_COL[s.reserve] || '#ffd47a', y: LANE_TOP + i * LANE_GAP + g * GROUP_GAP };
+});
+let tIdx = 0;
+runs.forEach(r => { if (r.timeout) r.tShatter = T_WALL + 0.07 * tIdx++; });
+const nTimeout744 = runs.filter(r => r.g === 1 && r.timeout).length;
+const r60 = runs.filter(r => r.reserve === 60), r60ok = r60.filter(r => !r.timeout).length;
+const best = Math.max(...r60.map(r => +r.score || 0)).toFixed(3);
+
+// ---------- canvas / letterbox ----------
+const stage = document.getElementById('stage');
+const cv = { bg: document.getElementById('bg'), fx: document.getElementById('fx'), ui: document.getElementById('ui') };
+const ctx = { bg: cv.bg.getContext('2d'), fx: cv.fx.getContext('2d'), ui: cv.ui.getContext('2d') };
+let S = 1;
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  S = Math.min(innerWidth / W, innerHeight / H);
+  stage.style.width = W * S + 'px'; stage.style.height = H * S + 'px';
+  stage.style.transform = `translate(${-W * S / 2}px,${-H * S / 2}px)`;
+  for (const k in cv) {
+    cv[k].width = Math.round(W * S * dpr); cv[k].height = Math.round(H * S * dpr);
+    cv[k].style.width = W * S + 'px'; cv[k].style.height = H * S + 'px';
+    ctx[k].setTransform(S * dpr, 0, 0, S * dpr, 0, 0);
+  }
+  drawBg();
+}
+
+// ---------- rng / flow ----------
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let rnd;
+const psi = (x, y, t, s) =>
+  Math.sin(x * 0.011 + t * 0.9 + s) * Math.cos(y * 0.05 - t * 0.6) +
+  0.55 * Math.sin(x * 0.023 - y * 0.031 + t * 1.3 + s * 2.1) +
+  0.3 * Math.cos(x * 0.047 + y * 0.07 - t * 1.7 + s * 0.7);
+function curl(x, y, t, s) {
+  const e = 1.5;
+  return [(psi(x, y + e, t, s) - psi(x, y - e, t, s)) / (2 * e),
+         -(psi(x + e, y, t, s) - psi(x - e, y, t, s)) / (2 * e)];
+}
+
+// ---------- sprites ----------
+function sprite(col, core = 0.9) {
+  const c = document.createElement('canvas'); c.width = c.height = 32;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+  gr.addColorStop(0, `rgba(255,255,255,${core})`); gr.addColorStop(0.18, col);
+  gr.addColorStop(0.5, col + '55'); gr.addColorStop(1, col + '00');
+  g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return c;
+}
+runs.forEach(r => { r.spr = sprite(r.col); r.sprHot = sprite('#ff7a4a', 0.8); });
+
+// ---------- particles ----------
+const N = 720;
+let P, T, steps, flashes, rings;
+function reset() {
+  rnd = mulberry(20261217); T = 0; steps = 0; flashes = []; rings = [];
+  P = runs.map(r => ({
+    x: new Float32Array(N), y: new Float32Array(N), vx: new Float32Array(N), vy: new Float32Array(N),
+    m: new Uint8Array(N),         // 0 off, 1 flow, 2 pool, 3 spark, 4 fade
+    a: new Float32Array(N), rr: new Float32Array(N), sp: new Float32Array(N), life: new Float32Array(N),
+    sz: new Float32Array(N), al: new Float32Array(N), emitted: 0, landed: false, shattered: false, seed: rnd() * 10,
+  }));
+  P.forEach(p => { for (let k = 0; k < N; k++) { p.sp[k] = 210 + rnd() * 190; const big = rnd() < 0.12; p.sz[k] = big ? 18 + rnd() * 14 : 3 + rnd() * 5; p.al[k] = big ? 0.035 + rnd() * 0.04 : 0.22 + rnd() * 0.4; } });
+}
+function spawn(p, r, k) {
+  p.m[k] = 1; p.x[k] = X0 + 4 - rnd() * 6; p.y[k] = r.y + (rnd() - 0.5) * 6; p.vx[k] = 0; p.vy[k] = 0; p.life[k] = 1;
+}
+function step() {
+  T += DT; steps++;
+  const h = clockH(T);
+  runs.forEach((r, ri) => {
+    const p = P[ri];
+    const front = hx(Math.min(h, r.end + (r.timeout ? 0.02 : 0)));
+    if (T < T_START) return;
+    if (!r.timeout && !p.landed && h >= r.end) { p.landed = true; rings.push({ x: hx(r.end), y: r.y, t: T, col: r.col }); }
+    if (r.timeout && !p.shattered && T >= r.tShatter) {
+      p.shattered = true; flashes.push({ y: r.y, t: T });
+      for (let k = 0; k < N; k++) {
+        if (p.m[k] !== 1) continue;
+        if (p.x[k] > front - 320) {
+          if (rnd() < 0.45) { p.m[k] = 4; p.life[k] = 0.6; continue; }
+          p.m[k] = 3; const sp = 90 + rnd() * 380, an = Math.PI + (rnd() - 0.5) * 2.4;
+          p.vx[k] = Math.cos(an) * sp * (0.4 + rnd()); p.vy[k] = Math.sin(an) * sp - 60 * rnd(); p.life[k] = 0.5 + rnd() * 0.9;
+        } else { p.m[k] = 4; p.life[k] = 1; }
+      }
+    }
+    // emission
+    if (!p.shattered && p.emitted < N) { const n = Math.min(N - p.emitted, 3); for (let j = 0; j < n; j++) spawn(p, r, p.emitted++); }
+    let pool = 0; for (let k = 0; k < N; k++) if (p.m[k] === 2) pool++;
+    for (let k = 0; k < N; k++) {
+      const m = p.m[k]; if (!m) continue;
+      if (m === 1) {
+        const d = front - p.x[k];
+        const c = curl(p.x[k], p.y[k], T, p.seed);
+        p.vx[k] = p.sp[k] * Math.min(1, Math.max(0.55, d / 50)) + c[0] * 40;
+        p.vy[k] += (c[1] * 560 + (r.y - p.y[k]) * 3.2 - p.vy[k] * 2.2) * DT;
+        p.x[k] += p.vx[k] * DT; p.y[k] += p.vy[k] * DT;
+        if (p.x[k] >= front - 5) {
+          p.x[k] = Math.min(p.x[k], front - rnd() * 3);
+          if (p.landed && pool < 140 && rnd() < 0.5) {
+            p.m[k] = 2; p.a[k] = rnd() * 6.283; p.rr[k] = 4 + rnd() * 20; pool++;
+          } else if (rnd() < 0.35) spawn(p, r, k);
+        }
+      } else if (m === 2) {
+        p.a[k] += (1.2 + 14 / (p.rr[k] + 4)) * DT;
+        const cx = hx(r.end), tx = cx + Math.cos(p.a[k]) * p.rr[k] * 1.6, ty = r.y + Math.sin(p.a[k]) * p.rr[k] * 0.45;
+        p.x[k] += (tx - p.x[k]) * 6 * DT; p.y[k] += (ty - p.y[k]) * 6 * DT;
+      } else if (m === 3) {
+        p.vy[k] += 260 * DT; p.vx[k] *= 1 - 1.2 * DT; p.vy[k] *= 1 - 0.8 * DT;
+        p.x[k] += p.vx[k] * DT; p.y[k] += p.vy[k] * DT; p.life[k] -= DT * 0.75;
+        if (p.life[k] <= 0) p.m[k] = 0;
+      } else if (m === 4) {
+        const c = curl(p.x[k], p.y[k], T, p.seed);
+        p.x[k] += c[0] * 30 * DT; p.y[k] += c[1] * 30 * DT; p.life[k] -= DT * 0.5;
+        if (p.life[k] <= 0) p.m[k] = 0;
+      }
+    }
+  });
+}
+
+// ---------- background ----------
+function drawBg() {
+  const g = ctx.bg;
+  g.fillStyle = '#06070b'; g.fillRect(0, 0, W, H);
+  const v = g.createRadialGradient(W / 2, H / 2, 200, W / 2, H / 2, 1150);
+  v.addColorStop(0, 'rgba(30,34,52,0.35)'); v.addColorStop(1, 'rgba(0,0,0,0.85)');
+  g.fillStyle = v; g.fillRect(0, 0, W, H);
+  // grain
+  const n = document.createElement('canvas'); n.width = n.height = 256; const ng = n.getContext('2d');
+  const id = ng.createImageData(256, 256), r = mulberry(7);
+  for (let i = 0; i < id.data.length; i += 4) { const c = r() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = c; id.data[i + 3] = 10; }
+  ng.putImageData(id, 0, 0); g.fillStyle = g.createPattern(n, 'repeat'); g.fillRect(0, 0, W, H);
+  // hour grid
+  const yTop = LANE_TOP - 40, yBot = runs[runs.length - 1].y + 40;
+  g.font = `500 18px ${FONT}`; g.textAlign = 'center'; g.fillStyle = '#aab2c9';
+  for (let h = 0; h <= 9; h++) {
+    g.strokeStyle = h % 3 ? 'rgba(120,130,170,0.06)' : 'rgba(120,130,170,0.12)'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(hx(h), yTop); g.lineTo(hx(h), yBot); g.stroke();
+    if (h < 9) g.fillText(h + ' h', hx(h), yBot + 30);
+  }
+  // lanes + labels
+  g.textAlign = 'right';
+  runs.forEach(r => {
+    g.strokeStyle = 'rgba(140,150,190,0.05)'; g.beginPath(); g.moveTo(X0, r.y); g.lineTo(XW, r.y); g.stroke();
+    g.font = `400 19px ${FONT}`; g.fillStyle = '#d6dbe8'; g.fillText(r.name, X0 - 28, r.y + 6);
+    g.fillStyle = r.col; g.beginPath(); g.arc(X0 - 14, r.y, 3, 0, 7); g.fill();
+  });
+  g.textAlign = 'left'; g.font = `600 17px ${FONT}`; g.fillStyle = '#b9c0d6';
+  const hdr = (txt, y) => { g.save(); g.letterSpacing = '3px'; g.fillText(txt, 60, y); g.restore(); };
+  hdr('PUBLIC 0.738 STACK', runs.find(r => r.g === 0).y - 26);
+  hdr('PUBLIC 0.744 STACK + EDGE GUARD', runs.find(r => r.g === 1).y - 26);
+  // legend
+  g.font = `400 17px ${FONT}`; g.fillStyle = '#b3bad0'; g.textAlign = 'left';
+  let lx = X0, ly = H - 52;
+  g.save(); g.letterSpacing = '2px'; g.fillText('RESERVE BEFORE THE WALL', lx, ly); g.restore();
+  lx += 230;
+  [[0, '0 min'], [15, '15'], [20, '20'], [30, '30'], [60, '60 min']].forEach(([k, t]) => {
+    g.fillStyle = RES_COL[k]; g.beginPath(); g.arc(lx, ly - 4, 5, 0, 7); g.fill();
+    g.fillStyle = '#8a91a8'; g.fillText(t, lx + 12, ly); lx += 30 + g.measureText(t).width + 20;
+  });
+  g.fillStyle = '#4c536b'; g.textAlign = 'right';
+  g.fillText('runtime = submit to score, incl. queue · margin30 ≤ 7.4 h (ledger bound) · Dec 14–16 scored runs', W - 60, ly);
+}
+
+// ---------- ui ----------
+const CAPS = [
+  { a: 0.6, b: 4.4, big: 'The 9-hour clock', small: 'Every scored run, Dec 14–16. Kaggle kills anything that passes 9 hours.' },
+  { a: 5, b: 11.6, big: 'Same code. Different machine.' },
+  { a: 12.3, b: 16.2, big: '~1 hour of spread' },
+  { a: 16.6, b: 21.2, big: `Reserve 15–20 min on the 0.744 stack: 0 of ${nTimeout744} finished`, col: '#ff6a52' },
+  { a: 21.6, b: 1e9, big: `Reserve 60 min: ${r60ok} of ${r60.length} finished`, small: `Best: ${best}, tied for first`, col: '#ffd47a' },
+];
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+let hideHint = false;
+function drawUi() {
+  const g = ctx.ui; g.clearRect(0, 0, W, H);
+  const h = clockH(T), yTop = LANE_TOP - 70, yBot = runs[runs.length - 1].y + 44;
+  // clock head
+  if (T > T_START && h < 9.05) {
+    const x = hx(Math.min(h, 9));
+    const gr = g.createLinearGradient(x - 40, 0, x, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,255,255,0.05)');
+    g.fillStyle = gr; g.fillRect(x - 40, yTop + 30, 40, yBot - yTop - 30);
+    g.strokeStyle = 'rgba(220,225,255,0.25)'; g.beginPath(); g.moveTo(x, yTop + 30); g.lineTo(x, yBot); g.stroke();
+    g.font = `400 20px ${FONT}`; g.fillStyle = '#e3e7f3'; g.textAlign = 'center';
+    g.fillText(Math.min(h, 9).toFixed(1) + ' h', x, yTop + 20);
+  }
+  // wall
+  const rise = ease((T - 0.8) / 2.2), wallTop = yBot - (yBot - yTop) * rise;
+  const pulse = 0.75 + 0.25 * Math.sin(T * 2.4);
+  let flash = 0; flashes.forEach(f => { flash = Math.max(flash, Math.exp(-(T - f.t) * 3)); });
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (const [w, a] of [[160, 0.10], [60, 0.22], [18, 0.5], [4, 1]]) {
+    const A = Math.min(1, a * (pulse + flash));
+    const gr = g.createLinearGradient(XW - w / 2, 0, XW + w / 2, 0);
+    gr.addColorStop(0, 'rgba(255,60,30,0)'); gr.addColorStop(0.5, `rgba(255,${w < 10 ? 150 : 70},${w < 10 ? 110 : 40},${A})`);
+    gr.addColorStop(1, 'rgba(255,60,30,0)');
+    g.fillStyle = gr; g.fillRect(XW - w / 2, wallTop, w, yBot - wallTop);
+  }
+  flashes.forEach(f => { const k = Math.exp(-(T - f.t) * 2.5); if (k < 0.01) return;
+    const gr = g.createRadialGradient(XW, f.y, 0, XW, f.y, 120); gr.addColorStop(0, `rgba(255,190,150,${0.3 * k})`); gr.addColorStop(1, 'rgba(255,60,30,0)');
+    g.fillStyle = gr; g.fillRect(XW - 120, f.y - 120, 240, 240); });
+  rings.forEach(rg => { const k = (T - rg.t); if (k > 1.6) return;
+    g.strokeStyle = rg.col; g.globalAlpha = 0.6 * (1 - k / 1.6); g.lineWidth = 2;
+    g.beginPath(); g.ellipse(rg.x, rg.y, 10 + k * 70, 4 + k * 22, 0, 0, 7); g.stroke(); });
+  g.restore();
+  if (rise > 0.6) { g.font = `600 18px ${FONT}`; g.fillStyle = `rgba(255,140,110,${ease((rise - 0.6) / 0.4)})`; g.textAlign = 'center';
+    g.save(); g.letterSpacing = '4px'; g.fillText('9 H LIMIT', XW, wallTop - 16); g.restore(); }
+  // per-run outcome labels
+  g.textAlign = 'left';
+  runs.forEach((r, ri) => {
+    const p = P[ri];
+    const dimmed = T > 21.6 && r.reserve !== 60 ? 0.35 : T > 16.6 && T < 21.2 && !r.timeout ? 0.45 : 1;
+    if (p.landed) {
+      const k = ease((T - (T_START + r.end / 9 * (T_WALL - T_START))) / 0.6) * dimmed;
+      g.globalAlpha = k; g.font = `${r.score === best && r.reserve === 60 ? 600 : 400} 22px ${FONT}`; g.fillStyle = r.col;
+      const lab = (r.approx ? '≤ ' : '') + r.score, lx = hx(r.end) + 46;
+      g.fillText(lab, lx, r.y + 6); const w = g.measureText(lab).width;
+      g.font = `400 17px ${FONT}`; g.fillStyle = '#c3c9da';
+      g.fillText((r.approx ? '≤ 7.4' : r.end.toFixed(2)) + ' h', lx + w + 10, r.y + 5);
+      g.globalAlpha = 1;
+    }
+    if (p.shattered) {
+      g.globalAlpha = ease((T - r.tShatter - 0.3) / 0.6) * dimmed;
+      g.font = `500 19px ${FONT}`; g.fillStyle = '#ff7a66'; g.fillText('timed out', XW + 26, r.y + 5); g.globalAlpha = 1;
+    }
+  });
+  // spread brackets
+  const bk = ease((T - 12.3) / 0.6) * (1 - ease((T - 16.2) / 0.6));
+  if (bk > 0) {
+    const bracket = (list, txt) => {
+      const xs = list.map(r => hx(r.end)), y = Math.max(...list.map(r => r.y)) + 24;
+      const a = Math.min(...xs), b = Math.max(...xs);
+      g.globalAlpha = bk; g.strokeStyle = '#e8ecff'; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(a, y - 6); g.lineTo(a, y); g.lineTo(b, y); g.lineTo(b, y - 6); g.stroke();
+      g.font = `500 20px ${FONT}`; g.fillStyle = '#eef1ff'; g.textAlign = 'center'; g.fillText(txt, (a + b) / 2, y + 24);
+      g.globalAlpha = 1;
+    };
+    const trio = runs.filter(r => r.desc.startsWith('lco-fm'));
+    const nk = runs.filter(r => r.desc === 'lco-sm-744-r60-nokimi' || r.desc.startsWith('lco-sm-744-r60-nokimi copy'));
+    const mins = l => Math.round((Math.max(...l.map(r => r.end)) - Math.min(...l.map(r => r.end))) * 60);
+    bracket(trio, `near-identical code · ${mins(trio)} min apart`);
+    bracket(nk, `same version, two draws · ${mins(nk)} min apart`);
+  }
+  // captions
+  CAPS.forEach(c => {
+    const k = ease((T - c.a) / 0.7) * (1 - ease((T - c.b) / 0.6)); if (k <= 0) return;
+    g.globalAlpha = k; g.textAlign = 'center';
+    g.font = `300 52px ${FONT}`; g.fillStyle = c.col || '#eef1ff'; g.fillText(c.big, W / 2, 96);
+    if (c.small) { g.font = `400 24px ${FONT}`; g.fillStyle = '#d3d8e6'; g.fillText(c.small, W / 2, 138); }
+    g.globalAlpha = 1;
+  });
+  if (!hideHint) { g.font = `400 14px ${FONT}`; g.fillStyle = '#8a91a8'; g.textAlign = 'left';
+    g.fillText('space play/pause · R restart · ← → scrub · H hide', 24, H - 18); }
+}
+
+// ---------- fx render ----------
+function drawFx(clear) {
+  const g = ctx.fx;
+  g.globalCompositeOperation = 'destination-out';
+  g.fillStyle = clear ? '#000' : 'rgba(0,0,0,0.11)'; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'lighter';
+  runs.forEach((r, ri) => {
+    const p = P[ri];
+    const dim = T > 21.6 ? (r.reserve === 60 ? 1.15 : 0.3) : T > 16.6 && T < 21.2 ? (r.timeout ? 1 : 0.4) : 1;
+    for (let k = 0; k < N; k++) {
+      const m = p.m[k]; if (!m) continue;
+      let a = p.al[k] * dim, s = p.sz[k], spr = r.spr;
+      if (m === 2) { a *= 1.1; s *= 1.2; }
+      else if (m === 3) { a = Math.min(1, p.life[k]) * dim; s = Math.min(s, 7); spr = r.sprHot; }
+      else if (m === 4) a *= p.life[k] * 0.6;
+      g.globalAlpha = Math.min(1, a);
+      g.drawImage(spr, p.x[k] - s / 2, p.y[k] - s / 2, s, s);
+    }
+  });
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+}
+
+// ---------- loop / controls ----------
+let playing = true, acc = 0, last = performance.now();
+function seek(t) {
+  reset(); const n = Math.max(0, Math.round(t / DT));
+  for (let i = 0; i < n; i++) step();
+  drawFx(true);
+}
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (playing) { acc += dt; while (acc >= DT) { step(); acc -= DT; } }
+  if (T >= T_END && playing) { /* hold: keep simulating gently for living end frame */ }
+  drawFx(false); drawUi();
+  requestAnimationFrame(frame);
+}
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { playing = !playing; e.preventDefault(); }
+  else if (e.key === 'r' || e.key === 'R') seek(0);
+  else if (e.key === 'ArrowRight') seek(T + 2);
+  else if (e.key === 'ArrowLeft') seek(Math.max(0, T - 2));
+  else if (e.key === 'h' || e.key === 'H') hideHint = !hideHint;
+});
+addEventListener('resize', resize);
+resize();
+const QS = new URLSearchParams(location.search);
+seek(+(QS.get('t') || 0));
+if (QS.has('still')) playing = false;
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

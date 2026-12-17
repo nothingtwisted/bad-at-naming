@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>18 suspects</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #06070b; overflow: hidden; }
+  canvas { position: absolute; left: 0; top: 0; }
+  #hint { position: absolute; right: 14px; bottom: 10px; color: #8a91a8; font: 14px Inter, "Segoe UI", system-ui; letter-spacing: .08em; }
+</style>
+</head>
+<body>
+<canvas id="trail"></canvas>
+<canvas id="ui"></canvas>
+<div id="hint">SPACE pause · R restart · ← → scrub · H hide</div>
+<script src="data.js"></script>
+<script>
+const W = 1920, H = 1080, CX = 1160, CY = 545, R = 350;
+const LAB = {
+  claude: ['#ff7a59', 'Claude'], gemini: ['#7b8cff', 'Gemini'], glm: ['#ffc145', 'GLM'],
+  gpt: ['#3ee6b0', 'GPT'], kimi: ['#ff4fa3', 'Kimi'], qwen: ['#38d6ff', 'Qwen'],
+};
+const HIRED = new Set(['claude', 'gemini', 'gpt']);
+const C = DATA.confusion, N = C.labels.length;
+const labOf = l => Object.keys(LAB).find(k => l.startsWith(k));
+const short = l => l.replace('claude-', '').replace('gemini-', '').replace('-preview', '')
+  .replace('glm-', 'glm ').replace('gpt-', '').replace('kimi-', 'kimi ').replace('qwen', 'qwen ');
+
+// ---- matrices: baseline (ours, real) and an illustrative stack-like matrix ----
+const rowNorm = m => m.map(r => { const s = r.reduce((a, b) => a + b, 0); return r.map(v => v / s); });
+const base = rowNorm(C.m);
+// Per-class recall of the public stack OOF (docs/01_brief.md, secondhand, at 0.717); others assumed 0.85.
+const STACK_RECALL = { 'claude-fable-5': .49, 'gemini-3.7-flash': .52, 'gpt-5.6-sol': .60, 'kimi-k3': .61,
+  'gemini-3.8-flash': .64, 'gpt-5.6-terra': .65, 'gpt-5.6-luna': .65, 'claude-opus-4-8': .69,
+  'glm-5.3': .73, 'glm-5.3-flash': .79 };
+const stack = base.map((r, i) => {
+  const rec = STACK_RECALL[C.labels[i]] ?? 0.85, off = 1 - r[i];
+  return r.map((v, j) => j === i ? rec : v / off * (1 - rec));
+});
+
+// ---- layout: ring grouped by lab with gaps ----
+const nodes = [];
+{
+  const gap = 1.1, groups = [];
+  C.labels.forEach((l, i) => { const g = labOf(l); if (!groups.length || groups.at(-1).g !== g) groups.push({ g, ids: [] }); groups.at(-1).ids.push(i); });
+  const slots = N + gap * groups.length;
+  let s = gap / 2;
+  for (const grp of groups) { for (const i of grp.ids) { const a = -Math.PI / 2 + (s + .5) / slots * Math.PI * 2;
+      nodes[i] = { i, a, x: CX + R * Math.cos(a), y: CY + R * Math.sin(a), lab: grp.g, col: LAB[grp.g][0], name: short(C.labels[i]), heat: 0 }; s += 1; }
+    s += gap; }
+}
+
+// ---- canvases ----
+const trail = document.getElementById('trail'), ui = document.getElementById('ui');
+const tc = trail.getContext('2d'), uc = ui.getContext('2d');
+let scale = 1, ox = 0, oy = 0;
+function resize() {
+  const dpr = devicePixelRatio || 1, w = innerWidth, h = innerHeight;
+  scale = Math.min(w / W, h / H); ox = (w - W * scale) / 2; oy = (h - H * scale) / 2;
+  for (const c of [trail, ui]) { c.width = w * dpr; c.height = h * dpr; c.style.width = w + 'px'; c.style.height = h + 'px'; }
+  for (const x of [tc, uc]) x.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * ox, dpr * oy);
+  tc.fillStyle = '#06070b'; tc.fillRect(-ox / scale, -oy / scale, w / scale, h / scale);
+}
+addEventListener('resize', resize); resize();
+
+// glow sprites per colour
+const sprite = {};
+function makeSprite(col, size = 24) {
+  const c = document.createElement('canvas'); c.width = c.height = size * 2;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(size, size, 0, size, size, size);
+  gr.addColorStop(0, col); gr.addColorStop(0.18, col + 'cc'); gr.addColorStop(0.5, col + '22'); gr.addColorStop(1, col + '00');
+  g.fillStyle = gr; g.fillRect(0, 0, size * 2, size * 2); return c;
+}
+Object.values(LAB).forEach(([c]) => sprite[c] = makeSprite(c));
+const bigSprite = {}; Object.values(LAB).forEach(([c]) => bigSprite[c] = makeSprite(c, 90));
+
+// ---- noise (cheap smooth value noise for curl-ish wobble) ----
+const P = new Uint8Array(512); { const p = [...Array(256).keys()].sort(() => Math.random() - .5); for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
+const fade = t => t * t * (3 - 2 * t);
+function noise(x, y) {
+  const xi = Math.floor(x) & 255, yi = Math.floor(y) & 255, xf = x - Math.floor(x), yf = y - Math.floor(y);
+  const h = (a, b) => P[P[a] + b] / 255;
+  const u = fade(xf), v = fade(yf);
+  return (h(xi, yi) * (1 - u) + h(xi + 1, yi) * u) * (1 - v) + (h(xi, yi + 1) * (1 - u) + h(xi + 1, yi + 1) * u) * v;
+}
+
+// ---- timeline ----
+const T = { ignite: 0, hired: 5, flow: 9.5, morph: 24, tangle: 31, end: 38 };
+const CAPTIONS = [
+  [0.6, 5, '18 suspects', 'Which LLM wrote this paragraph?'],
+  [5, 9.5, 'We hired their relatives', 'Claude · Gemini · GPT worked on our team'],
+  [9.5, 16.5, 'Every particle is a passage', 'It flows from the model that wrote it to the model we guessed'],
+  [16.5, 24, 'Our first classifier: 0.36', 'Mistakes stay inside the family'],
+  [24, 31, 'The full stack', 'Most of the fluid finds its way home'],
+  [31, 99, 'What is left is siblings', 'Gemini 3.7 ↔ 3.8   ·   GPT-5.6 luna / sol / terra   ·   Fable → GLM'],
+];
+let t = +(new URLSearchParams(location.search).get('t') || 0), playing = true, hint = true, last = performance.now();
+addEventListener('keydown', e => {
+  if (e.code === 'Space') playing = !playing;
+  else if (e.key === 'r' || e.key === 'R') { t = 0; reset(); }
+  else if (e.key === 'ArrowRight') t = Math.min(T.end, t + 2);
+  else if (e.key === 'ArrowLeft') t = Math.max(0, t - 2);
+  else if (e.key === 'h' || e.key === 'H') { hint = !hint; document.getElementById('hint').style.display = hint ? '' : 'none'; }
+});
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+// ---- particles ----
+const NP = 7000;
+const parts = [];
+function sampleTarget(i, blend) {
+  let r = Math.random(), acc = 0;
+  for (let j = 0; j < N; j++) { acc += base[i][j] * (1 - blend) + stack[i][j] * blend; if (r <= acc) return j; }
+  return i;
+}
+function spawn(p, blend, scatter) {
+  p.i = Math.floor(Math.random() * N); p.j = sampleTarget(p.i, blend);
+  p.u = scatter ? Math.random() : 0; p.sp = 0.16 + Math.random() * 0.22;
+  p.seed = Math.random() * 1000; p.off = (Math.random() - .5) * 2; p.orb = 0;
+  p.ang = Math.random() * Math.PI * 2; p.rad = 14 + Math.random() * 30; p.life = 1.5 + Math.random() * 2;
+}
+function reset() { parts.length = 0; for (let k = 0; k < NP; k++) { const p = {}; spawn(p, 0, true); parts.push(p); }
+  tc.fillStyle = '#06070b'; tc.fillRect(-ox / scale, -oy / scale, innerWidth / scale, innerHeight / scale); }
+reset();
+
+function pos(p, out) {
+  const a = nodes[p.i], b = nodes[p.j];
+  if (p.i === p.j) { // home: orbit the node
+    const ang = p.ang + p.u * 4 * (p.off > 0 ? 1 : -1), r = p.rad * (0.6 + 0.4 * Math.sin(p.u * Math.PI));
+    out.x = a.x + Math.cos(ang) * r; out.y = a.y + Math.sin(ang) * r; return;
+  }
+  const u = p.u, mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+  const d = Math.hypot(b.x - a.x, b.y - a.y), pull = 0.25 + 0.55 * (d / (2 * R)); // longer chords dive deeper
+  const cx = mx + (CX - mx) * pull, cy = my + (CY - my) * pull;
+  let x = (1 - u) * (1 - u) * a.x + 2 * (1 - u) * u * cx + u * u * b.x;
+  let y = (1 - u) * (1 - u) * a.y + 2 * (1 - u) * u * cy + u * u * b.y;
+  const w = Math.sin(u * Math.PI), n1 = noise(x * .004 + p.seed, y * .004 + t * .25) - .5, n2 = noise(y * .004 - p.seed, x * .004 - t * .25) - .5;
+  out.x = x + (n1 * 34 + p.off * 7) * w; out.y = y + (n2 * 34 + p.off * 7) * w;
+}
+
+// ---- frame ----
+const tmp = { x: 0, y: 0 };
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (playing) t = Math.min(T.end, t + dt);
+  const flowOn = clamp((t - T.flow) / 2.5), blend = ease(clamp((t - T.morph) / 6));
+  const holdSlow = t >= T.end ? 0.35 : 1;
+
+  // trails
+  tc.globalCompositeOperation = 'source-over';
+  tc.fillStyle = `rgba(6,7,11,${0.065 + 0.1 * (1 - flowOn)})`;
+  tc.fillRect(-ox / scale, -oy / scale, innerWidth / scale, innerHeight / scale);
+  tc.globalCompositeOperation = 'lighter';
+  if (flowOn > 0) {
+    const active = Math.floor(NP * flowOn);
+    for (let k = 0; k < active; k++) {
+      const p = parts[k];
+      if (playing) { p.u += dt * p.sp * holdSlow * (p.i === p.j ? 0.5 : 1); if (p.u >= 1) { nodes[p.j].heat += p.i === p.j ? 0.004 : 0.02; spawn(p, blend, false); } }
+      pos(p, tmp);
+      const col = nodes[p.i].col, a = p.i === p.j ? 0.5 : 0.85 * Math.sin(Math.PI * Math.min(1, p.u * 1.15) ) + 0.15;
+      tc.globalAlpha = a * 0.42;
+      tc.drawImage(sprite[col], tmp.x - 4, tmp.y - 4, 8, 8);
+    }
+    tc.globalAlpha = 1;
+  }
+
+  // UI layer
+  uc.clearRect(-ox / scale, -oy / scale, innerWidth / scale, innerHeight / scale);
+  // vignette
+  const vg = uc.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.95);
+  vg.addColorStop(0, 'rgba(6,7,11,0)'); vg.addColorStop(1, 'rgba(6,7,11,0.85)');
+  uc.fillStyle = vg; uc.fillRect(0, 0, W, H);
+
+  uc.globalCompositeOperation = 'lighter';
+  for (const n of nodes) {
+    const ig = ease(clamp((t - T.ignite - 0.6 - n.i * 0.22) / 0.8));
+    const hired = HIRED.has(n.lab) ? ease(clamp((t - T.hired) / 1.2)) * (1 - clamp((t - T.flow - 1) / 2)) : 0;
+    n.heat *= 0.96;
+    const pulse = 1 + 0.06 * Math.sin(t * 2 + n.i);
+    const s = (30 + 26 * hired + Math.min(40, n.heat * 60)) * ig * pulse;
+    if (s > 0.5) { uc.globalAlpha = 0.9 * ig; uc.drawImage(bigSprite[n.col], n.x - s, n.y - s, s * 2, s * 2); }
+    uc.globalAlpha = ig; uc.fillStyle = '#fff'; uc.beginPath(); uc.arc(n.x, n.y, 2.6 * ig, 0, 7); uc.fill();
+  }
+  uc.globalCompositeOperation = 'source-over';
+  // labels
+  uc.textBaseline = 'middle';
+  for (const n of nodes) {
+    const ig = clamp((t - T.ignite - 0.9 - n.i * 0.22) / 0.8); if (ig <= 0) continue;
+    const lx = CX + (R + 46) * Math.cos(n.a), ly = CY + (R + 46) * Math.sin(n.a);
+    const right = Math.cos(n.a) >= 0;
+    uc.textAlign = Math.abs(Math.cos(n.a)) < 0.2 ? 'center' : right ? 'left' : 'right';
+    const hired = HIRED.has(n.lab) && t > T.hired && t < T.flow + 2;
+    uc.globalAlpha = ig * (hired ? 1 : 0.9);
+    uc.fillStyle = hired ? n.col : '#dfe3ee';
+    uc.font = `${hired ? 600 : 400} 23px Inter, "Segoe UI", system-ui`;
+    uc.fillText(n.name, lx, ly);
+  }
+  // lab arcs labels
+  const seen = {};
+  nodes.forEach(n => (seen[n.lab] ??= []).push(n.a));
+  uc.font = '700 17px Inter, "Segoe UI", system-ui';
+  for (const [lab, as] of Object.entries(seen)) {
+    const a = (as[0] + as.at(-1)) / 2, la = clamp((t - 2.5) / 1.5);
+    uc.globalAlpha = la * 0.9; uc.fillStyle = LAB[lab][0]; uc.textAlign = 'center';
+    const rr = R - 92; drawSpaced(LAB[lab][1].toUpperCase(), CX + rr * Math.cos(a), CY + rr * Math.sin(a), 4);
+    uc.globalAlpha = la * 0.35; uc.strokeStyle = LAB[lab][0]; uc.lineWidth = 1.5;
+    uc.beginPath(); uc.arc(CX, CY, R - 66, as[0] - 0.07, as.at(-1) + 0.07); uc.stroke();
+  }
+  // captions (left column)
+  uc.textAlign = 'left';
+  for (const [a, b, title, sub] of CAPTIONS) {
+    const al = clamp((t - a) / 0.8) * (1 - clamp((t - b + 0.6) / 0.6));
+    if (al <= 0) continue;
+    const dy = (1 - ease(clamp((t - a) / 0.8))) * 14;
+    uc.globalAlpha = al; uc.fillStyle = '#eef1f8'; uc.font = '200 54px Inter, "Segoe UI", system-ui';
+    wrap(title, 96, 470 + dy, 460, 62);
+    uc.globalAlpha = al; uc.fillStyle = '#d6dbe8'; uc.font = '400 26px Inter, "Segoe UI", system-ui';
+    wrap(sub, 98, 566 + dy + (title.length > 16 ? 60 : 0), 450, 36);
+  }
+  // footer: data note
+  uc.globalAlpha = 0.85; uc.fillStyle = '#a9b0c4'; uc.font = '400 16px Inter, "Segoe UI", system-ui';
+  const note = t < T.morph ? `Baseline: TF-IDF + typography, LinearSVC, prompt-grouped CV (balanced accuracy ${C.ba}).`
+    : 'Stack: per-class recall from the public stack OOF; off-diagonal shape from our baseline. Illustrative until we pull the real stack confusion.';
+  uc.fillText(note, 96, 1030);
+  uc.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+function drawSpaced(s, x, y, sp) { const w = [...s].reduce((a, ch) => a + uc.measureText(ch).width + sp, -sp); let cx = x - w / 2; uc.textAlign = 'left';
+  uc.save(); uc.globalAlpha = 1; uc.lineWidth = 6; uc.strokeStyle = 'rgba(6,7,11,0.85)'; for (const ch of s) { uc.strokeText(ch, cx, y); cx += uc.measureText(ch).width + sp; } uc.restore(); cx = x - w / 2;
+  for (const ch of s) { uc.fillText(ch, cx, y); cx += uc.measureText(ch).width + sp; } uc.textAlign = 'center'; }
+function wrap(s, x, y, maxW, lh) { const words = s.split(' '); let line = '';
+  for (const w of words) { const test = line ? line + ' ' + w : w; if (uc.measureText(test).width > maxW && line) { uc.fillText(line, x, y); line = w; y += lh; } else line = test; }
+  uc.fillText(line, x, y); }
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

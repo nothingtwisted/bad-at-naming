@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lineage · how the approach evolved</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #06070b; overflow: hidden; }
+  canvas { position: absolute; inset: 0; margin: auto; display: block; }
+  #hint { position: fixed; left: 14px; bottom: 10px; color: #8a91a8; font: 14px Inter, "Segoe UI", system-ui;
+          letter-spacing: .08em; user-select: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hint">SPACE play/pause · R restart · ←/→ scrub · H hide</div>
+<script src="data.js"></script>
+<script>
+(() => {
+const W = 1920, H = 1080;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const FONT = 'Inter, "Segoe UI", system-ui, sans-serif';
+const C = {
+  gold: '#ffd47a', ember: '#ff3b3b', nogo: '#4a5068', probe: '#a9e9ff', hollow: '#cfd6e6',
+  coral: '#ff7a59', seed: '#fff1d6'
+};
+
+// ---------- layout / scaling ----------
+let scale = 1;
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  scale = Math.min(innerWidth / W, innerHeight / H);
+  cv.style.width = W * scale + 'px'; cv.style.height = H * scale + 'px';
+  cv.width = Math.round(W * scale * dpr); cv.height = Math.round(H * scale * dpr);
+  ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+}
+addEventListener('resize', resize); resize();
+
+// ---------- time model (story days in CT; 14.5 = Dec 14 12:00) ----------
+const hd = (d, h, m = 0) => d + (h + m / 60) / 24;
+const fromData = d => { const i = Math.floor(d); return i + Math.round((d - i) * 100) / 24; };
+const T0 = hd(14, 11), TEND = hd(17, 9, 30);
+const TL = 27;               // seconds of growth
+const FIN = TL;              // finale starts
+const dayAt = s => T0 + (TEND - T0) * Math.min(1, Math.max(0, s / TL));
+
+const RESOLVE = {
+  'lco-fa-sk0': hd(15, 0, 50), 'lco-fa-sk60': hd(15, 0, 52), 'lco-fa-distinct': hd(15, 10, 42),
+  'lco-fa-margin30': hd(15, 12, 20), 'lco-fm-sk60': hd(15, 22, 11), 'lco-fm-sk100': hd(15, 22, 48),
+  'lco-fm-sk0': hd(15, 23, 9), 'lco-744-edge': hd(16, 1, 25), 'lco-sm-744-nokimi': hd(16, 20, 25),
+  'lco-gb-runtime-probe': hd(16, 21, 3), 'lco-sm-744-r60': hd(16, 18, 15),
+  'lco-sm-744-r60-nokimi': hd(16, 21, 13), 'lco-ak-744-clmgate-r60-nokimi': hd(16, 22, 19),
+  'lco-sm-744-r60-nokimi copy 2': hd(16, 23, 37), 'lco-sm-744-r60-nokimi-hz0': hd(16, 23, 45),
+  'lco-sm-744-killtest': hd(16, 12, 27), 'lco-sm-744-edge-rehearsal': hd(16, 9, 26),
+  'lco-ak-744-clmgate-rehearsal': hd(16, 14, 3),
+};
+const PATH = ['public-0.744', 'lco-744-edge', 'lco-sm-744-edge', 'lco-sm-744-r60'];
+const CAPTIONS = [
+  [hd(14, 15, 50), hd(15, 9), 'Day 1 · two timeouts'],
+  [hd(15, 12, 20), hd(15, 14), 'margin30 · 0.738'],
+  [hd(15, 14, 10), hd(16, 7), 'rebase onto the public 0.744'],
+  [hd(16, 9), hd(16, 17), 'edge guard · kill test'],
+  [hd(16, 18, 15), hd(17, 9, 30), 'r60 · 0.744 · tied for first'],
+];
+const HORIZON = 640;
+const xOf = d => 250 + (d - hd(14, 12)) / (hd(17, 9) - hd(14, 12)) * 1480;
+
+// ---------- deterministic rng ----------
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// ---------- static layers ----------
+const vign = document.createElement('canvas'); vign.width = W; vign.height = H;
+{ const g = vign.getContext('2d');
+  const r = g.createRadialGradient(W / 2, H * .52, H * .25, W / 2, H / 2, H * 1.05);
+  r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(0,0,0,0.78)');
+  g.fillStyle = r; g.fillRect(0, 0, W, H); }
+const grain = document.createElement('canvas'); grain.width = 256; grain.height = 256;
+{ const g = grain.getContext('2d'), im = g.createImageData(256, 256);
+  for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0); }
+
+// ---------- state ----------
+let nodes, byId, edges, sparks, dust, sap, simT, last;
+function label(n) {
+  if (n.id === 'public-0.738') return 'public 0.738';
+  if (n.id === 'public-0.744') return 'public 0.744';
+  if (n.id === 'lco-ntl-baseline') return 'our TF-IDF · 0.36';
+  if (n.id === 'lco-sm-744-killtest') return 'kill test ✓';
+  return n.id.replace(/^lco-/, '').replace(/ \(.*\)$/, '');
+}
+function reset() {
+  seed = 7;
+  nodes = DATA.tree.map((t, i) => ({
+    id: t.id, parent: t.parent, kind: t.kind, score: t.score, born: fromData(t.day),
+    resolve: RESOLVE[t.id] ?? null, x: 0, y: 0, vx: 0, vy: 0, alive: false, bornS: 0, resS: null,
+    h: rnd() < .5 ? -1 : 1, ph: rnd() * 6.28, label: '', depth: 0,
+  }));
+  byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+  nodes.forEach(n => { n.label = label(n); let d = 0, p = n; while (p.parent) { d++; p = byId[p.parent]; } n.depth = d; });
+  edges = nodes.filter(n => n.parent).map(n => ({ a: byId[n.parent], b: n, path: PATH.includes(n.id) && PATH.includes(n.parent) }));
+  sparks = []; sap = [];
+  dust = Array.from({ length: 220 }, () => ({ x: rnd() * W, y: rnd() * H, z: .3 + rnd() * .7, ph: rnd() * 6.28 }));
+  simT = 0;
+}
+
+// ---------- simulation ----------
+function targetY(n) {
+  if (n.kind === 'root') return HORIZON;
+  if (n.kind === 'nogo') return HORIZON + 210 + (n.depth - 1) * 40;
+  if (n.kind === 'probe') return HORIZON + 95;
+  if (n.kind === 'held' || n.kind === 'built') return HORIZON - 150;
+  return HORIZON - 270 - (n.depth - 1) * 35;
+}
+function birth(n) {
+  n.alive = true; n.bornS = simT;
+  if (n.kind === 'root') { n.x = xOf(n.born); n.y = HORIZON; return; }
+  if (n.kind === 'ours') { n.x = 250; n.y = 240; return; }
+  const p = byId[n.parent];
+  n.x = p.x + 6 * n.h; n.y = p.y + (targetY(n) < p.y ? -6 : 6);
+  for (let i = 0; i < 10; i++) spark(p.x, p.y, '#fff1d6', 1.2, 0.5);
+}
+function spark(x, y, col, sp = 2, life = 1, up = 0) {
+  const a = rnd() * 6.283, v = sp * (.3 + rnd());
+  sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - up, life, max: life, col, r: .8 + rnd() * 1.6 });
+}
+function onResolve(n) {
+  n.resS = simT;
+  if (n.kind === 'timeout') for (let i = 0; i < 70; i++) spark(n.x, n.y, i % 3 ? C.ember : '#ffb36b', 3.4, 1.6);
+  else for (let i = 0; i < 40; i++) spark(n.x, n.y, C.gold, 2.2, 1.3);
+}
+function step(dt) {
+  simT += dt;
+  const day = dayAt(simT);
+  for (const n of nodes) {
+    if (!n.alive && day >= n.born) birth(n);
+    if (n.alive && n.resolve && n.resS === null && day >= n.resolve) onResolve(n);
+  }
+  const act = nodes.filter(n => n.alive);
+  // repulsion
+  for (let i = 0; i < act.length; i++) for (let j = i + 1; j < act.length; j++) {
+    const a = act[i], b = act[j]; let dx = b.x - a.x, dy = b.y - a.y; let d2 = dx * dx + dy * dy + 40;
+    if (d2 > 160000) continue;
+    const f = 2600 / d2, d = Math.sqrt(d2); dx /= d; dy /= d;
+    a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f;
+  }
+  // springs
+  for (const e of edges) {
+    if (!e.b.alive) continue;
+    const rest = e.a.kind === 'root' ? 120 : 82;
+    let dx = e.b.x - e.a.x, dy = e.b.y - e.a.y; const d = Math.hypot(dx, dy) + .01;
+    const f = (d - rest) * 0.012; dx /= d; dy /= d;
+    e.b.vx -= dx * f; e.b.vy -= dy * f;
+    if (e.a.kind !== 'root') { e.a.vx += dx * f * .4; e.a.vy += dy * f * .4; }
+  }
+  for (const n of act) {
+    if (n.kind === 'root') { n.x = xOf(n.born); n.y = HORIZON; n.vx = n.vy = 0; continue; }
+    if (n.kind === 'ours') {
+      n.vx += (250 + Math.sin(simT * .35) * 30 - n.x) * .004; n.vy += (240 + Math.cos(simT * .27) * 18 - n.y) * .004;
+    } else {
+      n.vx += (xOf(n.born) + 30 - n.x) * 0.013;
+      n.vy += (targetY(n) - n.y) * 0.0032;
+      // organic sway
+      n.vx += Math.sin(simT * .6 + n.ph) * .02; n.vy += Math.cos(simT * .5 + n.ph) * .02;
+    }
+    n.vx *= .86; n.vy *= .86; n.x += n.vx; n.y += n.vy;
+    n.x = Math.max(60, Math.min(W - 60, n.x)); n.y = Math.max(140, Math.min(H - 70, n.y));
+  }
+  // embers from ash
+  for (const n of act) if (n.kind === 'timeout' && n.resS !== null && rnd() < .05) spark(n.x, n.y, C.ember, .25, 2.2, .6);
+  // sap along live edges
+  for (const e of edges) {
+    if (!e.b.alive || simT - e.b.bornS < .8) continue;
+    const dead = e.b.kind === 'nogo' || (e.b.kind === 'timeout' && e.b.resS !== null);
+    const fin = simT > FIN && e.path && litAt(e) < simT;
+    const rate = fin ? .55 : dead ? .004 : .03;
+    if (rnd() < rate) sap.push({ e, t: 0, sp: fin ? .9 + rnd() * .5 : .35 + rnd() * .25, gold: fin });
+  }
+  for (const p of sap) p.t += p.sp * dt;
+  sap = sap.filter(p => p.t < 1);
+  for (const s of sparks) { s.x += s.vx; s.y += s.vy; s.vx *= .96; s.vy = s.vy * .96 + .015; s.life -= dt; }
+  sparks = sparks.filter(s => s.life > 0);
+}
+const litAt = e => FIN + .3 + PATH.indexOf(e.b.id) * .75;
+
+// ---------- drawing helpers ----------
+function curve(e) {
+  const ax = e.a.x, ay = e.a.y, bx = e.b.x, by = e.b.y;
+  const mx = (ax + bx) / 2, my = (ay + by) / 2, dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) + .01;
+  const bend = .22 * e.b.h + Math.sin(simT * .7 + e.b.ph) * .04;
+  return [ax, ay, mx - dy / L * L * bend, my + dx / L * L * bend, bx, by];
+}
+const qpt = (c, t) => { const u = 1 - t; return [u * u * c[0] + 2 * u * t * c[2] + t * t * c[4], u * u * c[1] + 2 * u * t * c[3] + t * t * c[5]]; };
+function strokeCurve(c, g, col, w, a) {
+  ctx.beginPath(); ctx.moveTo(c[0], c[1]);
+  const N = 24; for (let i = 1; i <= N * g; i++) { const p = qpt(c, i / N); ctx.lineTo(p[0], p[1]); }
+  ctx.strokeStyle = col; ctx.globalAlpha = a; ctx.lineWidth = w; ctx.stroke(); ctx.globalAlpha = 1;
+}
+function glow(x, y, r, col, a) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1;
+}
+const ease = t => t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3);
+const fade = (s, a, b) => Math.min(ease((s - a) / .6), 1 - ease((s - b) / .6));
+
+function edgeStyle(e) {
+  const b = e.b;
+  if (simT > FIN && e.path && simT > litAt(e)) return [C.gold, 1];
+  if (b.kind === 'nogo') return ['#7d88a8', .35];
+  if (b.kind === 'timeout' && b.resS !== null) return [C.ember, Math.max(.18, 1 - (simT - b.resS) * .5)];
+  if (b.kind === 'probe') return [C.probe, .55];
+  if (b.kind === 'scored' || b.kind === 'best') return b.resS !== null ? [C.gold, .7] : ['#ffe9c9', .55];
+  return ['#ffe9c9', .45];
+}
+
+function drawNode(n) {
+  const age = simT - n.bornS, g = ease(age / .8), finDim = simT > FIN + 2 && !PATH.includes(n.id) ? .62 : 1;
+  const x = n.x, y = n.y, pulse = .5 + .5 * Math.sin(simT * 2.4 + n.ph);
+  ctx.globalCompositeOperation = 'lighter';
+  if (n.kind === 'root') {
+    const br = 1 + .08 * Math.sin(simT * 1.3 + n.ph);
+    glow(x, y, 120 * g * br, 'rgba(255,214,150,0.55)', .5 * finDim);
+    glow(x, y, 40 * g * br, '#fff1d6', .9);
+    glow(x, y, 14 * g, '#ffffff', 1);
+  } else if (n.kind === 'ours') {
+    glow(x, y, 34 * g, C.coral, .45); glow(x, y, 7 * g, '#ffd9cc', .9);
+  } else if (n.kind === 'nogo') {
+    const t = ease(age / 2.2);
+    glow(x, y, 26 * g, `rgba(${Math.round(169 - 95 * t)},${Math.round(233 - 153 * t)},${Math.round(255 - 151 * t)},1)`, (.7 - .45 * t) * finDim);
+    glow(x, y, 5 * g, '#9aa3bd', (.9 - .5 * t) * finDim);
+  } else if (n.kind === 'probe') {
+    glow(x, y, 24 * g, C.probe, .45 * finDim); glow(x, y, 5 * g, '#e9fbff', .95 * finDim);
+  } else if ((n.kind === 'held' || n.kind === 'built') || n.resS === null) {
+    // hollow / in flight
+    const inflight = n.resolve !== null || n.id.includes('r6c');
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.strokeStyle = n.kind === 'held' ? 'rgba(207,214,230,.45)' : 'rgba(255,233,201,.8)';
+    ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, 8 * g, 0, 6.283); ctx.stroke();
+    if (inflight) {
+      ctx.strokeStyle = 'rgba(255,233,201,.9)'; ctx.lineWidth = 2.2; ctx.beginPath();
+      ctx.arc(x, y, 13 * g, simT * 2.5 + n.ph, simT * 2.5 + n.ph + 1.6); ctx.stroke();
+      ctx.globalCompositeOperation = 'lighter'; glow(x, y, 30, '#ffe9c9', .18 + .14 * pulse);
+    }
+  } else if (n.kind === 'timeout') {
+    const t = simT - n.resS;
+    if (t < 1.4) { const k = 1 - t / 1.4; glow(x, y, 30 + 110 * ease(t / .5), C.ember, .9 * k); glow(x, y, 20, '#ffd2a8', k); }
+    glow(x, y, 16, '#ff5a3b', .22 + .1 * Math.sin(simT * 7 + n.ph));
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#3a2a2c'; ctx.beginPath(); ctx.arc(x, y, 5, 0, 6.283); ctx.fill();
+  } else if (n.kind === 'scored' || n.kind === 'best') {
+    const t = simT - n.resS, s = parseFloat(n.score) || .7, k = .55 + (s - .72) * 18;
+    if (t < 1.2) glow(x, y, 20 + 90 * ease(t / .5), C.gold, .8 * (1 - t / 1.2));
+    glow(x, y, 34, C.gold, .4 * k * finDim); glow(x, y, 8, '#fff3d6', finDim);
+    if (n.kind === 'best' && simT > FIN + 2.6) {
+      const b = ease((simT - FIN - 2.6) / 1.4), br = 1 + .06 * Math.sin(simT * 1.6);
+      glow(x, y, 220 * b * br, 'rgba(255,212,122,0.9)', .35 * b);
+      for (let i = 0; i < 8; i++) {
+        const a = i / 8 * 6.283 + simT * .15, rr = 46 * b * br;
+        ctx.save(); ctx.translate(x + Math.cos(a) * rr * .55, y + Math.sin(a) * rr * .55); ctx.rotate(a);
+        ctx.scale(1, .38); glow(0, 0, rr * .7, '#ffd47a', .35 * b); ctx.restore();
+      }
+      glow(x, y, 18 * b, '#ffffff', b);
+    }
+  }
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+function drawLabel(n) {
+  const age = simT - n.bornS; if (age < .3) return;
+  let a = ease((age - .3) / .6), size = 19, col = '#d3d9e8', text = n.label, sub = null, dx = 16, dy = 5;
+  const finDim = simT > FIN + 2 && !PATH.includes(n.id) ? .55 : 1;
+  if (n.kind === 'root') { size = 28; col = '#fff1d6'; dx = -text.length * 7.2; dy = 56; }
+  else if (n.kind === 'ours') { size = 20; col = '#ffc4b2'; }
+  else if (n.kind === 'nogo') { size = 16; col = '#a3acc4'; a *= 1 - .75 * ease((age - 3.5) / 1.5); }
+  else if (n.kind === 'probe') { size = 17; col = '#c9f2ff'; }
+  else if (n.kind === 'held' || n.kind === 'built') { size = 16; col = '#b8c0d2'; a *= 1 - .6 * ease((age - 3.5) / 1.5); }
+  else if (n.kind === 'timeout') { size = 19; col = '#f3c3ba'; if (n.resS !== null) sub = ['timeout', C.ember]; }
+  else if (n.resS !== null) { sub = [n.score, C.gold]; col = '#f6ecd6'; size = n.kind === 'best' ? 23 : 19; }
+  if (n.kind === 'best' && simT > FIN + 2.6) { size = 34; sub = ['0.744 · tied for first', C.gold]; dx = 30; }
+  ctx.globalAlpha = a * finDim; ctx.font = `400 ${size}px ${FONT}`; ctx.fillStyle = col;
+  ctx.fillText(text, n.x + dx, n.y + dy);
+  if (sub) { ctx.font = `600 ${Math.max(17, size - 2)}px ${FONT}`; ctx.fillStyle = sub[1];
+    ctx.fillText(sub[0], n.x + dx, n.y + dy + size + 2); }
+  ctx.globalAlpha = 1;
+}
+
+const DOW = { 14: 'Mon', 15: 'Tue', 16: 'Wed', 17: 'Thu' };
+function clock(d) {
+  const day = Math.floor(d), mins = Math.round((d - day) * 1440), h = Math.floor(mins / 60) % 24, m = mins % 60;
+  const hh = (h % 12) || 12, ap = h < 12 ? 'AM' : 'PM';
+  return `${DOW[day]} Dec ${day} · ${hh}:${String(Math.floor(m / 10) * 10).padStart(2, '0')} ${ap} CT`;
+}
+
+function draw() {
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#06070b'; ctx.fillRect(0, 0, W, H);
+  const day = dayAt(simT);
+
+  // dust
+  ctx.globalCompositeOperation = 'lighter';
+  for (const p of dust) {
+    const x = (p.x + simT * 6 * p.z) % W, y = p.y + Math.sin(simT * .3 + p.ph) * 8 * p.z;
+    ctx.fillStyle = `rgba(170,180,210,${.05 + .07 * p.z})`; ctx.fillRect(x, y, 1.6 * p.z, 1.6 * p.z);
+  }
+  // horizon
+  ctx.globalCompositeOperation = 'source-over';
+  const hg = ctx.createLinearGradient(0, 0, W, 0);
+  hg.addColorStop(0, 'rgba(255,230,200,0)'); hg.addColorStop(.15, 'rgba(255,230,200,.10)');
+  hg.addColorStop(.85, 'rgba(255,230,200,.10)'); hg.addColorStop(1, 'rgba(255,230,200,0)');
+  ctx.fillStyle = hg; ctx.fillRect(0, HORIZON, W, 1);
+  ctx.font = `500 16px ${FONT}`; ctx.fillStyle = 'rgba(196,203,224,.8)';
+  ctx.save(); ctx.letterSpacing = '3px';
+  ctx.fillText('SUBMITTED', 70, HORIZON - 14); ctx.fillText('OFFLINE / COMMIT-ONLY', 70, HORIZON + 26); ctx.restore();
+
+  // rebase arc
+  const m30 = byId['lco-fa-margin30'], r744 = byId['public-0.744'];
+  if (m30.alive && r744.alive) {
+    const a = ease((simT - r744.bornS) / 1.2) * (simT > FIN + 2 ? .4 : 1);
+    ctx.save(); ctx.setLineDash([4, 9]); ctx.lineDashOffset = -simT * 20;
+    ctx.beginPath(); ctx.moveTo(m30.x, m30.y);
+    ctx.quadraticCurveTo((m30.x + r744.x) / 2, Math.min(m30.y, r744.y) - 140, r744.x, r744.y);
+    ctx.strokeStyle = `rgba(255,233,201,${.45 * a})`; ctx.lineWidth = 1.4; ctx.stroke(); ctx.restore();
+    ctx.globalAlpha = .7 * a; ctx.font = `italic 400 19px ${FONT}`; ctx.fillStyle = '#f0e4cc';
+    ctx.fillText('rebase', (m30.x + r744.x) / 2 - 20, Math.min(m30.y, r744.y) - 76); ctx.globalAlpha = 1;
+  }
+
+  // edges
+  ctx.globalCompositeOperation = 'lighter';
+  for (const e of edges) {
+    if (!e.b.alive) continue;
+    const c = curve(e), g = ease((simT - e.b.bornS) / .8), [col, a] = edgeStyle(e);
+    const lit = simT > FIN && e.path && simT > litAt(e);
+    const gp = lit ? ease((simT - litAt(e)) / .7) : 1;
+    strokeCurve(c, g, col, lit ? 14 : 7, (lit ? .22 : .07) * a);
+    strokeCurve(c, g, col, lit ? 5 : 2.4, (lit ? .45 : .18) * a);
+    strokeCurve(c, lit ? gp : g, lit ? '#fff6e0' : col, lit ? 2 : 1, (lit ? 1 : .6) * a);
+  }
+  // sap
+  for (const p of sap) {
+    const c = curve(p.e), [x, y] = qpt(c, p.t);
+    glow(x, y, p.gold ? 9 : 5, p.gold ? '#ffe2a0' : '#ffe9c9', p.gold ? .9 : .45);
+  }
+  // nodes
+  for (const n of nodes) if (n.alive) drawNode(n);
+  // sparks
+  ctx.globalCompositeOperation = 'lighter';
+  for (const s of sparks) { ctx.globalAlpha = Math.max(0, s.life / s.max); ctx.fillStyle = s.col;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill(); }
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  for (const n of nodes) if (n.alive) drawLabel(n);
+
+  // vignette + grain
+  ctx.drawImage(vign, 0, 0);
+  ctx.globalAlpha = .035; ctx.globalCompositeOperation = 'overlay';
+  const ox = (simT * 137) % 256, oy = (simT * 71) % 256;
+  for (let x = -ox; x < W; x += 256) for (let y = -oy; y < H; y += 256) ctx.drawImage(grain, x, y);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+
+  // HUD
+  ctx.save(); ctx.letterSpacing = '6px'; ctx.font = `600 20px ${FONT}`; ctx.fillStyle = 'rgba(226,231,244,.92)';
+  ctx.fillText('HOW THE APPROACH EVOLVED', 70, 80); ctx.restore();
+  ctx.font = `300 38px ${FONT}`; ctx.fillStyle = 'rgba(244,240,232,.96)';
+  ctx.fillText('Bad at Naming · notebook lineage', 70, 122);
+  ctx.textAlign = 'right'; ctx.font = `400 26px ${FONT}`; ctx.fillStyle = 'rgba(244,240,232,.92)';
+  ctx.fillText(clock(day), W - 70, 92);
+  ctx.textAlign = 'left';
+
+  // captions
+  ctx.textAlign = 'center';
+  for (const [a, b, text] of CAPTIONS) {
+    if (simT > FIN + 1.5) break;
+    const al = Math.min(ease((day - a) / .05), 1 - ease((day - b) / .05));
+    if (al <= 0) continue;
+    const fin = text.startsWith('r60');
+    ctx.globalAlpha = al; ctx.font = `200 ${fin ? 46 : 40}px ${FONT}`; ctx.fillStyle = fin ? C.gold : '#f4efe6';
+    ctx.fillText(text, W / 2, H - 92);
+  }
+  if (simT > FIN + 3.6) {
+    const a = ease((simT - FIN - 3.6) / 1.4);
+    ctx.globalAlpha = a; ctx.font = `200 48px ${FONT}`; ctx.fillStyle = '#f4efe6';
+    ctx.fillText('~50 experiments  ·  18 scored runs  ·  1 path to 0.744', W / 2, H - 92);
+  }
+  ctx.globalAlpha = 1; ctx.textAlign = 'left';
+}
+
+// ---------- loop & controls ----------
+let playing = true;
+function seek(t) { reset(); const dt = 1 / 60; while (simT < t) step(dt); }
+function frame(ts) {
+  if (last === undefined) last = ts;
+  const dt = Math.min(.05, (ts - last) / 1000); last = ts;
+  if (playing) { let rem = dt; while (rem > 1e-4) { const d = Math.min(1 / 60, rem); step(d); rem -= d; } }
+  draw(); requestAnimationFrame(frame);
+}
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { playing = !playing; e.preventDefault(); }
+  else if (e.key === 'r' || e.key === 'R') seek(0);
+  else if (e.key === 'ArrowRight') seek(simT + 3);
+  else if (e.key === 'ArrowLeft') seek(Math.max(0, simT - 3));
+  else if (e.key === 'h' || e.key === 'H') { const h = document.getElementById('hint'); h.style.display = h.style.display === 'none' ? '' : 'none'; }
+});
+const q = new URLSearchParams(location.search);
+seek(parseFloat(q.get('t')) || 0);
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

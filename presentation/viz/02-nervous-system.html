@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The repo as a nervous system · Bad at Naming</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="data.js"></script>
+<script>
+(() => {
+'use strict';
+const W = 1920, H = 1080;
+const D = window.DATA;
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+
+// ---------- config ----------
+const UTC0 = Date.UTC(2026, 11, 14, 20, 0) / 1000;   // Dec 14 14:00 CT
+const UTC1 = Date.UTC(2026, 11, 17, 14, 0) / 1000;   // Dec 17 08:00 CT
+const NIGHT_W = 0.22;                                 // night hours (11 PM-7 AM CT) compressed
+const X0 = 360, X1 = 1840;
+const T_SWEEP0 = 1.8, T_SWEEP1 = 26.5, T_END = 29.5;
+const WEAVE_PROXIMITY = true; // faint end-frame threads between cross-lane commits < 12 min apart (visual only, not verified links)
+
+const LANES = [
+  { id: 'sm',     name: 'SM',      tag: 'Claude Opus 5.5',               col: '#ff7a59' },
+  { id: 'gb',     name: 'GB',      tag: 'Claude Fable 5.2',              col: '#ffb38a' },
+  { id: 'ak',     name: 'AK',      tag: 'Claude Opus 5.5 · Sonnet 5.5',  col: '#ff9d7a' },
+  { id: 'gemini', name: 'GEMINI',  tag: 'Neon · Carbon · Hydrogen',      col: '#7b8cff' },
+  { id: 'gpt',    name: 'GPT',     tag: 'Astra 6.3 · Sol · Luna',        col: '#3ee6b0' },
+  { id: 'tada',   name: 'TADA',    tag: 'Grok bot · hourly watches',     col: '#cfd6e6' },
+  { id: 'bot',    name: 'WATCHER', tag: 'sub_watch · GitHub Actions',    col: '#59607a' },
+];
+const LY0 = 230, LY1 = 850;
+LANES.forEach((l, i) => { l.y = LY0 + i * (LY1 - LY0) / (LANES.length - 1); l.rgb = rgb(l.col); });
+const laneOf = Object.fromEntries(LANES.map(l => [l.id, l]));
+
+const CAPTIONS = {
+  '31 seconds':                      ['31 SECONDS', "GB's agent rebuilds its forecast on SM's fresh discussion scan"],
+  'two minutes':                     ['TWO MINUTES', "\u201cAK just pushed related work. Reading it before I write anything.\u201d"],
+  'rules changed under every agent': ['RULES CHANGED UNDER EVERY AGENT', "GB's house-rules research rewrites CLAUDE.md for all sessions"],
+  'edge-guard hour':                 ['THE EDGE-GUARD HOUR', 'request \u2192 stage map \u2192 guard \u2192 review \u2192 Gemini audit, all through docs'],
+  'Gemini keeled over':              ['GEMINI KEELED OVER', 'WIP hand-pushed at its 5 h limit; Claude picks it up from the repo'],
+  '32 minutes to first place':       ['32 MINUTES TO FIRST PLACE', "GB's timeout report \u2192 reserve 60 \u2192 submitted \u2192 0.744"],
+  'bot to submission':               ['BOT TO SUBMISSION', 'Tada spots a public idea; AK ships it on slot 4'],
+  '+4 minutes':                      ['+4 MINUTES', "AK's agent builds on SM's slot-3 run"],
+  'slot negotiation':                ['SEVEN-MINUTE SLOT NEGOTIATION', 'slot 4 settled entirely in claims.md'],
+};
+const LAB_OF_MODEL = { 'Fable 5.2': 'Anthropic', 'Opus 5.5': 'Anthropic', 'Sonnet 5.5': 'Anthropic' };
+const LANE_MODELS = { gemini: [['Neon', 'Google'], ['Carbon', 'Google'], ['Hydrogen', 'Google']],
+                      gpt: [['Astra 6.3', 'OpenAI'], ['Sol', 'OpenAI'], ['Luna', 'OpenAI']],
+                      tada: [['Grok', 'xAI']] };
+
+// ---------- helpers ----------
+function rgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+const rgba = (c, a) => `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const lerp = (a, b, u) => a + (b - a) * u;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const ss = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
+const easeOut = u => 1 - Math.pow(1 - clamp(u, 0, 1), 3);
+const mix = (c1, c2, u) => [lerp(c1[0], c2[0], u), lerp(c1[1], c2[1], u), lerp(c1[2], c2[2], u)];
+const ctHour = s => ((s / 3600 - 6) % 24 + 24) % 24;
+const isNight = s => { const h = ctHour(s); return h >= 23 || h < 7; };
+
+// compressed time -> x
+const STEP = 300, cum = [0];
+for (let s = UTC0; s < UTC1; s += STEP) cum.push(cum[cum.length - 1] + (isNight(s + STEP / 2) ? NIGHT_W : 1));
+const TOT = cum[cum.length - 1];
+function tx(s) {
+  const f = clamp((s - UTC0) / STEP, 0, cum.length - 1.0001), i = Math.floor(f);
+  return X0 + (X1 - X0) * lerp(cum[i], cum[i + 1], f - i) / TOT;
+}
+const xToT = x => T_SWEEP0 + (x - X0) / (X1 - X0) * (T_SWEEP1 - T_SWEEP0);
+const tToX = t => X0 + (t - T_SWEEP0) / (T_SWEEP1 - T_SWEEP0) * (X1 - X0);
+function ctLabel(s) {
+  const d = new Date((s - 6 * 3600) * 1000);
+  const day = ['SUN','MON','TUE','WED','THU','FRI','SAT'][d.getUTCDay()];
+  let h = d.getUTCHours(), m = d.getUTCMinutes(); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+  return `${day} DEC ${d.getUTCDate()} \u00b7 ${h}:${String(m).padStart(2, '0')} ${ap} CT`;
+}
+const xToUtc = x => { // inverse of tx via search
+  let lo = UTC0, hi = UTC1; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; (tx(m) < x ? lo = m : hi = m); } return lo;
+};
+
+// ---------- data ----------
+const commits = D.commits.filter(c => c.t >= UTC0 && c.t <= UTC1).map(c => {
+  const L = laneOf[c.lane] || laneOf.sm;
+  const x = tx(c.t);
+  return { ...c, L, x, y: L.y, ta: xToT(x), big: false, seed: Math.random() * 1000 };
+});
+const byHash = Object.fromEntries(commits.map(c => [c.h, c]));
+const links = D.links.map(l => ({ ...l, A: byHash[l.a], B: byHash[l.b] })).filter(l => l.A && l.B);
+links.forEach(l => {
+  l.A.big = l.B.big = true;
+  l.t1 = l.B.ta + 0.15;
+  l.t0 = Math.min(l.A.ta, l.B.ta - 1.1);
+  const a = l.A, b = l.B;
+  if (a.L === b.L) {
+    const up = a.y > LY0 + 20 ? -1 : 1;
+    l.p = [[a.x, a.y], [a.x - 26, a.y + up * 110], [b.x + 26, b.y + up * 110], [b.x, b.y]];
+  } else {
+    const dy = b.y - a.y, bulge = 70 + Math.abs(dy) * 0.22;
+    l.p = [[a.x, a.y], [a.x + bulge, a.y + dy * 0.18], [b.x + bulge * 0.55, b.y - dy * 0.22], [b.x, b.y]];
+  }
+  l.cA = a.L.rgb; l.cB = b.L.rgb;
+});
+// captions: one per label, window spans its chain; assign rows to avoid overlap
+const caps = [];
+for (const l of links) {
+  let c = caps.find(k => k.label === l.label);
+  if (!c) { c = { label: l.label, t0: l.t0, t1: l.t1, x: l.B.x, y: l.B.y }; caps.push(c); }
+  c.t0 = Math.min(c.t0, l.t0); if (l.t1 > c.t1) { c.t1 = l.t1; c.x = l.B.x; c.y = l.B.y; }
+}
+caps.sort((a, b) => a.t0 - b.t0);
+caps.forEach((c, i) => {
+  c.show0 = Math.max(c.t0, i ? caps[i - 1].show0 + 1.6 : 0); c.row = 0;
+  c.show1 = Math.max(c.t1 + 2.4, c.show0 + 3.2);
+});
+caps.forEach((c, i) => { if (caps[i + 1]) c.show1 = Math.min(c.show1, caps[i + 1].show0); });
+// proximity weave
+const prox = [];
+if (WEAVE_PROXIMITY) for (let i = 0; i < commits.length; i++) for (let j = i + 1; j < commits.length; j++) {
+  const a = commits[i], b = commits[j]; if (b.t - a.t > 720) break;
+  if (a.L !== b.L && a.L.id !== 'bot' && b.L.id !== 'bot') prox.push([a, b]);
+}
+// models / labs timeline
+const modelEvents = [];
+{ const seen = new Set();
+  for (const c of commits) {
+    const add = (m, lab) => { if (!seen.has(m)) { seen.add(m); modelEvents.push({ ta: c.ta, m, lab }); } };
+    if (c.m) add(c.m, LAB_OF_MODEL[c.m]);
+    (LANE_MODELS[c.L.id] || []).forEach(([m, lab]) => add(m, lab));
+  } }
+const scores = D.scores.filter(s => s.team === 'Bad at Naming').map(s => {
+  const u = Date.parse(s.t) / 1000, x = tx(u); return { v: s.v, x, ta: xToT(x), label: s.v === 0.744 ? '0.744 \u00b7 TIED FOR 1ST' : 'FIRST SCORE ' + s.v.toFixed(3) };
+});
+const nCommits = commits.length;
+
+// day bands
+const days = [];
+for (let d = 14; d <= 17; d++) {
+  const mid = Date.UTC(2026, 11, d, 6) / 1000; // CT midnight
+  days.push({ d, x: tx(Math.max(mid, UTC0)), label: ['', '', '', '', '', '', '', '', '', '', '', '', '', '', 'MON', 'TUE', 'WED', 'THU'][d] + ' DEC ' + d });
+}
+const nights = [];
+for (let s = UTC0; s < UTC1; s += STEP) if (isNight(s + 1)) {
+  const last = nights[nights.length - 1];
+  if (last && Math.abs(last[1] - s) < 1) last[1] = s + STEP; else nights.push([s, s + STEP]);
+}
+
+// ---------- sprites ----------
+const glowCache = new Map();
+function glow(c) {
+  const k = c.join(','); if (glowCache.has(k)) return glowCache.get(k);
+  const s = 128, o = document.createElement('canvas'); o.width = o.height = s;
+  const g = o.getContext('2d'), gr = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+  gr.addColorStop(0, rgba([255, 255, 255], 1)); gr.addColorStop(0.08, rgba(c, 0.95));
+  gr.addColorStop(0.3, rgba(c, 0.28)); gr.addColorStop(1, rgba(c, 0));
+  g.fillStyle = gr; g.fillRect(0, 0, s, s); glowCache.set(k, o); return o;
+}
+function sprite(c, x, y, r, a) { if (a <= 0.003) return; ctx.globalAlpha = a; ctx.drawImage(glow(c), x - r, y - r, 2 * r, 2 * r); ctx.globalAlpha = 1; }
+const grain = document.createElement('canvas'); grain.width = grain.height = 256;
+{ const g = grain.getContext('2d'), id = g.createImageData(256, 256);
+  for (let i = 0; i < id.data.length; i += 4) { const v = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 10; }
+  g.putImageData(id, 0, 0); }
+
+// ---------- ambient flow particles ----------
+const parts = [];
+function seedParticles() {
+  parts.length = 0;
+  for (let i = 0; i < 1100; i++) {
+    const L = LANES[i % LANES.length];
+    parts.push({ L, x: X0 + Math.random() * (X1 - X0), off: (Math.random() - 0.5) * 2, sp: 18 + Math.random() * 40, s: Math.random() * 100 });
+  }
+}
+seedParticles();
+const flow = (x, y, t, s) => Math.sin(x * 0.0061 + t * 0.5 + s) * 0.6 + Math.sin(x * 0.0137 - t * 0.83 + s * 1.7) * 0.3 + Math.sin(x * 0.031 + y * 0.01 + t * 1.3) * 0.1;
+
+// ---------- curve ----------
+function bez(p, u) {
+  const v = 1 - u, a = v * v * v, b = 3 * v * v * u, c = 3 * v * u * u, d = u * u * u;
+  return [a * p[0][0] + b * p[1][0] + c * p[2][0] + d * p[3][0], a * p[0][1] + b * p[1][1] + c * p[2][1] + d * p[3][1]];
+}
+function strokeCurve(l, alpha, width) {
+  const g = ctx.createLinearGradient(l.p[0][0], l.p[0][1], l.p[3][0], l.p[3][1]);
+  g.addColorStop(0, rgba(l.cA, alpha)); g.addColorStop(1, rgba(l.cB, alpha));
+  ctx.strokeStyle = g; ctx.lineWidth = width; ctx.beginPath(); ctx.moveTo(...l.p[0]);
+  ctx.bezierCurveTo(...l.p[1], ...l.p[2], ...l.p[3]); ctx.stroke();
+}
+
+// ---------- state ----------
+const q = new URLSearchParams(location.search);
+let t = parseFloat(q.get('t') || '0') || 0, playing = true, hint = true, last = performance.now();
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { playing = !playing; e.preventDefault(); }
+  else if (e.key === 'r' || e.key === 'R') { t = 0; seedParticles(); playing = true; }
+  else if (e.key === 'ArrowRight') t += 2; else if (e.key === 'ArrowLeft') t = Math.max(0, t - 2);
+  else if (e.key === 'h' || e.key === 'H') hint = !hint;
+});
+let scale = 1, ox = 0, oy = 0, dpr = 1;
+function resize() {
+  dpr = window.devicePixelRatio || 1; cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  scale = Math.min(innerWidth / W, innerHeight / H); ox = (innerWidth - W * scale) / 2; oy = (innerHeight - H * scale) / 2;
+}
+addEventListener('resize', resize); resize();
+
+const FONT = 'Inter, "Segoe UI", system-ui, sans-serif';
+function text(s, x, y, size, col, a, opts = {}) {
+  if (a <= 0.003) return;
+  ctx.font = `${opts.weight || 300} ${size}px ${FONT}`; ctx.textAlign = opts.align || 'left'; ctx.textBaseline = 'alphabetic';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = (opts.ls || 0) + 'px';
+  ctx.fillStyle = rgba(col, a); ctx.fillText(s, x, y);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+}
+
+// ---------- frame ----------
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (playing) t += dt;
+  const head = clamp(tToX(t), X0, X1);
+  const intro = ss(0, 1.6, t), endU = ss(T_SWEEP1, T_END, t);
+  const tt = now / 1000;
+
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * ox, dpr * oy);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+  ctx.fillStyle = '#06070b'; ctx.fillRect(0, 0, W, H);
+
+  // night bands (darker) & day labels
+  for (const [s0, s1] of nights) {
+    const x0 = tx(s0), x1 = tx(s1);
+    ctx.fillStyle = `rgba(0,0,0,${0.55 * intro})`; ctx.fillRect(x0, LY0 - 70, x1 - x0, LY1 - LY0 + 140);
+    ctx.fillStyle = `rgba(120,130,170,${0.05 * intro})`; ctx.fillRect(x0, LY0 - 70, 1, LY1 - LY0 + 140); ctx.fillRect(x1, LY0 - 70, 1, LY1 - LY0 + 140);
+  }
+  const axY = LY1 + 92;
+  for (const d of days) text(d.label, d.x + 8, axY, 18, [205, 211, 230], 0.9 * intro, { ls: 2.5, weight: 500 });
+  if (nights[0]) text('NIGHT \u00b7 COMPRESSED', (tx(nights[0][0]) + tx(nights[0][1])) / 2, axY + 30, 14, [170, 178, 205], 0.8 * intro, { align: 'center', ls: 2, weight: 400 });
+
+  ctx.globalCompositeOperation = 'lighter';
+  // lanes
+  for (const L of LANES) {
+    const lit = head - X0;
+    ctx.fillStyle = rgba(L.rgb, 0.05 * intro); ctx.fillRect(X0, L.y - 0.5, X1 - X0, 1);
+    if (lit > 0) {
+      const g = ctx.createLinearGradient(X0, 0, head, 0);
+      g.addColorStop(0, rgba(L.rgb, 0.08)); g.addColorStop(1, rgba(L.rgb, 0.35 * (1 - endU * 0.4)));
+      ctx.fillStyle = g; ctx.fillRect(X0, L.y - 0.75, lit, 1.5);
+      ctx.fillStyle = rgba(L.rgb, 0.03); ctx.fillRect(X0, L.y - 9, lit, 18);
+    }
+  }
+  // ambient flow particles
+  for (const p of parts) {
+    if (playing) { p.x += p.sp * dt; if (p.x > X1) p.x = X0 + Math.random() * 30; }
+    const y = p.L.y + p.off * 14 + flow(p.x, p.L.y, tt, p.s) * 12;
+    const litA = p.x < head ? 0.55 : 0.07;
+    ctx.fillStyle = rgba(p.L.rgb, litA * intro * (0.35 + 0.25 * Math.sin(tt * 2 + p.s)));
+    ctx.fillRect(p.x, y, 1.6, 1.6);
+  }
+
+  // end-frame proximity weave
+  if (endU > 0 && prox.length) {
+    ctx.lineWidth = 0.6;
+    for (const [a, b] of prox) {
+      ctx.strokeStyle = rgba(mix(a.L.rgb, b.L.rgb, 0.5), 0.05 * endU);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo((a.x + b.x) / 2 + 30, (a.y + b.y) / 2, b.x, b.y); ctx.stroke();
+    }
+  }
+
+  // link filaments + pulses
+  for (const l of links) {
+    if (t < l.t0) continue;
+    const u = clamp((t - l.t0) / (l.t1 - l.t0), 0, 1);
+    if (u >= 1) {
+      const breathe = 0.5 + 0.5 * Math.sin(tt * 1.4 + l.A.seed);
+      strokeCurve(l, 0.16 + endU * (0.35 + 0.2 * breathe), 1.2 + endU * 0.8);
+      strokeCurve(l, 0.04 + endU * 0.08, 6);
+    } else {
+      // partial filament drawn behind the head
+      const N = 48, uh = easeOut(u);
+      ctx.lineCap = 'round';
+      for (let i = 0; i < N; i++) {
+        const u0 = uh * i / N, u1 = uh * (i + 1) / N, [x0, y0] = bez(l.p, u0), [x1, y1] = bez(l.p, u1);
+        const f = i / N, trail = Math.pow(f, 3);
+        ctx.strokeStyle = rgba(mix(l.cA, l.cB, u1), 0.1 + 0.8 * trail); ctx.lineWidth = 1 + 2.5 * trail;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      }
+      const [hx, hy] = bez(l.p, uh);
+      sprite(mix(l.cA, l.cB, uh), hx, hy, 34, 0.95); sprite([255, 255, 255], hx, hy, 10, 0.9);
+    }
+  }
+
+  // commits
+  for (const c of commits) {
+    if (t < c.ta) continue;
+    const age = t - c.ta;
+    const base = c.big ? 1 : 0.75;
+    const flash = Math.exp(-age * 2.2);
+    sprite(c.L.rgb, c.x, c.y, (c.big ? 22 : 14) + 26 * flash, (0.55 + 0.45 * flash) * base * (1 - endU * 0.25 + endU * 0.25 * Math.sin(tt * 2 + c.seed)));
+    if (age < 1.4) { // shockwave
+      const r = 6 + easeOut(age / 1.4) * (c.big ? 64 : 36);
+      ctx.strokeStyle = rgba(c.L.rgb, 0.55 * (1 - age / 1.4)); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(c.x, c.y, r, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+  // link arrival flares
+  for (const l of links) {
+    const age = t - l.t1; if (age < 0 || age > 2) continue;
+    const r = 10 + easeOut(age / 2) * 120;
+    ctx.strokeStyle = rgba([255, 230, 190], 0.6 * (1 - age / 2)); ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(l.B.x, l.B.y, r, 0, Math.PI * 2); ctx.stroke();
+    sprite([255, 220, 170], l.B.x, l.B.y, 60, 0.7 * (1 - age / 2));
+  }
+
+  // score flares on axis
+  const sY = LY1 + 52;
+  ctx.fillStyle = rgba([255, 212, 122], 0.12 * intro); ctx.fillRect(X0, sY, X1 - X0, 1);
+  for (const s of scores) {
+    if (t < s.ta) continue;
+    const age = t - s.ta, fl = Math.exp(-age * 1.5);
+    sprite([255, 212, 122], s.x, sY, 18 + 70 * fl, 0.9);
+    if (age < 2) { ctx.strokeStyle = rgba([255, 212, 122], 0.7 * (1 - age / 2)); ctx.beginPath(); ctx.arc(s.x, sY, 8 + easeOut(age / 2) * 160, 0, 7); ctx.stroke(); }
+    ctx.globalCompositeOperation = 'source-over';
+    text(s.label, s.x, sY - 18, 20, [255, 214, 130], ss(0, 0.6, age), { align: 'center', ls: 2, weight: 600 });
+    ctx.globalCompositeOperation = 'lighter';
+  }
+
+  // playhead
+  const phA = intro * (1 - endU) * (t < T_SWEEP0 ? 0 : 1);
+  if (phA > 0) {
+    const g = ctx.createLinearGradient(head - 60, 0, head, 0);
+    g.addColorStop(0, 'rgba(180,190,255,0)'); g.addColorStop(1, `rgba(180,190,255,${0.07 * phA})`);
+    ctx.fillStyle = g; ctx.fillRect(head - 60, LY0 - 70, 60, LY1 - LY0 + 140);
+    ctx.fillStyle = `rgba(220,226,255,${0.5 * phA})`; ctx.fillRect(head, LY0 - 70, 1, LY1 - LY0 + 140);
+  }
+
+  ctx.globalCompositeOperation = 'source-over';
+  // lane labels
+  for (const L of LANES) {
+    text(L.name, 60, L.y - 2, 28, mix(L.rgb, [255, 255, 255], 0.35), intro, { ls: 3, weight: 600 });
+    text(L.tag, 60, L.y + 26, 18, [214, 219, 232], 0.9 * intro, { ls: 0.3, weight: 400 });
+  }
+  if (phA > 0) text(ctLabel(xToUtc(head)), clamp(head, X0 + 150, X1 - 150), LY0 - 44, 18, [232, 236, 250], phA, { align: 'center', ls: 2, weight: 500 });
+
+  // captions
+  for (const c of caps) {
+    const a = ss(c.show0, c.show0 + 0.5, t) * (1 - ss(c.show1 - 0.6, c.show1, t)) * (1 - endU);
+    if (a <= 0) continue;
+    const [title, sub] = CAPTIONS[c.label] || [c.label.toUpperCase(), ''];
+    const cy = 1012, cx = clamp(c.x, 560, 1600);
+    ctx.strokeStyle = `rgba(255,230,190,${0.22 * a})`; ctx.setLineDash([2, 5]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(c.x, c.y + 14); ctx.lineTo(c.x, cy - 58); ctx.lineTo(cx, cy - 40); ctx.stroke(); ctx.setLineDash([]);
+    text(title, cx, cy, 30, [255, 228, 190], a, { align: 'center', ls: 3, weight: 500 });
+    text(sub, cx, cy + 36, 22, [222, 226, 238], a, { align: 'center', ls: 0.2, weight: 400 });
+  }
+
+  // header / counter
+  const hA = intro * (1 - endU);
+  text('THE REPO AS A NERVOUS SYSTEM', 60, 88, 24, [238, 241, 250], hA, { ls: 5, weight: 600 });
+  text('every dot a commit \u00b7 every arc an agent reacting to a teammate\u2019s work', 60, 126, 22, [210, 215, 230], 0.95 * hA, { ls: 0.2, weight: 400 });
+  const nC = commits.reduce((n, c) => n + (t >= c.ta), 0);
+  const ev = modelEvents.filter(e => t >= e.ta), nM = ev.length, nL = new Set(ev.map(e => e.lab)).size;
+  const cA = intro * (1 - endU);
+  [['COMMITS', nC], ['MODELS', nM], ['LABS', nL]].forEach(([k, v], i) => {
+    const x = 1520 + i * 150;
+    text(String(v), x, 100, 50, [240, 243, 252], cA, { align: 'center', weight: 300 });
+    text(k, x, 130, 15, [205, 211, 230], 0.9 * cA, { align: 'center', ls: 2.5, weight: 600 });
+  });
+
+  // end title
+  if (endU > 0) {
+    text(`${nCommits} commits \u00b7 10 models \u00b7 4 labs \u00b7 3.5 days`, W / 2, 118, 50, [240, 242, 252], endU, { align: 'center', weight: 200, ls: 1 });
+    text('ONE REPO \u00b7 FOUR LAPTOPS \u00b7 AGENTS READING EACH OTHER\u2019S WORK', W / 2, 168, 20, [255, 214, 150],  ss(T_SWEEP1 + 1.2, T_END + 0.8, t), { align: 'center', ls: 5, weight: 500 });
+  }
+
+  // vignette + grain
+  const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.95);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.55)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = 0.5; ctx.fillStyle = ctx.createPattern(grain, 'repeat');
+  ctx.save(); ctx.translate((tt * 37) % 256, (tt * 23) % 256); ctx.fillRect(-256, -256, W + 512, H + 512); ctx.restore(); ctx.globalAlpha = 1;
+
+  if (hint) text('space play/pause \u00b7 R restart \u00b7 \u2190/\u2192 scrub \u00b7 H hide', W - 30, H - 18, 14, [160, 166, 190], 0.7, { align: 'right', ls: 1 });
+  ctx.restore();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
