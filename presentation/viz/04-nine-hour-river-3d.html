@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The 9-hour clock (WebGL)</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  #stage{position:absolute;left:50%;top:50%}
+  #stage canvas{position:absolute;left:0;top:0}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="ui"></canvas></div>
+<script src="vendor/three-bundle.js"></script>
+<script src="data.js"></script>
+<script>
+(() => {
+const THREE = window.THREE;
+const W = 1920, H = 1080;
+const FONT = 'Inter, "Segoe UI", system-ui, sans-serif';
+const X0 = 330, XW = 1600;
+const hx = h => X0 + (XW - X0) * h / 9;
+const T_START = 4, T_WALL = 16, T_END = 27;
+const clockH = T => Math.max(0, (T - T_START) / (T_WALL - T_START) * 9);
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+
+// ---------- data (same rows, groups and wording as the 2D version) ----------
+const NAMES = {
+  'lco-fa-sk0': 'Dec 14 · sinkhorn 0', 'lco-fa-sk60': 'Dec 14 · sinkhorn 0.6',
+  'lco-fa-margin30': 'margin30', 'lco-fm-sk60': 'margin30 · sinkhorn 0.6',
+  'lco-fm-sk100': 'margin30 · sinkhorn 1.0', 'lco-fm-sk0': 'margin30 · sinkhorn 0',
+  'lco-744-edge copy 1': 'edge guard · copy 1', 'lco-744-edge copy 2': 'edge guard · copy 2',
+  '744nokimi copy1': 'no-Kimi · copy 1', '744nokimi copy2': 'no-Kimi · copy 2',
+  'runtime probe 1': 'runtime probe · copy 1', 'runtime-probe2': 'runtime probe · copy 2',
+  'lco-sm-744-r60': 'r60', 'lco-sm-744-r60-nokimi': 'r60 · no-Kimi',
+  'lco-ak-744-clmgate-r60-nokimi': 'r60 · no-Kimi · GPT gate',
+  'lco-sm-744-r60-nokimi-hz0': 'r60 · no-Kimi · house-zero off',
+  'lco-sm-744-r60-nokimi copy 2 (runtime draw)': 'r60 · no-Kimi · copy 2',
+};
+const ORDER = Object.keys(NAMES);
+const subs = DATA.submissions.slice().sort((a, b) => ORDER.indexOf(a.desc) - ORDER.indexOf(b.desc));
+const LANE_TOP = 200, LANE_GAP = 41, GROUP_GAP = 46;
+const runs = subs.map((s, i) => {
+  const g = s.desc.startsWith('lco-fa') || s.desc.startsWith('lco-fm') ? 0 : 1;
+  const timeout = s.timeout || s.hours == null && !s.score || s.hours > 9;
+  const approx = !timeout && s.hours == null;
+  const end = timeout ? 9 : (s.hours ?? 7.4);
+  return { ...s, i, g, timeout, approx, end, name: NAMES[s.desc] || s.desc,
+    y: LANE_TOP + i * LANE_GAP + g * GROUP_GAP };
+});
+let tIdx = 0;
+runs.forEach(r => { r.tEvent = r.timeout ? T_WALL + 0.07 * tIdx++ : T_START + r.end / 9 * (T_WALL - T_START); });
+const nTimeout744 = runs.filter(r => r.g === 1 && r.timeout).length;
+const r60 = runs.filter(r => r.reserve === 60), r60ok = r60.filter(r => !r.timeout).length;
+const best = Math.max(...r60.map(r => +r.score || 0)).toFixed(3);
+const yTop = LANE_TOP - 40, yBot = runs[runs.length - 1].y + 40;
+
+// ---------- stage / renderer ----------
+const stage = document.getElementById('stage');
+const ui = document.getElementById('ui'), g = ui.getContext('2d');
+const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+renderer.setClearColor(0x06070b, 1);
+renderer.toneMapping = THREE.NoToneMapping;
+stage.insertBefore(renderer.domElement, ui);
+const scene = new THREE.Scene();
+const FOV = 32, DIST = (H / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+const camera = new THREE.PerspectiveCamera(FOV, W / H, 10, 20000);
+const CENTER = new THREE.Vector3(W / 2, H / 2, 0);
+const CAM0 = new THREE.Vector3(W / 2 - 170, H / 2 - 320, DIST * 1.12);
+const CAM1 = new THREE.Vector3(W / 2, H / 2, DIST);
+const CAM2 = new THREE.Vector3(W / 2 + 34, H / 2 + 20, DIST * 0.972);
+
+// ---------- shared GLSL ----------
+const NOISE = `
+vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
+vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float snoise(vec3 v){
+  const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);
+  vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
+  vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);
+  vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
+  i=mod289(i);
+  vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+  float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;
+  vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
+  vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);
+  vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+  vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));
+  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+  p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+  vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
+  return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+}`;
+const col = hex => { const c = new THREE.Color(hex); return new THREE.Vector3(c.r, c.g, c.b); };
+
+// ---------- background grid ----------
+{
+  const pts = [], cols = [];
+  const push = (x1, y1, x2, y2, a) => { pts.push(x1, H - y1, -2, x2, H - y2, -2); cols.push(a, a, a, a, a, a); };
+  for (let h = 0; h <= 9; h++) push(hx(h), yTop, hx(h), yBot, h % 3 ? 0.018 : 0.04);
+  runs.forEach(r => push(X0, r.y, XW, r.y, 0.022));
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  scene.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })));
+}
+
+// ---------- the wall ----------
+const wallU = { uT: { value: 0 }, uTop: { value: yBot }, uFlash: { value: 0 }, uBot: { value: yBot }, uH: { value: H } };
+{
+  const w = 520, top = yTop - 90, bot = yBot + 30;
+  const geo = new THREE.PlaneGeometry(w, bot - top, 1, 1);
+  const mesh = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+    uniforms: wallU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `varying vec2 vP; void main(){ vec4 wp = modelMatrix*vec4(position,1.); vP = wp.xy; gl_Position = projectionMatrix*viewMatrix*wp; }`,
+    fragmentShader: NOISE + `
+      uniform float uT, uTop, uFlash, uBot, uH; varying vec2 vP;
+      void main(){
+        float ys = uH - vP.y;                       // screen y
+        float dx = (vP.x - ${XW.toFixed(1)});
+        float sh = snoise(vec3(ys*0.012, dx*0.004, uT*1.3))*7. + snoise(vec3(ys*0.04, 3.1, uT*3.1))*2.5;
+        float d = dx + sh;
+        float streak = 0.75 + 0.35*snoise(vec3(d*0.02, ys*0.006 - uT*1.6, uT*0.4));
+        float core = exp(-d*d/(2.*2.2*2.2));
+        float inner = exp(-d*d/(2.*14.*14.));
+        float halo = exp(-d*d/(2.*70.*70.));
+        float haze = exp(-d*d/(2.*190.*190.));
+        float pulse = 0.82 + 0.18*sin(uT*2.4) + uFlash*1.1;
+        float mask = smoothstep(uTop - 2., uTop + 60., ys) * (1. - smoothstep(uBot - 10., uBot + 30., ys));
+        vec3 hot = vec3(1.0, 0.62, 0.45), red = vec3(1.0, 0.11, 0.05);
+        vec3 c = hot*core*1.6 + mix(red, hot, 0.25)*inner*0.75*streak + red*halo*0.20*streak + red*haze*0.03;
+        // a rising cap of embers at the top edge
+        float cap = exp(-pow((ys - uTop)/18., 2.)) * inner * 0.8;
+        gl_FragColor = vec4((c + hot*cap) * pulse * mask, 1.);
+      }`,
+  }));
+  mesh.position.set(XW, H - (top + bot) / 2, 0);
+  scene.add(mesh);
+}
+
+// ---------- GPU particle river ----------
+const PER = 6200, NP = runs.length * PER;
+const pU = {
+  uT: { value: 0 }, uPix: { value: 1 }, uDist: { value: DIST }, uH: { value: H }, uGain: { value: 0.32 },
+  uNeutral: { value: col('#d4dcf0') }, uGold: { value: col('#ffd47a') }, uGreen: { value: col('#3ee6b0') },
+  uRed: { value: col('#ff3b3b') }, uHot: { value: col('#fff0dc') }, uOrange: { value: col('#ff7a30') },
+};
+{
+  let a = 20261217; const rnd = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const row = new Float32Array(NP * 4), row2 = new Float32Array(NP * 4), r1 = new Float32Array(NP * 4), r2 = new Float32Array(NP * 4);
+  const pos = new Float32Array(NP * 3);
+  let k = 0;
+  runs.forEach((r, ri) => {
+    for (let j = 0; j < PER; j++, k++) {
+      row.set([r.y, r.end, r.timeout ? 1 : 0, r.tEvent], k * 4);
+      row2.set([r.reserve ?? 0, r.g, ri, 0], k * 4);
+      r1.set([rnd(), rnd(), rnd(), rnd()], k * 4);
+      r2.set([rnd(), rnd(), rnd(), rnd()], k * 4);
+    }
+  });
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('aRow', new THREE.BufferAttribute(row, 4));
+  geo.setAttribute('aRow2', new THREE.BufferAttribute(row2, 4));
+  geo.setAttribute('aRnd', new THREE.BufferAttribute(r1, 4));
+  geo.setAttribute('aRnd2', new THREE.BufferAttribute(r2, 4));
+  geo.boundingSphere = new THREE.Sphere(CENTER, 5000);
+  const mat = new THREE.ShaderMaterial({
+    uniforms: pU, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
+    vertexShader: NOISE + `
+      attribute vec4 aRow, aRow2, aRnd, aRnd2;
+      uniform float uT, uPix, uDist, uH;
+      uniform vec3 uNeutral, uGold, uGreen, uRed, uHot, uOrange;
+      varying vec3 vC; varying float vA; varying float vSoft;
+      const float X0 = ${X0.toFixed(1)}, XW = ${XW.toFixed(1)}, TS = ${T_START.toFixed(1)}, TW = ${T_WALL.toFixed(1)};
+      float hx(float h){ return X0 + (XW - X0)*h/9.; }
+      float clockH(float T){ return max(0., (T - TS)/(TW - TS)*9.); }
+      // stream position (screen coords) at time T; vis = 0 if not yet reached
+      vec3 stream(float T, out float vis){
+        float rowY = aRow.x, endH = aRow.y;
+        float fx = hx(min(clockH(T), endH));
+        float Lmax = hx(endH) - X0 + 30.;
+        float v = 230. + aRnd2.y*260.;
+        float x = X0 + mod(aRnd.x*Lmax + T*v, Lmax);
+        vis = step(TS, T);
+        if (x > fx) { if (aRnd2.x < 0.10) x = fx - aRnd2.w*aRnd2.w*22.; else vis = 0.; }
+        float head = smoothstep(fx - 300., fx, x);
+        float n1 = snoise(vec3(x*0.0042, aRow2.z*1.73, T*0.55));
+        float n2 = snoise(vec3(x*0.016, aRnd.x*37., T*1.35));
+        float y = rowY + n1*6.5 + n2*(2.5 + 4.5*head) + (aRnd2.z - 0.5)*(3. + 4.*head);
+        float z = (aRnd2.w - 0.5)*36. + n2*10.*head;
+        return vec3(x, y, z);
+      }
+      void main(){
+        float T = uT, timeout = aRow.z, tE = aRow.w, endX = hx(aRow.y);
+        float cls = aRnd.z;
+        float big = step(0.86, cls) * (1. - step(0.975, cls));
+        float spark = step(0.975, cls);
+        float size = mix(1.9 + aRnd2.w*2.4, 12. + aRnd2.w*16., big);
+        size = mix(size, 4.5 + aRnd2.w*3., spark);
+        float alpha = mix(0.20 + 0.38*aRnd2.z, 0.045 + 0.04*aRnd2.z, big);
+        alpha = mix(alpha, 0.85, spark);
+        vSoft = big;
+        float vis; vec3 p = stream(T, vis);
+        vec3 c = uNeutral;
+        float dt = T - tE;
+        if (timeout < 0.5) {
+          if (dt > 0.) {
+            // a share of particles swirls into a pool at the landing hour
+            if (aRnd.w < 0.24) {
+              float k = smoothstep(0., 0.9, dt - aRnd2.x*0.7);
+              float rr = 4. + aRnd2.z*aRnd2.z*30.;
+              float ang = aRnd.x*6.2832 + T*(0.7 + 2.2/(1. + rr*0.15)) * (aRnd.y > 0.5 ? 1. : -1.);
+              vec3 o = vec3(endX + cos(ang)*rr*1.7, aRow.x + sin(ang)*rr*0.46, sin(ang)*rr*1.4);
+              p = mix(p, o, k); vis = max(vis, k);
+              alpha *= 1. + 0.35*k;
+            }
+            float delay = clamp((endX - p.x)/max(endX - X0, 1.), 0., 1.)*1.1;
+            float wk = smoothstep(delay, delay + 0.45, dt);
+            c = mix(uNeutral, mix(uGold, uGreen, aRnd.y*0.85), wk);
+            size *= 1. + 0.5*wk*spark;
+          }
+        } else if (dt > 0.) {
+          float vs; vec3 s = stream(tE, vs);
+          bool exp_ = vs > 0.5 && s.x > XW - 420. && aRnd2.x < 0.5;
+          if (exp_) {
+            // ballistic burst off the wall with drag and gravity (screen y grows downward)
+            float spd = 120. + aRnd2.y*aRnd2.y*720.;
+            float ang = 3.14159 + (aRnd2.w - 0.5)*2.9;
+            float vx = cos(ang)*spd, vy = -sin(ang)*spd - 90.*aRnd.y;
+            float kd = 1.7, gr = 520., e = (1. - exp(-kd*dt))/kd;
+            p.x = s.x + vx*e;
+            p.y = s.y + (vy - gr/kd)*e + gr*dt/kd;
+            p.z = s.z + (aRnd.y - 0.5)*spd*e*0.8;
+            float life = 0.6 + aRnd2.z*1.6;
+            float u = clamp(dt/life, 0., 1.);
+            c = u < 0.25 ? mix(uHot, uOrange, u/0.25) : mix(uOrange, uRed, (u - 0.25)/0.75);
+            alpha = (spark > 0.5 ? 0.8 : 0.3 + 0.3*aRnd2.z) * (1. - u) * vs;
+            size = mix(2.2 + aRnd2.w*2.6, 3.5, spark) * (1. + 1.5*(1. - u));
+            vSoft = 0.;
+            if (big > 0.5 && aRnd.y < 0.035) { size = 70. + 140.*aRnd2.w; alpha = 0.16*exp(-dt*3.5)*vs; c = mix(uHot, uOrange, 0.4); vSoft = 1.; }
+            vis = 1.;
+          } else {
+            // the stream stalls, then a red wave runs back from the wall and leaves embers
+            float tau = 0.22;
+            p.x = min(s.x + (230. + aRnd2.y*260.)*tau*(1. - exp(-dt/tau)), XW - 3.);
+            float delay = clamp((XW - p.x)/(XW - X0), 0., 1.)*0.95;
+            float rk = smoothstep(delay, delay + 0.35, dt);
+            float ed = max(dt - delay, 0.);
+            float keep = step(aRnd.w, 0.55);
+            float flick = 0.6 + 0.4*snoise(vec3(aRnd.x*90., aRnd.y*40., T*2.2));
+            p.y = s.y - rk*(1. - exp(-ed*0.6))*(3. + 9.*aRnd2.y) + rk*snoise(vec3(p.x*0.01, aRnd.x*9., T*0.4))*3.;
+            p.z = s.z;
+            c = mix(uNeutral, mix(uOrange, uRed, smoothstep(0., 1.2, ed)), rk);
+            float fade = mix(1., keep*(0.5 + 0.5*exp(-ed*0.9))*flick, rk);
+            alpha *= fade * mix(1., 1.5, rk);
+            vis = vs;
+          }
+        }
+        // story dimming (same beats as the 2D version)
+        float wA = smoothstep(16.6, 17.2, T)*(1. - smoothstep(21.2, 21.8, T));
+        float wB = smoothstep(21.6, 22.4, T);
+        float d1 = timeout > 0.5 ? 1. : 0.42;
+        float d2 = aRow2.x > 59. ? 1.18 : (timeout > 0.5 ? 0.62 : 0.30);
+        alpha *= mix(mix(1., d1, wA), d2, wB) * vis;
+        vC = c; vA = alpha;
+        vec3 world = vec3(p.x, uH - p.y, p.z);
+        vec4 mv = modelViewMatrix*vec4(world, 1.);
+        gl_Position = projectionMatrix*mv;
+        gl_PointSize = vis < 0.01 ? 0. : size*uPix*(uDist / -mv.z);
+      }`,
+    fragmentShader: `
+      uniform float uGain; varying vec3 vC; varying float vA; varying float vSoft;
+      void main(){
+        float d = length(gl_PointCoord - 0.5)*2.;
+        if (d > 1.) discard;
+        float a = vSoft > 0.5 ? exp(-d*d*3.5) : exp(-d*d*7.) + 0.5*smoothstep(0.45, 0., d);
+        gl_FragColor = vec4(vC*vA*a*uGain, 1.);
+      }`,
+  });
+  const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; scene.add(pts);
+}
+
+// ---------- post: heat shimmer, bloom, output, vignette ----------
+let composer, bloom, shimmer, finish;
+function buildComposer(w, h) {
+  composer = new THREE.EffectComposer(renderer);
+  composer.addPass(new THREE.RenderPass(scene, camera));
+  shimmer = new THREE.ShaderPass({
+    uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uWX: { value: 0.83 }, uTop: { value: 0.15 }, uBot: { value: 0.85 }, uAmt: { value: 0 } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `
+      uniform sampler2D tDiffuse; uniform float uT, uWX, uTop, uBot, uAmt; varying vec2 vUv;
+      void main(){
+        float band = exp(-pow((vUv.x - uWX)/0.05, 2.)) * smoothstep(uBot - 0.02, uBot + 0.04, vUv.y) * (1. - smoothstep(uTop - 0.04, uTop + 0.02, vUv.y));
+        vec2 o = vec2(sin(vUv.y*170. + uT*7.3) + 0.6*sin(vUv.y*83. - uT*4.1 + vUv.x*60.), 0.6*sin(vUv.x*120. + uT*5.))*0.0016*band*uAmt;
+        gl_FragColor = texture2D(tDiffuse, vUv + o);
+      }`,
+  });
+  composer.addPass(shimmer);
+  bloom = new THREE.UnrealBloomPass(new THREE.Vector2(w, h), 0.7, 0.45, 0.16);
+  composer.addPass(bloom);
+  composer.addPass(new THREE.OutputPass());
+  finish = new THREE.ShaderPass({
+    uniforms: { tDiffuse: { value: null }, uT: { value: 0 } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `
+      uniform sampler2D tDiffuse; uniform float uT; varying vec2 vUv;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)))*43758.5453); }
+      void main(){
+        vec3 c = texture2D(tDiffuse, vUv).rgb;
+        vec2 q = vUv - 0.5; q.x *= 1.6;
+        c *= mix(1., 0.32, smoothstep(0.35, 0.95, length(q)));
+        c += (h(vUv*1000. + fract(uT)*7.) - 0.5)*0.022;
+        gl_FragColor = vec4(c, 1.);
+      }`,
+  });
+  composer.addPass(finish);
+}
+
+let S = 1, DPR = 1;
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  S = Math.min(innerWidth / W, innerHeight / H);
+  const w = Math.round(W * S), h = Math.round(H * S);
+  stage.style.width = w + 'px'; stage.style.height = h + 'px';
+  stage.style.marginLeft = -w / 2 + 'px'; stage.style.marginTop = -h / 2 + 'px';
+  renderer.setPixelRatio(DPR); renderer.setSize(w, h);
+  ui.width = w * DPR; ui.height = h * DPR; ui.style.width = w + 'px'; ui.style.height = h + 'px';
+  g.setTransform(S * DPR, 0, 0, S * DPR, 0, 0);
+  buildComposer(w, h);
+  pU.uPix.value = S * DPR;
+}
+
+// ---------- overlay text ----------
+const v3 = new THREE.Vector3();
+function proj(x, y) { v3.set(x, H - y, 0).project(camera); return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H]; }
+function txt(s, x, y, size, color, a, opts = {}) {
+  if (a <= 0.004) return;
+  g.font = `${opts.w || 400} ${size}px ${FONT}`; g.textAlign = opts.align || 'left';
+  if ('letterSpacing' in g) g.letterSpacing = (opts.ls || 0) + 'px';
+  g.globalAlpha = a; g.lineJoin = 'round';
+  g.shadowColor = 'rgba(0,0,0,0.9)'; g.shadowBlur = Math.max(6, size * 0.3);
+  g.strokeStyle = 'rgba(5,6,10,0.55)'; g.lineWidth = 3; g.strokeText(s, x, y);
+  g.fillStyle = color; g.fillText(s, x, y); g.shadowBlur = 0;
+  g.globalAlpha = 1; if ('letterSpacing' in g) g.letterSpacing = '0px';
+}
+const CAPS = [
+  { a: 0.6, b: 4.4, big: 'The 9-hour clock', small: 'Every scored run, Dec 14–16. Kaggle kills anything that passes 9 hours.' },
+  { a: 5, b: 11.6, big: 'Same code. Different machine.' },
+  { a: 12.3, b: 16.2, big: '~1 hour of spread' },
+  { a: 16.6, b: 21.2, big: `Reserve 15–20 min on the 0.744 stack: 0 of ${nTimeout744} finished`, col: '#ff7a66' },
+  { a: 21.6, b: 1e9, big: `Reserve 60 min: ${r60ok} of ${r60.length} finished`, small: `Best: ${best}, tied for first`, col: '#ffe29a' },
+];
+const mixHex = (a, b, t) => { const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = p(a), B = p(b);
+  return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
+let hideHint = false;
+function drawUi(T) {
+  g.clearRect(0, 0, W, H);
+  const h = clockH(T);
+  const wA = ease((T - 16.6) / 0.6) * (1 - ease((T - 21.2) / 0.6)), wB = ease((T - 21.6) / 0.8);
+  // hour labels
+  for (let k = 0; k < 9; k++) { const [x, y] = proj(hx(k), yBot + 30); txt(k + ' h', x, y, 18, '#b9c0d6', 0.95, { align: 'center', w: 500 }); }
+  // group headers
+  const hdr = (s, r) => { const [x, y] = proj(X0, r.y - 26); txt(s, x - 270, y, 17, '#c5cbe0', 1, { w: 600, ls: 3 }); };
+  hdr('PUBLIC 0.738 STACK', runs.find(r => r.g === 0));
+  hdr('PUBLIC 0.744 STACK + EDGE GUARD', runs.find(r => r.g === 1));
+  // reserve column header
+  { const [x, y] = proj(XW + 210, yTop - 4); txt('RESERVE', x, y, 15, '#c5cbe0', 0.95, { w: 600, ls: 3, align: 'center' }); }
+  runs.forEach(r => {
+    const fin = T > r.tEvent + (r.timeout ? 0.35 : 0.5);
+    const dim = (1 - wA * (r.timeout ? 0 : 0.5)) * (1 - wB * (r.reserve === 60 ? 0 : r.timeout ? 0.3 : 0.5));
+    const [lx, ly] = proj(X0, r.y);
+    txt(r.name, lx - 28, ly + 6, 19, '#dfe3ee', dim, { align: 'right' });
+    const outc = !fin ? '#d4dcf0' : r.timeout ? '#ff5a4a' : mixHex('#ffd47a', '#3ee6b0', 0.4);
+    g.globalAlpha = dim; g.fillStyle = outc; g.beginPath(); g.arc(lx - 14, ly, 3.5, 0, 7); g.fill(); g.globalAlpha = 1;
+    const [rx, ry] = proj(XW + 210, r.y);
+    txt(r.reserve === 0 ? 'none' : r.reserve + ' min', rx, ry + 6, 17, '#cfd5e4', 0.9 * dim, { align: 'center' });
+    if (!r.timeout) {
+      const k = ease((T - r.tEvent - 0.3) / 0.6) * dim; if (k <= 0) return;
+      const [x, y] = proj(hx(r.end) + 52, r.y);
+      const lab = (r.approx ? '≤ ' : '') + r.score;
+      const top = r.score === best && r.reserve === 60;
+      txt(lab, x, y + 7, 23, top ? '#fff0b8' : mixHex('#ffd47a', '#3ee6b0', 0.35), k, { w: top ? 700 : 500 });
+      g.font = `${top ? 700 : 500} 23px ${FONT}`; const wd = g.measureText(lab).width;
+      txt((r.approx ? '≤ 7.4' : r.end.toFixed(2)) + ' h', x + wd + 10, y + 6, 17, '#d0d6e4', k);
+    } else {
+      const k = ease((T - r.tEvent - 0.4) / 0.6) * dim; if (k <= 0) return;
+      const [x, y] = proj(XW + 30, r.y);
+      txt('timed out', x, y + 6, 19, '#ff8a76', k, { w: 600 });
+    }
+  });
+  // clock head
+  if (T > T_START && h < 9.05) {
+    const [x, y] = proj(hx(Math.min(h, 9)), yTop - 14);
+    const [, y2] = proj(hx(Math.min(h, 9)), yBot);
+    g.strokeStyle = 'rgba(220,226,255,0.28)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y + 10); g.lineTo(x, y2); g.stroke();
+    txt(Math.min(h, 9).toFixed(1) + ' h', x, y, 21, '#eef1fa', 1, { align: 'center', w: 500 });
+  }
+  // wall label
+  const rise = ease((T - 0.8) / 2.2), wallTop = yBot - (yBot - yTop) * rise;
+  if (rise > 0.6) { const [x, y] = proj(XW, wallTop - 22); txt('9 H LIMIT', x, y, 19, '#ffa08a', ease((rise - 0.6) / 0.4), { align: 'center', w: 700, ls: 4 }); }
+  // spread brackets
+  const bk = ease((T - 12.3) / 0.6) * (1 - ease((T - 16.2) / 0.6));
+  if (bk > 0) {
+    const bracket = (list, s) => {
+      const yb = Math.max(...list.map(r => r.y)) + 24;
+      const [a, y] = proj(Math.min(...list.map(r => hx(r.end))), yb), [b] = proj(Math.max(...list.map(r => hx(r.end))), yb);
+      g.globalAlpha = bk; g.strokeStyle = '#eef1ff'; g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(a, y - 7); g.lineTo(a, y); g.lineTo(b, y); g.lineTo(b, y - 7); g.stroke(); g.globalAlpha = 1;
+      txt(s, (a + b) / 2, y + 26, 21, '#f2f4ff', bk, { align: 'center', w: 500 });
+    };
+    const trio = runs.filter(r => r.desc.startsWith('lco-fm'));
+    const nk = runs.filter(r => r.desc === 'lco-sm-744-r60-nokimi' || r.desc.startsWith('lco-sm-744-r60-nokimi copy'));
+    const mins = l => Math.round((Math.max(...l.map(r => r.end)) - Math.min(...l.map(r => r.end))) * 60);
+    bracket(trio, `near-identical code · ${mins(trio)} min apart`);
+    bracket(nk, `same version, two draws · ${mins(nk)} min apart`);
+  }
+  // captions
+  CAPS.forEach(c => {
+    const k = ease((T - c.a) / 0.7) * (1 - ease((T - c.b) / 0.6)); if (k <= 0) return;
+    txt(c.big, W / 2, 96, 54, c.col || '#f2f4fb', k, { align: 'center', w: 300 });
+    if (c.small) txt(c.small, W / 2, 140, 25, '#dde1ec', k, { align: 'center' });
+  });
+  txt('runtime = submit to score, incl. queue · margin30 ≤ 7.4 h (ledger bound) · Dec 14–16 scored runs', W - 60, H - 34, 17, '#b8bfd2', 0.9, { align: 'right' });
+  if (!hideHint) txt('space play/pause · R restart · ← → scrub · H hide', 24, H - 34, 15, '#a3aac0', 0.85);
+  return { wallTop };
+}
+
+// ---------- loop ----------
+const QS = new URLSearchParams(location.search);
+let T = +(QS.get('t') || 0), playing = !QS.has('still'), last = performance.now();
+function render() {
+  // camera: tilted intro settles to frontal, slow push-in at the end
+  const k1 = ease(T / 5.5), k2 = ease((T - 21.6) / 9);
+  camera.position.copy(CAM0).lerp(CAM1, k1).lerp(CAM2, k2);
+  camera.up.set(0, 1, 0); camera.lookAt(CENTER.x + (CAM2.x - CENTER.x) * 0.5 * k2, CENTER.y + 10 * k2, 0);
+  camera.updateMatrixWorld();
+  pU.uT.value = T; wallU.uT.value = T;
+  let flash = 0; runs.forEach(r => { if (r.timeout && T >= r.tEvent) flash = Math.max(flash, Math.exp(-(T - r.tEvent) * 3)); });
+  wallU.uFlash.value = flash;
+  const rise = ease((T - 0.8) / 2.2); wallU.uTop.value = yBot - (yBot - yTop) * rise;
+  shimmer.uniforms.uT.value = T; finish.uniforms.uT.value = T;
+  const [wx] = proj(XW, 0), [, wt] = proj(XW, yTop), [, wb] = proj(XW, yBot);
+  shimmer.uniforms.uWX.value = wx / W; shimmer.uniforms.uTop.value = 1 - wb / H; shimmer.uniforms.uBot.value = 1 - wt / H;
+  shimmer.uniforms.uAmt.value = rise * (1 + flash * 3);
+  bloom.strength = 0.7 + flash * 0.5;
+  composer.render();
+  drawUi(T);
+}
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (playing) T += dt;
+  render();
+  requestAnimationFrame(frame);
+}
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { playing = !playing; e.preventDefault(); }
+  else if (e.key === 'r' || e.key === 'R') T = 0;
+  else if (e.key === 'ArrowRight') T += 2;
+  else if (e.key === 'ArrowLeft') T = Math.max(0, T - 2);
+  else if (e.key === 'h' || e.key === 'H') hideHint = !hideHint;
+});
+addEventListener('resize', resize);
+resize();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
