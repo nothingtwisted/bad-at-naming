@@ -1,0 +1,25 @@
+{
+ "59980813": {
+  "desc": "744nokimi copy2",
+  "submitted": "2026-12-16T20:12:52.053000+00:00",
+  "last_pending": "2026-12-17T02:25:03.688710+00:00"
+ },
+ "59980802": {
+  "desc": "runtime-probe2",
+  "submitted": "2026-12-16T20:12:24.847000+00:00",
+  "last_pending": "2026-12-17T02:25:03.688710+00:00"
+ },
+ "59977053": {
+  "desc": "runtime probe 1",
+  "submitted": "2026-12-16T17:52:32.047000+00:00",
+  "last_pending": "2026-12-17T02:25:03.688710+00:00"
+ },
+ "59973553": {
+  "desc": "744nokimi copy1",
+  "submitted": "2026-12-16T16:02:48.537000+00:00",
+  "last_pending": "2026-12-17T00:59:30.553723+00:00",
+  "landed": "2026-12-17T02:25:03.688710+00:00",
+  "score": "",
+  "error": "Your submission notebook exceeded the allowed runtime. Review the competition's Code Requirements page for the time limits. Note that the hidden dataset can be larger/smaller/different than the public dataset."
+ }
+}
