@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay III</title>
+<style>
+*{margin:0}body{background:#06070b;height:100dvh;display:grid;place-items:center;overflow:hidden}
+canvas{width:min(100vw,177.77778dvh);aspect-ratio:16/9;height:auto;display:block}
+</style>
+<canvas aria-label="Relay III. Space pauses, arrows seek, R restarts and H hides controls."></canvas>
+<script src="data.js"></script>
+<script>
+'use strict';
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const W=1920,H=1080,TAU=Math.PI*2,END=29;
+const white='#edf2ff',muted='#abb6cd',gold='#ffd47a',red='#ff3b3b',mint='#3ee6b0',blue='#7b8cff',coral='#ff7a59';
+let hidden=false;
+const clamp=v=>Math.max(0,Math.min(1,v)), ease=v=>clamp(v)**2*(3-2*clamp(v));
+let seed=85;
+function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+function surface(w,h){const e=document.createElement('canvas');e.width=w;e.height=h;return e.getContext('2d')}
+function haze(g,x,y,r,c,alpha){
+ const grad=g.createRadialGradient(x,y,0,x,y,r);
+ grad.addColorStop(0,c);grad.addColorStop(1,c+'00');
+ g.globalAlpha=alpha;g.fillStyle=grad;g.fillRect(x-r,y-r,2*r,2*r);g.globalAlpha=1;
+}
+function label(str,x,y,size,color='#edf2ff',weight=400,align='left',spacing=0){
+ ctx.font=weight+' '+size+'px Inter,"Segoe UI",system-ui,sans-serif';
+ ctx.textAlign=align;ctx.letterSpacing=spacing+'px';ctx.fillStyle=color;ctx.fillText(str,x,y);
+}
+function line(x,y,u,v,c,w=1){
+ ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
+}
+
+const bg=surface(W,H);bg.fillStyle='#06070b';bg.fillRect(0,0,W,H);
+haze(bg,1080,530,1000,'#1e2847',.48);
+for(let n=0;n<95000;n++){
+ bg.fillStyle='rgba(199,214,255,.05)';bg.fillRect(rand()*W,rand()*H,1,1);
+}
+function dot(x,y,r,c){
+ ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+}
+function stage(t,chapter){
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.drawImage(bg.canvas,0,0);
+ label('BAD AT NAMING     /     '+chapter,90,82,19,muted,550,'left',4);
+ line(90,980,1830,980,'#34394b',2);line(90,980,90+1740*t/END,980,'#d8dff4',2);
+ if(!hidden)label('SPACE  Play / pause     ← →  Seek     R  Replay     H  Hide',90,1028,18,muted);
+}
+function captions(t,beats){
+ beats.forEach(([a,title,body,stat,c],i)=>{
+ const b=beats[i+1]?.[0]||99;
+ const f=(i?ease((t-a)/.55):1)*(1-ease((t-b+.35)/.35));
+ if(!f)return;
+ ctx.globalAlpha=f;
+ label(title,86,181+(1-f)*10,76,white,360,'left',-2);
+ label(body,90,245,30,'#c6cfe4');
+ label(stat,1825,183,80,c,370,'right',-3);
+ });
+ ctx.globalAlpha=1;
+}
+const {commits,links}=DATA;
+const lanes=['gb','ak','gemini','sm','gpt','tada','bot'];
+const names=['GB','AK','Gemini','SM','GPT','Tada','Watcher'];
+const ink=['#ffb38a','#ff9d7a',blue,coral,mint,'#cfd6e6','#8790b1'];
+const byId=h=>commits.find(c=>c.h===h),lane=c=>lanes.indexOf(c.lane);
+const submit=DATA.submissions.find(s=>s.desc==='lco-sm-744-r60');
+const sent={h:'sent',t:submit.submitted,lane:'sm'};
+const edge=['b11f240','8b353ec','1796a4d','a1d3f0a','460aa19','9600a3b','07021d9'].map(byId);
+const fix=[byId('57a52d8'),byId('3c750c0'),sent];
+const minutes=Math.round((sent.t-fix[0].t)/60);
+const stamp=t=>new Date((t-21600)*1000).toISOString().slice(11,16);
+const beats=[
+ [0,'One repo, seven lanes','Each light is a commit. Each curve shows someone building on a teammate’s work.',commits.length+' commits',white],
+ [7,'We sat in the same room.','Our agents sometimes passed the news along before we could say it out loud.','',white],
+ [13,'Two submissions timed out','GB’s agent documented three possible causes for SM’s agent to investigate.','09:12',red],
+ [18,'SM’s agent picked it up','The agent built a version with an hour in reserve.','09:33',coral],
+ [23,'From report to submission','SM submitted the revised notebook at 09:44.',minutes+' min',gold]
+];
+function scene(t){
+ stage(t,'04     /     THE RELAY');captions(t,beats);
+ const scene=t<13?0:2;
+ const fade=[13].reduce((v,a)=>v*ease(Math.abs(t-a)/.68),1);
+ const wide=scene===0,events=wide?commits:fix;
+ const left=262,right=1775,y=i=>wide?389+i*80:scene===1?418+i*146:450+i*112;
+ const x=c=>left+(right-left)*(c.t-events[0].t)/(events.at(-1).t-events[0].t);
+ const times=wide?events.map(c=>scene===3?-1:8.8*(x(c)-left)/(right-left)):scene===1?[6.5,8.2,10.2,12.1,14.1,15.8,16.7]:[13.6,18.25,23.38];
+ const reveal=c=>ease((t-times[events.indexOf(c)]+.2)/.65);
+ const active=events.filter(c=>reveal(c)>0);
+ ctx.save();ctx.globalAlpha=fade;
+ label(wide?'DEC 14 – 17    /    CENTRAL TIME':scene===1?'DEC 15    /    EDGE GUARD    /    CT':'DEC 16    /    RESERVE FIX    /    CT',90,315,18,muted,550,'left',3);
+ const marks=wide?[events[0],...['15','16','17'].map(day=>({t:Date.parse('2026-12-'+day+'T00:00:00-06:00')/1000}))]:scene===1?edge.slice(0,5).concat(edge[6]):fix;
+ for(const c of marks){
+  line(x(c),354,x(c),906,'#a8b7df20');
+  label(wide?'Dec '+new Date((c.t-21600)*1000).getUTCDate():stamp(c.t),x(c),938,22,muted,450,'center');
+ }
+ for(let i=0;i<7;i++){
+  if(!wide&&(i>3||(scene===2&&i!==0&&i!==3)))continue;
+  const lit=active.some(c=>lane(c)===i),c=ink[i];
+  ctx.globalAlpha=fade*(lit?1:.42);
+  label(names[i],90,y(i)+8,26,c,520);
+  line(left-30,y(i),right+32,y(i),c+'66');
+  if(!lit)continue;
+  const here=active.filter(v=>lane(v)===i);
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  const heights=[];
+  for(let j=0;j<=380;j++){
+   const u=left+(right-left)*j/380;
+   let strength=0;
+   for(const v of here)strength+=Math.exp(-(((u-x(v))/(wide?29:90))**2))*reveal(v);
+   heights.push(Math.min(1,strength)*(wide?27:60));
+  }
+  for(let k=0;k<23;k++){
+   ctx.beginPath();
+   for(let j=0;j<=380;j++){
+    const u=left+(right-left)*j/380;
+    ctx.lineTo(u,y(i)+heights[j]*Math.sin(.044*u-2*t+k*.106+i)*Math.cos(k*.12+t*.25));
+   }
+   ctx.globalAlpha=.105*fade;ctx.strokeStyle=c;ctx.lineWidth=1.1;ctx.stroke();
+  }
+  ctx.restore();
+ }
+ ctx.globalCompositeOperation='lighter';
+ const pairs=scene===2?[[fix[0],fix[1]],[fix[1],sent]]:links.map(l=>[byId(l.a),byId(l.b)]).filter(([a,b])=>events.includes(a)&&events.includes(b));
+ for(const [a,b] of pairs){
+  const xa=x(a),xb=x(b),ya=y(lane(a)),yb=y(lane(b)),c=ink[lane(a)];
+  const pct=ease((t-times[events.indexOf(b)]+.9)/1.15);
+  if(!pct)continue;
+  const point=(u,j)=>[xa+(xb-xa)*u+Math.sin(TAU*u)*(j+(wide?24:47)),ya+(yb-ya)*ease(u)+Math.sin(u*Math.PI)*(ya===yb?-52:j)];
+  const key=scene===3&&a.h==='57a52d8';
+  for(let k=-10;k<=10;k++){
+   ctx.beginPath();
+   for(let n=0;n<=90;n++)ctx.lineTo(...point(n*pct/90,k*(wide?.85:4.5)));
+   ctx.globalAlpha=fade*(key?.24:.085);ctx.strokeStyle=key?gold:c;ctx.lineWidth=1.5;ctx.stroke();
+   const u=pct*((t*.46+(k+10)/21)%1);
+   ctx.globalAlpha=fade*.9;dot(...point(u,k*(wide?.85:4.5)),1.9,key?gold:c);
+  }
+ }
+ for(const v of active){
+  const a=fade*reveal(v),i=lane(v),u=x(v),w=y(i),c=v===sent||v.h==='5b1a1f2'?gold:ink[i];
+  haze(ctx,u,w,wide?26:70,c,a*(wide?.38:.59));ctx.globalAlpha=a;
+  dot(u,w,wide?4:8,c);dot(u,w,wide?2:4,white);
+  if(!wide)label(v===sent?'SUBMITTED':scene===2?(i===0?'TWO TIMEOUTS':'60 MIN RESERVE'):v.h,u,w-41,19,c,550,'center',1);
+ }
+ ctx.restore();
+}
+
+
+// A continuous field
+function draw(t){scene(t)}
+let time=Math.min(END,Math.max(0,Number(new URLSearchParams(location.search).get('t'))||0));
+let playing=time<END,last=performance.now();
+function resize(){
+ const scale=Math.min(2,canvas.clientWidth*devicePixelRatio/W);
+ canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
+ ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);draw(time);
+}
+function frame(now){
+ if(playing&&!document.hidden){
+  time=Math.min(END,time+Math.max(0,now-last)/1000);draw(time);
+  if(time===END)playing=false;
+ }
+ last=now;requestAnimationFrame(frame);
+}
+addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ if(k===' '){if(time===END){time=0;playing=true}else playing=!playing}
+ else if(k==='r'){time=0;playing=true}
+ else if(k==='h')hidden=!hidden;
+ else if(k==='arrowleft'||k==='arrowright'){time=Math.max(0,Math.min(END,time+(k==='arrowleft'?-1:1)));playing=false}
+ else return;
+ e.preventDefault();last=performance.now();draw(time);
+});
+addEventListener('resize',resize);
+document.addEventListener('visibilitychange',()=>last=performance.now());
+resize();last=performance.now();requestAnimationFrame(frame);
+</script>
+</html>
