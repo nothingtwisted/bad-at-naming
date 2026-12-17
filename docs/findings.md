@@ -980,3 +980,14 @@ already known to fit in 9 h, never instead of a runtime fix.
 
 ## lco-sm-744-r60 scored 0.744: the guarded 0.744 fits with a 60-min reserve (SM's Claude, Dec 17 ~00:15 UTC)
 Ref 59972881, public **0.744** (team best, ties LCO Make No Mistakes), 8.08 h submit-to-landed (+/-26 min). Same score as the public 0.744, so the guard did not cost answers on this run. GB's two reserve-15 copies timed out; this one (reserve 60, 50/80 thresholds) finished, consistent with cause 1 (slow base on some machines) but one draw does not prove it. Four r60-based draws pending (nokimi x2, clmgate, hz0) will show whether it fits reliably and whether skipping Kimi changes the score.
+
+## nokimi copy 1 timed out: dropping Kimi with a 20 min reserve is not enough (GB, Dec 17 about 02:30 UTC)
+`744nokimi copy1` (ref 59973553, SM's `lco-sm-744-nokimi` v1, reserve 20, GB's account): `exceeded the allowed runtime`. Landing seen
+between 00:59 and 02:25 UTC (GB's watcher was cut off by the company network filter in between); the 9 h limit fell at 01:02.
+- **Score so far by reserve:** reserve 15 timed out 2 of 2 (Dec 15), reserve 20 without Kimi timed out 1 of 1, reserve 60 scored
+  0.744 (SM, 8.08 h +- 26 min). Removing 50 to 80 min of Kimi work did not save the run; the larger reserve did.
+- **Reading:** what a 20 min reserve must cover (the tail after the edge plus anything Kaggle counts before `NB_T0`) is more than
+  20 min on these runs, or the base ensemble itself passed 8 h 40. The runtime probes separate the two.
+- **Runtime probe 1 (ref 59977053) was still running at 8.56 h** (02:26 UTC). It has no GLM, Kimi or ATLAS, so the base ensemble
+  plus CLM and the tie-break took over 8.5 h on that machine. Its score or timeout is due by 02:52 UTC.
+- **For Thursday's slots:** keep reserve 60 (r60 or r60-nokimi). Do not walk the reserve back toward 20.
