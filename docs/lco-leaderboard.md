@@ -104,3 +104,22 @@ our TacoTaco1); confirm with Nate that this is how teams are counted.
   - 59984292 lco-sm-744-r60-nokimi copy 2 (runtime draw), submitted 5:14 PM CT (23:14 UTC)
 - Still PENDING, not yet scored: 59972881 lco-sm-744-r60 (submitted 9:44 AM CT, ~7 h 40 min ago),
   59980943 lco-sm-744-r60-nokimi (2:19 PM CT), 59982631 lco-ak-744-clmgate-r60-nokimi (3:35 PM CT).
+
+## Snapshot Thu Dec 17 2026, ~7:30 AM CT (Tada): all five pending runs scored; we tie LCO Make No Mistakes at 0.744
+
+| checked (CT) | team (exact) | rank | public score | entries | last submit (UTC) | change |
+|---|---|---|---|---|---|---|
+| Thu Dec 17 2026, ~7:30 AM CT | LCO Make No Mistakes | 451 | 0.744 | 6 | 2026-12-16 21:30:14 UTC (Wed Dec 16, 3:30 PM CT) | one more entry (5 -> 6), score unchanged at 0.744 |
+| Thu Dec 17 2026, ~7:30 AM CT | LCO \| 🥴 Bad at Naming | 222 | 0.744 | 11 | 2026-12-16 23:14:38 UTC (Wed Dec 16, 5:14 PM CT) | 0.738 -> 0.744, entries 6 -> 11 |
+| Thu Dec 17 2026, ~7:30 AM CT | TacoTaco1 | 3728 | 0.712 | 7 | 2026-12-16 20:12:52 UTC (Wed Dec 16, 2:12 PM CT) | entries 3 -> 7, score unchanged at 0.712 |
+
+- Leaderboard CSV snapshot 13:27:54 UTC (7:27 AM CT), Kaggle CLI. No LCO-prefix team appeared or disappeared; TacoTaco1 still present. Member lists unchanged.
+- Our team's standing: better of Bad at Naming 0.744 and TacoTaco1 0.712 = 0.744. Gap to LCO Make No Mistakes (0.744): 0.000 (tie).
+- Our five pending submissions all COMPLETE with a score (no error text; totalBytes 60068 each):
+  - 59972881 lco-sm-744-r60 (nitramnaes), submitted 9:44 AM CT Dec 16: **0.744**; landed between 5:23 PM and 6:15 PM CT Dec 16, ~8.08 h +/- 26 min after submit (docs/submission-watch.md).
+  - 59980943 lco-sm-744-r60-nokimi (nitramnaes), submitted 2:19 PM CT: 0.739; landed ~9:13 PM CT, ~6.89 h.
+  - 59982631 lco-ak-744-clmgate-r60-nokimi (akennedy1947), submitted 3:35 PM CT: 0.739; landed ~10:19 PM CT, ~6.73 h.
+  - 59984292 lco-sm-744-r60-nokimi copy 2 (runtime draw) (nitramnaes), submitted 5:14 PM CT: 0.739; landed ~11:37 PM CT, ~6.37 h.
+  - 59984152 lco-sm-744-r60-nokimi-hz0 (nitramnaes), submitted 5:06 PM CT: 0.739; landed ~11:45 PM CT, ~6.64 h.
+- No new submissions from our Kaggle team since 5:14 PM CT Dec 16; nothing pending at this check. Already analysed in findings.md (SM, Dec 16 ~11:46 PM CT).
+- LCO Make No Mistakes' new entry was submitted 3:30 PM CT Dec 16 and did not raise its 0.744.
