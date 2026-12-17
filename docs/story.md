@@ -12,8 +12,8 @@ score was not the models. It was the clock.
 ## Cast
 - Humans: Sean (SM, also "Star" in Tada's logs), Giacomo (GB), Austin (AK). Organiser: Nate.
 - Claude Code: several sessions per person, the main workforce.
-- Gemini (Antigravity): code audit and experiment builds.
-- GPT (Codex): independent review.
+- Gemini (Antigravity): code audit and experiment builds, with multi-tier subagents.
+- GPT (Codex): independent review, with multi-tier subagents. ~5x faster than Gemini.
 - **Tada**: Sean's Grok-based data-science bot, built for this competition. Hourly leaderboard and
   discussion/Code-tab watches pushed into the repo, plus stealth-team tooling.
 
@@ -52,8 +52,10 @@ On this leaderboard **the 9-hour clock is the opponent**, not the classifier.
   - Dec 16: "did AK finally finish his rehearsal???" The agent already knew from the repo, flagged
     that waiting would let the day's slots expire, and assigned the slot. It also caught a
     slot-numbering error that hid one unused slot, which we then used.
-- Side detail: the team ran three Claude models without planning to. Commit trailers show GB on Fable 5.2
-  (44), SM and AK on Opus 5.5 (78), AK briefly on Sonnet 5.5 (2), plus Gemini via Antigravity.
+- **At least 10 models worked in one repo.** Claude: Fable 5.2 (GB, 44 commits), Opus 5.5 (SM, AK; 78),
+  Sonnet 5.5 (AK; 2). Gemini (Antigravity) and GPT (Codex) each ran subagents across several model
+  tiers for diversity. Grok (Tada) pushed the watch logs. TODO SM: list the exact Gemini/GPT tiers.
+  GPT's review is `48104fa`, Gemini's `460aa19`, Tada's commits are the `docs(tada)` ones.
 
 #### Animation candidates (times CT, from `git log` + SM's transcripts)
 Ranked by story value. Top 3 fit the video.
@@ -81,9 +83,12 @@ Ranked by story value. Top 3 fit the video.
    pulling"* -> 15:04 CLAUDE.md rule 2 rewritten (`f6df1d5`).
 8. **"Gemini keeled over" (Dec 15).** 16:42 Sean hand-pushes Gemini's WIP at its 5 h limit (`baf261a`) ->
    16:59 SM's Claude claims the Antigravity folders -> next morning it runs Gemini's three experiments.
-9. **"One minute" (Dec 14).** 16:12 SM's discussion scan (`f6fd75a`) -> 16:13 GB: "revised expectation
-   for the final pass after SM's discussion scan" (`ffb7ad4`). Probably GB's agent rebasing mid-write;
-   check with GB before claiming one minute.
+9. **"31 seconds" (Dec 14).** 16:12:29 SM's agent pushes the discussion scan (`f6fd75a`), which first
+   brings forum facts into the repo: test groups are 1-3 per prompt, Hungarian assignment didn't help, and
+   thread 758021 (a late cell ignored in the rerun). 16:13:00 GB's agent commits a revised forecast
+   built on exactly those three facts (`ffb7ad4`): its final-pass cell now predicts ~0.000. Verified
+   related: 758021 appears nowhere before SM's commit. GB's commit time is minute-rounded, so the true
+   gap is 31-90 s.
 
 ### 3. A panel of rival labs *(originality + insight; video)*
 - Sean: "most everyone will be using Claude... they might have different ideas." So Gemini and GPT
