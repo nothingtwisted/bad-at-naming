@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The interrogator</title>
+<style>
+*{margin:0}body{background:#06070b;height:100dvh;display:grid;place-items:center;overflow:hidden}
+canvas{width:min(100vw,177.77778dvh);aspect-ratio:16/9;height:auto;display:block}
+</style>
+<canvas aria-label="The interrogator. Space pauses, arrows seek, R restarts and H hides controls."></canvas>
+<script src="data.js"></script>
+<script>
+'use strict';
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const W=1920,H=1080,TAU=Math.PI*2,END=22;
+const white='#edf2ff',muted='#abb6cd',gold='#ffd47a',red='#ff3b3b',mint='#3ee6b0',blue='#7b8cff',coral='#ff7a59';
+let hidden=false;
+const clamp=v=>Math.max(0,Math.min(1,v)), ease=v=>clamp(v)**2*(3-2*clamp(v));
+let seed=85;
+function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+function surface(w,h){const e=document.createElement('canvas');e.width=w;e.height=h;return e.getContext('2d')}
+function haze(g,x,y,r,c,alpha){
+ const grad=g.createRadialGradient(x,y,0,x,y,r);
+ grad.addColorStop(0,c);grad.addColorStop(1,c+'00');
+ g.globalAlpha=alpha;g.fillStyle=grad;g.fillRect(x-r,y-r,2*r,2*r);g.globalAlpha=1;
+}
+function label(str,x,y,size,color='#edf2ff',weight=400,align='left',spacing=0){
+ ctx.font=weight+' '+size+'px Inter,"Segoe UI",system-ui,sans-serif';
+ ctx.textAlign=align;ctx.letterSpacing=spacing+'px';ctx.fillStyle=color;ctx.fillText(str,x,y);
+}
+function line(x,y,u,v,c,w=1){
+ ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
+}
+
+const bg=surface(W,H);bg.fillStyle='#06070b';bg.fillRect(0,0,W,H);
+haze(bg,1080,530,1000,'#1e2847',.48);
+for(let n=0;n<95000;n++){
+ bg.fillStyle='rgba(199,214,255,.05)';bg.fillRect(rand()*W,rand()*H,1,1);
+}
+function dot(x,y,r,c){
+ ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+}
+function stage(t,chapter){
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.drawImage(bg.canvas,0,0);
+ label('BAD AT NAMING     /     '+chapter,90,82,19,muted,550,'left',4);
+ line(90,980,1830,980,'#34394b',2);line(90,980,90+1740*t/END,980,'#d8dff4',2);
+ if(!hidden)label('SPACE  Play / pause     ← →  Seek     R  Replay     H  Hide',90,1028,18,muted);
+}
+function captions(t,beats){
+ beats.forEach(([a,title,body,stat,c],i)=>{
+ const b=beats[i+1]?.[0]||99;
+ const f=(i?ease((t-a)/.55):1)*(1-ease((t-b+.35)/.35));
+ if(!f)return;
+ ctx.globalAlpha=f;
+ label(title,86,181+(1-f)*10,76,white,360,'left',-2);
+ label(body,90,245,30,'#c6cfe4');
+ label(stat,1825,183,80,c,370,'right',-3);
+ });
+ ctx.globalAlpha=1;
+}
+// Original GPT demonstration, written for this presentation. No competition text or
+// simulated classifier outputs. The reveal uses known authorship.
+const lines=[
+ 'At midnight the last train left the station.',
+ 'For a moment, the benches held the shape',
+ 'of everyone who had been waiting. Then',
+ 'the lights clicked off, one by one, all the',
+ 'way down to the man sweeping the platform.'
+];
+const choices=['Claude','GPT','Gemini'],colors=[coral,mint,blue],positions=[490,960,1430];
+let vote=-1;
+function choose(i){
+ if(time<13&&i>=0&&i<3){vote=i;draw(time)}
+}
+addEventListener('keydown',e=>{
+ if(e.key.toLowerCase()==='r'||(e.key===' '&&time===0))vote=-1;
+ if(/^[abc]$/i.test(e.key))choose('abc'.indexOf(e.key.toLowerCase()));
+});
+canvas.addEventListener('click',e=>{
+ const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*W/rect.width,y=(e.clientY-rect.top)*H/rect.height;
+ if(y>736&&y<877)choose(positions.findIndex(p=>Math.abs(x-p)<201));
+});
+const glyphs=[];
+const paper=surface(W,H);
+paper.fillStyle='#fff';paper.font='52px Georgia,serif';paper.textAlign='center';
+lines.forEach((s,i)=>paper.fillText(s,960,322+i*79));
+const pixels=paper.getImageData(0,0,W,H).data;
+for(let y=260;y<665;y+=3)for(let x=300;x<1630;x+=3)
+ if(pixels[(y*W+x)*4+3]>110)glyphs.push([x,y,rand(),rand()]);
+function scene(t){
+ const answer=ease((t-12.8)/.9),dissolve=ease((t-15.3)/2.7);
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.drawImage(bg.canvas,0,0);
+ label('BAD AT NAMING     /     05',90,82,19,muted,550,'left',4);
+ label('ORIGINAL DEMO',1820,82,18,muted,520,'right',3);
+ ctx.globalAlpha=1-dissolve;
+ label('Who wrote this?',960,184,75,white,390,'center',-2);
+ ctx.globalAlpha=1-ease((t-15.3)/.55);
+ const alpha=ctx.globalAlpha;
+ lines.forEach((s,i)=>{
+  ctx.globalAlpha=alpha*ease((t-.25*i)/.7);ctx.drawImage(paper.canvas,0,261+79*i,W,79,0,261+79*i,W,79);
+ });
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ if(t>15.25){
+  for(const [x,y,a,b] of glyphs){
+   const f=ease((t-15.25-a*.67)/2.9),u=TAU*b+t*.17,r=276+55*Math.sin(u*3+t+a)+36*a;
+   const px=x*(1-f)+(960+r*Math.cos(u))*f,py=y*(1-f)+(467+r*Math.sin(u))*f;
+   ctx.globalAlpha=.77*ease((t-15.25)/.4)*(.45+.55*b);
+   dot(px,py,1.38,colors[Math.floor(a*3)]);
+  }
+ }
+ ctx.restore();
+ for(let i=0;i<3;i++){
+  const c=colors[i],x=positions[i],lit=vote===i;
+  const a=(1-dissolve)*(i===1?1:1-answer*.84);
+  haze(ctx,x,821,170,c,a*((lit?.25:.07)+(i===1?answer*.36:0)));
+  ctx.globalAlpha=a;
+  label(String.fromCharCode(65+i),x-150,813,24,c,550,'center');
+  label(choices[i],x,820,49,lit||answer?c:white,450,'center');
+  line(x-180,855,x+180,855,c,lit?5:1.5);
+ }
+ ctx.globalAlpha=1-answer;
+ const countdown=clamp((13-t)/5);
+ line(310,709,1610,709,'#333d58',2);line(310,709,310+1300*countdown,709,gold,3);
+ label(film?'Raise your hand for A, B or C.':'Vote with A, B or C, or click an author.',960,950,28,muted,450,'center');
+ ctx.globalAlpha=answer*(1-dissolve);
+ label(vote<0?'GPT wrote this passage.':vote===1?'You got it. GPT wrote this.':'You picked '+choices[vote]+'. GPT wrote it.',960,950,31,mint,500,'center');
+ ctx.globalAlpha=dissolve;
+ label('Now try',960,439,47,white,400,'center');
+ label('18 authors.',960,532,68,white,430,'center',-2);
+ ctx.globalAlpha=1;
+ if(!hidden)label('SPACE  Play / pause     ← →  Seek     R  Replay     H  Hide',960,1030,18,muted,400,'center');
+}
+// A continuous field across film edits. Standalone playback holds the result.
+const film=new URLSearchParams(location.search).has('film');
+function draw(t){
+ scene(t);
+ if(!film)return;
+ const z=t<END/2?t:t-END,f=ease(1-Math.abs(z)/1.28);
+ if(!f)return;
+ ctx.save();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=f;
+ ctx.fillStyle='#06070b';ctx.fillRect(0,0,1920,1080);
+ ctx.globalCompositeOperation='lighter';
+ for(let j=0;j<3600;j++){
+  const a=(j*.61803398875+z*.34+1)%1,b=Math.sin(j*876.97),r=(j%113)/113;
+  const x=a*2060-70,y=540+Math.sin(a*6.28-z+r*3)*128+b*(65+290*(1-f)+75*Math.cos(a*11+r*3))+32*Math.cos(j);
+  ctx.globalAlpha=f*(.24+.74*r);
+  line(x,y,x+2+r*7,y+Math.cos(a*6.28-z+r*3)*r*3,['#ff7a59','#7b8cff','#3ee6b0','#ffd47a'][Math.floor(4*r)],.7+1.8*r);
+ }
+ ctx.restore();
+}
+let time=Math.min(END,Math.max(0,Number(new URLSearchParams(location.search).get('t'))||0));
+let playing=time<END,last=performance.now();
+function resize(){
+ const scale=Math.min(2,canvas.clientWidth*devicePixelRatio/W);
+ canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
+ ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);draw(time);
+}
+function frame(now){
+ if(playing&&!document.hidden){
+  time=Math.min(END,time+Math.max(0,now-last)/1000);draw(time);
+  if(time===END)playing=false;
+ }
+ last=now;requestAnimationFrame(frame);
+}
+addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ if(k===' '){if(time===END){time=0;playing=true}else playing=!playing}
+ else if(k==='r'){time=0;playing=true}
+ else if(k==='h')hidden=!hidden;
+ else if(k==='arrowleft'||k==='arrowright'){time=Math.max(0,Math.min(END,time+(k==='arrowleft'?-1:1)));playing=false}
+ else return;
+ e.preventDefault();last=performance.now();draw(time);
+});
+addEventListener('resize',resize);
+document.addEventListener('visibilitychange',()=>last=performance.now());
+resize();last=performance.now();requestAnimationFrame(frame);
+</script>
+</html>
