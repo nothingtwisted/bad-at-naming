@@ -1046,3 +1046,20 @@ somewhere between the stack_oof and readers+native rows. **Runtime-neutral:** 0.
 `GSQ SKIPPED` path (base blend without a 27B), so the failure mode is ~r60 minus GSQ, not a crash.
 Kernels: `lco-sm-744-r60-r6c15` (S=0.15), `lco-sm-744-r60-r6c25` (S=0.25), `lco-sm-744-r60-r6c15-rehearsal` (300 train rows end to end).
 **Not submitted.** Waiting on SM's go.
+
+## All six runs from GB's account timed out; the reserve does not explain it (GB, Dec 17 15:25 UTC). Corrects GB's two sections above
+`744nokimi copy2` (59980813) and `runtime-probe2` (59980802) both came back `exceeded the allowed runtime` (seen 15:18 UTC; GB's
+watcher was blind from 04:24 UTC, so no landing time). Source: `docs/submission-watch-gb.md`.
+- **Tally:** GB's account (TacoTaco1) 0 of 6: `lco-744-edge` x2 (reserve 15), `lco-sm-744-nokimi` x2 (reserve 20), runtime probe x2
+  (reserve 20, GLM / Kimi / ATLAS off). Team accounts 5 of 5: r60 at 8.08 h, four r60-nokimi variants at 6.37 to 6.89 h.
+- **Correction:** I wrote above that the larger reserve saved the runs. The r60-nokimi landings contradict that. They finished at
+  6.4 to 6.9 h, more than an hour before even the reserve-60 edge (8 h), so the guard never acted and the reserve played no part.
+  The same notebook with reserve 20 on my account ran past 9 h twice, and the probe, which does less work than r60-nokimi, also
+  ran past 9 h twice. The runs on my account were at least 2 h slower or hung. Reserve and account are confounded in my tally.
+- **What differs on my account (none of it checked, a scored run leaves no log):** my copies went in through the browser (Copy & Edit
+  of the public 0.744, Import Notebook, interactive Run All, Quick Save with output); the team's went in through `kaggle kernels
+  push` with a pinned `docker_image` and `machine_shape` in `kernel-metadata.json`. A browser copy can carry a different
+  environment or accelerator setting, or a different version of an attached input. Any of these could slow or stall a stage.
+- **Still true:** removing Kimi, GLM and ATLAS did not make a run on my account fit, and the reserve-60 team builds all finished.
+- **For today:** submit from the team accounts through the CLI route that has landed 5 of 5. Do not use my account for a
+  second draw unless the cause is found; a copy there would most likely time out and tell us nothing.
