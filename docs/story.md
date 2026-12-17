@@ -52,7 +52,38 @@ On this leaderboard **the 9-hour clock is the opponent**, not the classifier.
   - Dec 16: "did AK finally finish his rehearsal???" The agent already knew from the repo, flagged
     that waiting would let the day's slots expire, and assigned the slot. It also caught a
     slot-numbering error that hid one unused slot, which we then used.
-- TODO: pick two exact commit pairs (timestamps) to animate "agent on laptop B reacts before anyone talks".
+- Side detail: the team ran three Claude models without planning to. Commit trailers show GB on Fable 5.2
+  (44), SM and AK on Opus 5.5 (78), AK briefly on Sonnet 5.5 (2), plus Gemini via Antigravity.
+
+#### Animation candidates (times CT, from `git log` + SM's transcripts)
+Ranked by story value. Top 3 fit the video.
+1. **"32 minutes to first place" (Dec 16).** 09:12 GB's agent: `lco-744-edge` timed out twice, three
+   candidate causes, "reading for SM" (`57a52d8`). 09:33 SM's agent builds reserve-60 against cause 1
+   (`3c750c0`). 09:44 submitted. That run scored **0.744**, tying for first. The fix came from a teammate's
+   failure report, not a meeting.
+2. **"Two minutes" (Dec 15).** 12:00 AK's agent pushes "GLM coverage no-go" (`a132c03`). 12:02 SM's agent,
+   mid-task on routing: *"AK just pushed related work on GLM coverage. Reading it before I write
+   anything."* It then shelves routing on AK's numbers (`c08f8e6`). Pure agent-to-agent; no human asked.
+3. **"The edge-guard hour" (Dec 15, 15:18-16:22).** 8 commits, 3 humans' agents + Gemini:
+   GB proposal 15:18 -> GB request to AK 15:26 -> AK copies + stage map 15:35 (+9m) -> GB guard built
+   15:43 (+8m) -> kill check on Kaggle 15:53 -> AK review, thresholds 15:57 (+4m) -> Gemini audit 16:07
+   -> AK note to GB 16:21 -> SM opens `review-thread.md` 16:22.
+4. **"Seven-minute slot negotiation" (Dec 16, `claims.md` only).** 15:17 GB claims AK's build for GB's
+   slot -> 15:18 GB withdraws -> 15:19 SM's agent assigns slot 4 to AK + adds per-account watchers ->
+   15:22 AK pushing -> 15:36 submitted.
+5. **"Bot to submission in 5.5 h" (Dec 16).** 10:08 Tada spots kirilltym's class-LM gate in a public
+   notebook -> 12:14 Tada: it now scores 0.744 -> 13:21 AK claims it -> 13:29 built -> rehearsal ->
+   15:36 submitted on slot 4. (Scored 0.739 on the nokimi base, so a lead, not a win.)
+6. **"+4 minutes" (Dec 16).** 14:20 SM submits r60-nokimi on slot 3 -> 14:24 AK's agent builds its gate on
+   that exact base ("gate on SM's slot-3 base", `4c2203e`).
+7. **"Rules changed under every agent" (Dec 15).** 14:31-14:38 GB's agent pushes house-rule research ->
+   14:40 SM's agent: *"GB pushed three commits on the free-tier and house-rules question while I was
+   pulling"* -> 15:04 CLAUDE.md rule 2 rewritten (`f6df1d5`).
+8. **"Gemini keeled over" (Dec 15).** 16:42 Sean hand-pushes Gemini's WIP at its 5 h limit (`baf261a`) ->
+   16:59 SM's Claude claims the Antigravity folders -> next morning it runs Gemini's three experiments.
+9. **"One minute" (Dec 14).** 16:12 SM's discussion scan (`f6fd75a`) -> 16:13 GB: "revised expectation
+   for the final pass after SM's discussion scan" (`ffb7ad4`). Probably GB's agent rebasing mid-write;
+   check with GB before claiming one minute.
 
 ### 3. A panel of rival labs *(originality + insight; video)*
 - Sean: "most everyone will be using Claude... they might have different ideas." So Gemini and GPT
