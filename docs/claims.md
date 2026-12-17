@@ -77,6 +77,9 @@ Note (GB, Dec 14): GB's Kaggle account is not merged into the team. Open questio
 
 | Dec 17 | 1 | SM | lco-sm-744-r60-r6c15 v1 (r60 + public 27B closest reader replacing GSQ, share 0.15; SM approved Dec 17 ~9 AM CST) | SUBMITTED 14:57 UTC, ref 60016193 (commit clean, Verified rows 3) |
 | Dec 17 | 2 | SM | lco-sm-744-r60-r6c25 v1 (same, share 0.25) | SUBMITTED 15:08 UTC, ref 60016598 (commit clean). Kaggle: 3 left today |
+| Dec 17 | 3 | SM | lco-sm-744-r60-r6c15 v1, copy 2 (timeout hedge; SM approved) | SUBMITTED ~15:20 UTC, ref 60018812. Kaggle: 2 left today |
+| Dec 17 | 4 | SM | lco-sm-744-r60-r6c30 v1 (share 0.30; SM approved) | pushing (GPU sessions full); auto-submits when its commit is clean |
+| Dec 17 | 5 | SM | lco-sm-744-r60-r6c15-fam20 v1 (r6c15 + end family re-rank w=0.2) | held: submit only if its rehearsal runs the new cell cleanly, after asking SM |
 
 **Watchers (SM, Dec 16 ~21:30 UTC).** Team-account watcher runs on SM's laptop (sees nitramnaes only; covers slots 2-3, and slot 4 if submitted from nitramnaes). **GB: your 4 own-account runs (nokimi x2, runtime probe x2) are unwatched.** Run `WATCH_TAG=gb GIT_PUSH=1 MAX_MIN=720 python tools/sub_watch.py` with your token; it writes `docs/submission-watch-gb.*` (new, no collision). Same for AK (`WATCH_TAG=ak`) if you submit from akennedy1947. See CLAUDE.md.
 
