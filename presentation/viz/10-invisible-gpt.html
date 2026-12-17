@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The invisible variable</title>
+<style>
+*{margin:0}body{background:#06070b;height:100dvh;display:grid;place-items:center;overflow:hidden}
+canvas{width:min(100vw,177.77778dvh);aspect-ratio:16/9;height:auto;display:block}
+</style>
+<canvas aria-label="The invisible variable. Space pauses, arrows seek, R restarts and H hides controls."></canvas>
+<script src="data.js"></script>
+<script>
+'use strict';
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const W=1920,H=1080,TAU=Math.PI*2,END=28;
+const white='#edf2ff',muted='#abb6cd',gold='#ffd47a',red='#ff3b3b',mint='#3ee6b0',blue='#7b8cff',coral='#ff7a59';
+let hidden=false;
+const clamp=v=>Math.max(0,Math.min(1,v)), ease=v=>clamp(v)**2*(3-2*clamp(v));
+let seed=85;
+function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+function surface(w,h){const e=document.createElement('canvas');e.width=w;e.height=h;return e.getContext('2d')}
+function haze(g,x,y,r,c,alpha){
+ const grad=g.createRadialGradient(x,y,0,x,y,r);
+ grad.addColorStop(0,c);grad.addColorStop(1,c+'00');
+ g.globalAlpha=alpha;g.fillStyle=grad;g.fillRect(x-r,y-r,2*r,2*r);g.globalAlpha=1;
+}
+function label(str,x,y,size,color='#edf2ff',weight=400,align='left',spacing=0){
+ ctx.font=weight+' '+size+'px Inter,"Segoe UI",system-ui,sans-serif';
+ ctx.textAlign=align;ctx.letterSpacing=spacing+'px';ctx.fillStyle=color;ctx.fillText(str,x,y);
+}
+function line(x,y,u,v,c,w=1){
+ ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
+}
+
+const bg=surface(W,H);bg.fillStyle='#06070b';bg.fillRect(0,0,W,H);
+haze(bg,1080,530,1000,'#1e2847',.48);
+for(let n=0;n<95000;n++){
+ bg.fillStyle='rgba(199,214,255,.05)';bg.fillRect(rand()*W,rand()*H,1,1);
+}
+function dot(x,y,r,c){
+ ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+}
+function stage(t,chapter){
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.drawImage(bg.canvas,0,0);
+ label('BAD AT NAMING     /     '+chapter,90,82,19,muted,550,'left',4);
+ line(90,980,1830,980,'#34394b',2);line(90,980,90+1740*t/END,980,'#d8dff4',2);
+ if(!hidden)label('SPACE  Play / pause     ← →  Seek     R  Replay     H  Hide',90,1028,18,muted);
+}
+function captions(t,beats){
+ beats.forEach(([a,title,body,stat,c],i)=>{
+ const b=beats[i+1]?.[0]||99;
+ const f=(i?ease((t-a)/.55):1)*(1-ease((t-b+.35)/.35));
+ if(!f)return;
+ ctx.globalAlpha=f;
+ label(title,86,181+(1-f)*10,76,white,360,'left',-2);
+ label(body,90,245,30,'#c6cfe4');
+ label(stat,1825,183,80,c,370,'right',-3);
+ });
+ ctx.globalAlpha=1;
+}
+// Eleven selected runs from the account comparison in docs/findings.md, Dec 17.
+// Timeouts stop at the cap. Watcher landing timestamps are not completion times.
+const runs=DATA.submissions.filter(s=>[15,20,60].includes(s.reserve)).sort((a,b)=>a.reserve-b.reserve||a.hours-b.hours);
+
+const spread=Array.from({length:2000},()=>[rand(),rand(),rand()]);
+function scene(t){
+ stage(t,'10     /     THE INVISIBLE VARIABLE');
+ const turn=ease((t-10)/3.6),theta=turn*Math.PI/2;
+ captions(t,[
+ [0,'Eleven runs. One deadline.','Each light follows a submission. The red line marks the nine-hour limit.','9 h',white],
+ [5,'Did a larger reserve save us?','Every selected run with an hour in reserve finished. All six with less time failed.','5 of 5',gold],
+ [10,'Who launched each run?','The runs also split perfectly by submission account.','',white],
+ [14,'Two things changed at once','The smaller reserves all ran on GB’s account. The team accounts used 60 minutes.','0 / 6   vs   5 / 5',white],
+ [19,'Four runs beat the trigger','Four team runs finished before the eight-hour trigger. A larger reserve can’t explain those finishes.','6.37–6.89 h',mint],
+ [24,'What slowed the other runs?','Account, launch method and environment varied together. We couldn’t isolate the cause.','Still open',gold]]);
+ const center=940;
+ // Orthographic orbit through the reserve and account dimensions.
+ function project(h,i){
+  const g=i<6?i-2.5:i-8,r=runs[i];
+  const a=(r.reserve===60?154:-145)+g*37,b=(i<6?-150:150)+g*37;
+  const tilt=Math.sin(theta*2);
+  return [center+(h/9-.5)*(1190-230*tilt)+(b*Math.cos(theta)-a*Math.sin(theta))*tilt*.74,598+(a*Math.cos(theta)+b*Math.sin(theta))*(1-.51*tilt)+tilt*(h/9-.5)*104];
+ }
+ ctx.save();
+ for(let i=0;i<=9;i++){
+  const [x,y]=project(i,0),[u,v]=project(i,10);
+  line(x,y-34,u,v+39,i===9?red:'#63749c45',i===9?3:1);
+  label(i+' h',x,y-53,20,i===9?'#ff8777':muted,450,'center');
+  if(i===9)for(let k=0;k<15;k++)line(x+k-7,y-34,u+k-7,v+39,'#ff3b3b0c',3);
+ }
+ const reveal=ease((t-18.7)/1.2);
+ if(reveal){
+  ctx.globalAlpha=reveal;const [x]=project(8,0);
+  ctx.setLineDash([6,7]);line(x,604,x,888,mint,2);ctx.setLineDash([]);
+  label('GUARD TRIGGER',x,920,18,mint,520,'center',2);
+ }
+ ctx.restore();
+ for(let i=0;i<runs.length;i++){
+  const r=runs[i],end=r.timeout?9:r.hours,h=Math.min(end,9*clamp((t-.04*i)/4.45));
+  const c=h<end?'#99aefe':r.timeout?'#ff6355':r.score==='0.744'?gold:mint;
+  const [x,y]=project(h,i),[l,w]=project(0,i);
+  ctx.save();
+  ctx.globalAlpha=1-Math.sin(turn*Math.PI);
+  if(turn<.5)label(r.reserve+' min',l-28,w+7,21,muted,500,'right');
+  else if(i===2||i===8){
+   label(i===2?'GB account':'Team accounts',l-42,w,27,c,520,'right');
+   label(i===2?'6 timeouts':'5 scores',l-42,w+36,24,white,420,'right');
+  }
+  if(h===end)label(r.timeout?'TIMEOUT':r.hours.toFixed(2)+' h',x+24,y+7,20,c,550);
+  ctx.restore();
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  for(let j=0;j<20;j++){
+   ctx.beginPath();
+   for(let k=0;k<=100;k++){
+    const u=k/100,[px,py]=project(u*h,i);
+    ctx.lineTo(px,py+(j-10)*Math.sin(11*u+t+i+j*.06)*Math.sin(Math.PI*u)*1.62);
+   }
+   ctx.globalAlpha=.095;ctx.strokeStyle=c;ctx.lineWidth=1.35;ctx.stroke();
+  }
+  for(let k=0;k<166;k++){
+   const [a,b,d]=spread[i*166+k],u=(a+t*.086*(.5+d))%1,[px,py]=project(u*h,i);
+   ctx.globalAlpha=.8*d;dot(px,py+(b-.5)*28*Math.sin(u*Math.PI),1.45,c);
+  }
+  haze(ctx,x,y,40,c,.53);dot(x,y,4,white);ctx.restore();
+ }
+ ctx.globalAlpha=1-Math.sin(turn*Math.PI);
+ label(turn<.5?'RESERVE':'ACCOUNT',90,301,17,muted,550,'left',3);
+ label('ELAPSED TIME   /   TIMEOUTS SHOWN AT THE LIMIT',340,938,17,muted,500,'left',2);
+ ctx.globalAlpha=1;
+}
+// A continuous field across film edits. Standalone playback holds the result.
+const film=new URLSearchParams(location.search).has('film');
+function draw(t){
+ scene(t);
+ if(!film)return;
+ const z=t<END/2?t:t-END,f=ease(1-Math.abs(z)/1.28);
+ if(!f)return;
+ ctx.save();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=f;
+ ctx.fillStyle='#06070b';ctx.fillRect(0,0,1920,1080);
+ ctx.globalCompositeOperation='lighter';
+ for(let j=0;j<3600;j++){
+  const a=(j*.61803398875+z*.34+1)%1,b=Math.sin(j*876.97),r=(j%113)/113;
+  const x=a*2060-70,y=540+Math.sin(a*6.28-z+r*3)*128+b*(65+290*(1-f)+75*Math.cos(a*11+r*3))+32*Math.cos(j);
+  ctx.globalAlpha=f*(.24+.74*r);
+  line(x,y,x+2+r*7,y+Math.cos(a*6.28-z+r*3)*r*3,['#ff7a59','#7b8cff','#3ee6b0','#ffd47a'][Math.floor(4*r)],.7+1.8*r);
+ }
+ ctx.restore();
+}
+let time=Math.min(END,Math.max(0,Number(new URLSearchParams(location.search).get('t'))||0));
+let playing=time<END,last=performance.now();
+function resize(){
+ const scale=Math.min(2,canvas.clientWidth*devicePixelRatio/W);
+ canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
+ ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);draw(time);
+}
+function frame(now){
+ if(playing&&!document.hidden){
+  time=Math.min(END,time+Math.max(0,now-last)/1000);draw(time);
+  if(time===END)playing=false;
+ }
+ last=now;requestAnimationFrame(frame);
+}
+addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ if(k===' '){if(time===END){time=0;playing=true}else playing=!playing}
+ else if(k==='r'){time=0;playing=true}
+ else if(k==='h')hidden=!hidden;
+ else if(k==='arrowleft'||k==='arrowright'){time=Math.max(0,Math.min(END,time+(k==='arrowleft'?-1:1)));playing=false}
+ else return;
+ e.preventDefault();last=performance.now();draw(time);
+});
+addEventListener('resize',resize);
+document.addEventListener('visibilitychange',()=>last=performance.now());
+resize();last=performance.now();requestAnimationFrame(frame);
+</script>
+</html>

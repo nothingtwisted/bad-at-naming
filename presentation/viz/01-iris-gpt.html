@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iris · Who wrote this?</title>
+<style>
+*{margin:0}body{background:#06070b;height:100dvh;display:grid;place-items:center;overflow:hidden}
+canvas{width:min(100vw,177.77778dvh);aspect-ratio:16/9;height:auto;display:block}
+</style>
+<canvas aria-label="Baseline author predictions for 18 language models. Light travels from the actual author to the predicted author. Space pauses, arrows seek, R restarts and H hides controls."></canvas>
+<script src="data.js"></script>
+<script>
+'use strict';
+const {labels,m}=DATA.confusion, canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const W=1920,H=1080,X=1220,Y=540,R=369,TAU=Math.PI*2,END=34;
+const colors={claude:'#ff7a59',gemini:'#7b8cff',glm:'#ffc145',gpt:'#3ee6b0',kimi:'#ff4fa3',qwen:'#38d6ff'};
+const names=['Fable 5','Opus 4.6','Opus 4.8','Opus 5','Sonnet 5','3.1 Pro Preview','3.6 Flash','3.7 Flash','3.8 Flash','5.3','5.3 Flash','5.5','5.6 Luna','5.6 Sol','5.6 Terra','6 Astra','K3','3.8 Max'];
+const order=[0,1,2,3,4,9,10,16,17,15,14,13,12,11,8,7,6,5];
+const sum=a=>a.reduce((s,v)=>s+v,0), total=sum(m.flat()), correct=sum(m.map((r,i)=>r[i]));
+const clamp=v=>Math.max(0,Math.min(1,v)), ease=v=>clamp(v)**2*(3-2*clamp(v));
+const polar=(a,r)=>[X+Math.cos(a)*r,Y+Math.sin(a)*r];
+let seed=85;
+function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+const nodes=labels.map((id,i)=>{
+ const lab=Object.keys(colors).find(k=>id.startsWith(k)), a=-Math.PI/2-(order.indexOf(i)+.5)*TAU/18;
+ return {a,c:colors[lab],name:({claude:'Claude',gemini:'Gemini',glm:'GLM',gpt:'GPT',kimi:'Kimi',qwen:'Qwen'})[lab]+' '+names[i]};
+});
+// Sample each cubic once. Equal arc-length steps keep sparks moving through tight turns.
+const strands=[];
+m.forEach((row,i)=>row.forEach((count,j)=>{
+ const a=nodes[i].a,b=nodes[j].a,d=Math.atan2(Math.sin(b-a),Math.cos(b-a));
+ for(let k=0;k<count;k++){
+  const u=(k+rand())/count-.5, self=i===j, bend=rand()-.5;
+  const start=polar(a+u*.26,R),end=polar(b+(self?-u:u)*.23,R);
+  const depth=self?R-18-55*rand():R*(.47-.27*Math.abs(Math.sin(d/2))+.27*u+.105*bend);
+  const twist=self?.09:.48+.32*u+.16*bend;
+  const p=polar(a+twist,depth),q=polar(b-(self?twist:twist*.72),depth);
+  const points=[],lengths=[0];
+  for(let n=0;n<=64;n++){
+   const t=n/64,s=1-t;
+   const point=start.map((v,l)=>s**3*v+3*s*s*t*p[l]+3*s*t*t*q[l]+t**3*end[l]);
+   if(n)lengths.push(lengths[n-1]+Math.hypot(point[0]-points[n-1][0],point[1]-points[n-1][1]));
+   points.push(point);
+  }
+  const path=new Float32Array(258);
+  for(let n=0,h=1;n<=128;n++){
+   const target=lengths[64]*n/128;
+   while(h<64&&lengths[h]<target)h++;
+   const f=(target-lengths[h-1])/(lengths[h]-lengths[h-1]||1);
+   for(let l=0;l<2;l++)path[2*n+l]=points[h-1][l]*(1-f)+points[h][l]*f;
+  }
+  strands.push({i,j,path,start,end,p,q,phase:rand(),duration:(self?1.8:3.7)+rand()*2.1,light:.35+.65*rand()});
+ }
+}));
+function surface(w,h){const e=document.createElement('canvas');e.width=w;e.height=h;return e.getContext('2d')}
+function haze(g,x,y,r,c,alpha){
+ const grad=g.createRadialGradient(x,y,0,x,y,r);
+ grad.addColorStop(0,c);grad.addColorStop(1,c+'00');
+ g.globalAlpha=alpha;g.fillStyle=grad;g.fillRect(x-r,y-r,2*r,2*r);g.globalAlpha=1;
+}
+const bg=surface(W,H);bg.fillStyle='#06070b';bg.fillRect(0,0,W,H);
+haze(bg,X,Y,850,'#15192b',.55);
+for(const {a,c} of nodes)haze(bg,...polar(a,R-25),250,c,.052);
+for(let n=0;n<85000;n++){
+ bg.fillStyle='rgba(199,214,255,.045)';bg.fillRect(rand()*W,rand()*H,1,1);
+}
+for(let n=0;n<2500;n++){
+ const [x,y]=polar(rand()*TAU,Math.sqrt(rand())*510);
+ bg.fillStyle='rgba(200,215,255,'+rand()*.38+')';bg.fillRect(x,y,1.4,1.4);
+}
+// Pre-render the silk and diffuse glow separately from moving light.
+function weave(focus){
+ const g=surface(1680,1680);
+ g.scale(2,2);g.translate(420-X,420-Y);g.globalCompositeOperation='lighter';
+ for(const s of strands){
+  if(focus>=0&&s.i!==focus)continue;
+  g.strokeStyle=nodes[s.i].c;g.globalAlpha=(focus>=0?.54:s.i===s.j?.13:.19)*s.light;
+  g.lineWidth=focus>=0?1.45:.85;
+  g.beginPath();g.moveTo(...s.start);g.bezierCurveTo(...s.p,...s.q,...s.end);g.stroke();
+ }
+ const bloom=surface(420,420);bloom.drawImage(g.canvas,0,0,420,420);
+ g.globalAlpha=.55;g.filter='blur(10px)';g.drawImage(bloom.canvas,X-420,Y-420,840,840);
+ return g.canvas;
+}
+const layers=[weave(-1),weave(8),weave(13)];
+function label(str,x,y,size,color='#edf2ff',weight=400,align='left',spacing=0){
+ ctx.font=weight+' '+size+'px Inter,"Segoe UI",system-ui,sans-serif';
+ ctx.textAlign=align;ctx.letterSpacing=spacing+'px';ctx.fillStyle=color;ctx.fillText(str,x,y);
+}
+function line(x,y,u,v,c,w=1){
+ ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
+}
+function arc(a,b,r,c,w){
+ ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(X,Y,r,a,b);ctx.stroke();
+}
+function draw(t){
+ const flash=ease((t-5)/1.1)-ease((t-10)/1.1),sol=ease((t-11)/1.1)-ease((t-16)/1.1);
+ const focus=flash>sol?8:13, amount=Math.max(flash,sol),open=ease(t/2.6);
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.drawImage(bg.canvas,0,0);
+ const shift=ease((t-16.5)/2);
+ if(shift<1){
+ ctx.save();ctx.translate(X,Y);ctx.rotate(shift*.19);ctx.scale(.91+.09*open-.2*shift,.91+.09*open-.2*shift);ctx.translate(-X,-Y);
+ ctx.globalCompositeOperation='lighter';
+ ctx.globalAlpha=open*(1-.93*amount);
+ ctx.drawImage(layers[0],X-420,Y-420,840,840);
+ if(amount){ctx.globalAlpha=amount;ctx.drawImage(layers[focus===8?1:2],X-420,Y-420,840,840)}
+ for(const s of strands){
+  const hot=s.i===focus?amount:0;
+  const alpha=s.light*(1-amount+hot);
+  if(alpha<.01)continue;
+  const v=Math.max(0,(t-s.phase*.92)/s.duration)%1;
+  const n=Math.floor(v*128)*2,f=v*128-n/2,p=s.path;
+  const x=p[n]*(1-f)+p[n+2]*f,y=p[n+1]*(1-f)+p[n+3]*f;
+  const c=nodes[s.i].c;
+  ctx.globalAlpha=alpha*.58;
+  line(p[Math.max(0,n-4)],p[Math.max(0,n-4)+1],x,y,c,1+hot);
+  ctx.globalAlpha=alpha;ctx.fillStyle=c;ctx.fillRect(x-1.1,y-1.1,2.2+hot,2.2+hot);
+  // A second wave traces just the highlighted error, from author to guess.
+  if(hot && s.j===(focus===8?7:12)){
+   const progress=((t-(focus===8?5:11)+2.4)%2.4-.45*s.phase)/1.95;
+   if(progress>0&&progress<1){
+    const step=progress*128,h=Math.floor(step)*2,l=step%1;
+    const px=p[h]*(1-l)+p[h+2]*l,py=p[h+1]*(1-l)+p[h+3]*l;
+    haze(ctx,px,py,16,c,.24*hot);
+    ctx.globalAlpha=hot;ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(px,py,1.9,0,TAU);ctx.fill();
+   }
+  }
+ }
+ ctx.globalAlpha=1;
+ for(let k=0;k<360;k++){
+  const a=k*TAU/360;
+  line(...polar(a,388),...polar(a,388+(k%5?3:8)),'#b8c8ef46');
+ }
+ nodes.forEach(({a,c,name},i)=>{
+  const active=focus===i||i===(focus===8?7:12);
+  const power=1-amount*(active?0:.69), side=Math.sign(Math.cos(a));
+  const [x,y]=polar(a,R);
+  haze(ctx,x,y,69,c,.28*power);haze(ctx,x,y,19,c,.65*power);
+  ctx.globalAlpha=power;
+  arc(a-.144,a+.144,R,c,2.5);arc(a-.012,a+.012,R,'#fffefa',6);
+  arc(a-.144,a+.144,R+9,c+'55',4);
+  arc(a-.144,a-.144+.288*m[i][i]/sum(m[i]),R+9,c,4);
+  const [u,v]=polar(a,414);
+  line(...polar(a,397),u,v,c+'aa');line(u,v,u+side*15,v,c+'aa');
+  label(name,u+side*25,v+7,21,c,520,side<0?'right':'left');
+ });
+ ctx.restore();
+ ctx.globalAlpha=shift;ctx.drawImage(bg.canvas,0,0);ctx.globalAlpha=1;
+ }
+ if(shift)clock(t,shift);
+ drawCopy(t);
+}
+let hidden=false;
+const run=DATA.submissions.find(s=>s.desc==='lco-sm-744-r60');
+const gold='#ffd47a',labs=['#ff7a59','#7b8cff','#3ee6b0','#cfd6e6'];
+function clock(t,shift){
+ const dial=ease((t-22)/2),finish=ease((t-27)/2),progress=ease((t-23)/4)*run.hours/9;
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ for(let i=0;i<4;i++){
+  const c=labs[i],phase=i*TAU/4+(t-18)*.23;
+  for(let j=0;j<48;j++){
+   ctx.beginPath();
+   for(let n=0;n<=240;n++){
+    const a=n*TAU/240,z=a*3+phase+j*.012;
+    const r=301+Math.sin(z)*(81-50*dial)+(j-24)*1.35*Math.cos(2*a-phase)+12*Math.cos(5*a+phase);
+    ctx.lineTo(...polar(a,r));
+   }
+   ctx.globalAlpha=shift*(.16-.065*dial);ctx.strokeStyle=c;ctx.lineWidth=1.1;ctx.stroke();
+   const a=(t-18)*.55+j*2.4+i,r=301+Math.sin(a*3+phase+j*.012)*(81-50*dial)+(j-24)*1.35*Math.cos(2*a-phase)+12*Math.cos(5*a+phase);
+   const [x,y]=polar(a,r);ctx.globalAlpha=.9*shift;ctx.fillStyle=c;ctx.fillRect(x,y,2.6,2.6);
+  }
+ }
+ ctx.restore();ctx.globalAlpha=shift*(1-dial);
+ ['Claude','Gemini','GPT','Grok'].forEach((l,i)=>label(l,X,Y-78+i*61,44,labs[i],500,'center'));
+ ctx.globalAlpha=dial;
+ for(let i=0;i<108;i++){
+  const a=i*TAU/108-Math.PI/2;
+  line(...polar(a,386),...polar(a,i%12?395:409),i%12?'#73798d':'#edf2ff',i%12?1:3);
+  if(i%12===0)label(String(i/12||9)+'h',...polar(a,444).map((v,k)=>v+8*k),24,'#d6def1',450,'center');
+ }
+ const a=-Math.PI/2+TAU*progress;
+ arc(-Math.PI/2,a,374,gold,5);
+ if(dial)haze(ctx,...polar(a,374),47,gold,dial*.85);
+ ctx.globalAlpha=dial;label('RUN TIME',X,Y-77,20,'#c1c9df',550,'center',4);
+ label((progress*9).toFixed(2)+' h',X,Y+19,78,'#f5f7ff',360,'center',-2);
+ ctx.globalAlpha=finish;label('TIED FOR FIRST',X,Y+88,24,gold,600,'center',3);
+ ctx.globalAlpha=1;
+}
+function drawCopy(t){
+ label('BAD AT NAMING',90,105,19,'#b0b9d0',550,'left',4);
+ const beats=[
+ [0,'Who wrote','this?',18,'LANGUAGE MODELS','Each thread starts at the true author.','Light travels to our first model’s guess.','#f2f6ff'],
+ [5,'Almost','identical.',m[8][7],'GEMINI 3.8 FLASH','of 150 passages were attributed','to Gemini 3.7 Flash instead.',nodes[8].c],
+ [11,'Sol or','Luna?',m[13][13],'GPT 5.6 SOL','of 150 Sol passages identified correctly.','Luna got credit for '+m[13][12]+'.',nodes[13].c],
+ [17,'We hired','the family.','4 labs','ONE SHARED REPO','Claude, Gemini and GPT joined forces','with Grok to investigate the suspects.','#f2f6ff'],
+ [22.5,'Beat the','clock.','9 h','KAGGLE TIME LIMIT','Our first two runs timed out. We set','a 60-minute reserve on a later run.',gold],
+ [28,'We tied','for first.',run.score,'PUBLIC LEADERBOARD','The full stack finished with nearly','an hour to spare.',gold]
+ ];
+ beats.forEach(([a,h1,h2,stat,title,l1,l2,c],i)=>{
+  const b=beats[i+1]?.[0]||99,fade=(i?ease((t-a)/.6):1)*(1-ease((t-b+.4)/.4));
+  if(!fade)return;
+  ctx.globalAlpha=fade;
+  label(h1,84,300,94,'#f4f6ff',350,'left',-4);label(h2,84,402,94,'#f4f6ff',350,'left',-4);
+  const y=650+(1-fade)*15;
+  label(title,90,y-130,20,c,550,'left',3);label(String(stat),83,y,118,c,320,'left',-4);
+  label(l1,90,y+63,26,'#dae0f1');label(l2,90,y+102,26,'#dae0f1');
+ });
+ ctx.globalAlpha=1;
+ if(t<17)label('FIRST MODEL   /   '+(DATA.confusion.ba*100).toFixed(1)+'% BALANCED ACCURACY IN CV',90,842,16,'#abb6cd',500,'left',1);
+ line(90,930,530,930,'#34394b',2);line(90,930,90+440*t/END,930,'#d8dff4',2);
+ if(!hidden)label('SPACE  Play / pause     ← →  Seek     R  Replay     H  Hide',90,982,17,'#959fb7');
+}
+let time=Math.min(END,Math.max(0,Number(new URLSearchParams(location.search).get('t'))||0));
+let playing=time<END,last=performance.now();
+function resize(){
+ const scale=Math.min(2,canvas.clientWidth*devicePixelRatio/W);
+ canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
+ ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);draw(time);
+}
+function frame(now){
+ if(playing&&!document.hidden){
+  time=Math.min(END,time+Math.max(0,now-last)/1000);draw(time);
+  if(time===END)playing=false;
+ }
+ last=now;requestAnimationFrame(frame);
+}
+addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ if(k===' '){if(time===END){time=0;playing=true}else playing=!playing}
+ else if(k==='r'){time=0;playing=true}
+ else if(k==='h')hidden=!hidden;
+ else if(k==='arrowleft'||k==='arrowright'){time=Math.max(0,Math.min(END,time+(k==='arrowleft'?-1:1)));playing=false}
+ else return;
+ e.preventDefault();last=performance.now();draw(time);
+});
+addEventListener('resize',resize);
+document.addEventListener('visibilitychange',()=>last=performance.now());
+resize();last=performance.now();requestAnimationFrame(frame);
+</script>
+</html>
