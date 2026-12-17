@@ -47,6 +47,8 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | lco-sm-744-r60-r6c15 (copy 2) | 1 | same version as ref 60016193 | none: timeout hedge | same as ref 60016193 | Dec 17 ~15:20 UTC, ref 60018812 | | |
 | lco-sm-744-r60-r6c30 | 1 | lco-sm-744-r60 v1 | same swap, gsq_share 0.0325 -> 0.30 | stack proxy +0.013 at 0.3 | pending push | | |
 | lco-sm-744-r60-r6c15-fam20 (+ -rehearsal) | 1 | r6c15 | + end-of-pipeline within-family re-rank with the 27B probs, w=0.2 (non-protected rows where answer = stack argmax) | stack proxy fam w=0.2 +0.013 [-0.002,+0.029], partly double-counts | no (rehearsal running) | | |
+| lco-ak-r6c15-r90-rehearsal (akennedy1947) | 1 | lco-sm-744-r60-r6c15 v1 | T1 timeout-safe: EDGE_RESERVE_MIN 60 -> 90 (+ tie-break reserve), 27B deadline NB_T0+5.5 h -> 5.0 h, + REHEARSAL_N 300 | commit only; never submit | no | | pushed Dec 17 ~16:40 UTC |
+| lco-ak-r6c15-r90 (akennedy1947) | 1 | lco-sm-744-r60-r6c15 v1 | T1 timeout-safe (same two runtime edits, no rehearsal); fallback for tonight's branch D/E in docs/tonight-plan.md | ~r6c15 if r6c fits; trades a little 27B coverage and late-stage time for margin | no (held for tonight) | | pushed Dec 17 ~16:40 UTC |
 
 Notes
 - Forks also set `is_private: true`, `enable_internet: false` (banany338 source had internet on), `machine_shape: NvidiaTeslaT4` (= T4 x2). Not counted as "changes".
