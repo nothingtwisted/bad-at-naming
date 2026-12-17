@@ -154,3 +154,21 @@ our TacoTaco1); confirm with Nate that this is how teams are counted.
 - Still PENDING, not yet scored: 60016193 lco-sm-744-r60-r6c15 (submitted 8:57 AM CT, ~1 h 22 min ago),
   60016598 lco-sm-744-r60-r6c25 (9:08 AM CT, ~1 h 11 min ago).
 - The five earlier scored runs remain COMPLETE with the scores recorded above; no errors.
+
+## Snapshot Thu Dec 17 2026, ~11:23 AM CT (Tada): two new team submissions, both pending
+
+| checked (CT) | team (exact) | rank | public score | entries | last submit (UTC) | change |
+|---|---|---|---|---|---|---|
+| Thu Dec 17 2026, ~11:23 AM CT | LCO Make No Mistakes | 469 | 0.744 | 6 | 2026-12-16 21:30:14 UTC (Wed Dec 16, 3:30 PM CT) | unchanged (rank only) |
+| Thu Dec 17 2026, ~11:23 AM CT | LCO \| 🥴 Bad at Naming | 232 | 0.744 | 11 | 2026-12-16 23:14:38 UTC (Wed Dec 16, 5:14 PM CT) | unchanged (rank only) |
+| Thu Dec 17 2026, ~11:23 AM CT | TacoTaco1 | 3761 | 0.712 | 7 | 2026-12-16 20:12:52 UTC (Wed Dec 16, 2:12 PM CT) | unchanged (rank only) |
+
+- Leaderboard CSV snapshot 17:23:34 UTC (11:23 AM CT), Kaggle CLI. No LCO-prefix team appeared or disappeared; TacoTaco1 still present. Member lists unchanged.
+- Our team's standing: better of Bad at Naming 0.744 and TacoTaco1 0.712 = 0.744. Gap to LCO Make No Mistakes (0.744): 0.000 (tie).
+- Change logged: two new submissions from our Kaggle team since the ~10:20 AM CT check (logged by SM in ledger.md), both PENDING, not yet scored:
+  - 60019270 lco-sm-744-r60-r6c30 (r60 + public 27B closest reader replacing GSQ, share 0.30), submitted 10:29 AM CT (16:29 UTC)
+  - 60020594 lco-sm-744-r60-r6c15-fam20 (r6c15 + end within-family re-rank with 27B probs, w=0.2), submitted 11:12 AM CT (17:12 UTC)
+- Still PENDING, not yet scored: 60016193 lco-sm-744-r60-r6c15 (submitted 8:57 AM CT, ~2 h 26 min ago),
+  60016598 lco-sm-744-r60-r6c25 (9:08 AM CT, ~2 h 15 min ago),
+  60018812 lco-sm-744-r60-r6c15 copy 2 (10:13 AM CT, ~1 h 10 min ago).
+- The five earlier scored runs remain COMPLETE with the scores recorded above; no errors.
