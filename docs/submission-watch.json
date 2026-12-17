@@ -50,7 +50,10 @@
  "59984152": {
   "desc": "lco-sm-744-r60-nokimi-hz0: slot-3 base + HOUSE_ZERO stack -> off",
   "submitted": "2026-12-16T23:06:32.783000+00:00",
-  "last_pending": "2026-12-17T05:37:10.512682+00:00"
+  "last_pending": "2026-12-17T05:44:19.986402+00:00",
+  "landed": "2026-12-17T05:45:20.444188+00:00",
+  "score": "0.739",
+  "error": ""
  },
  "59984292": {
   "desc": "lco-sm-744-r60-nokimi copy 2 (runtime draw)",

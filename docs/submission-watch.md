@@ -11,3 +11,4 @@ Landed in (last seen pending, first seen complete], UTC. Runtime = landed - subm
 | 59980943 | lco-sm-744-r60-nokimi: guarded 0.744, reserve 60 + skip Kimi vote | 12-16 20:19:58 | 12-17 03:12:48 | 12-17 03:13:48 | 6.89 | 0.5 | 0.739 |  |
 | 59982631 | lco-ak-744-clmgate-r60-nokimi: r60-nokimi + kirilltym GPT-5.6 class-LM agreement gate | 12-16 21:35:24 | 12-17 04:18:25 | 12-17 04:19:26 | 6.73 | 0.5 | 0.739 |  |
 | 59984292 | lco-sm-744-r60-nokimi copy 2 (runtime draw) | 12-16 23:14:38 | 12-17 05:36:10 | 12-17 05:37:10 | 6.37 | 0.5 | 0.739 |  |
+| 59984152 | lco-sm-744-r60-nokimi-hz0: slot-3 base + HOUSE_ZERO stack -> off | 12-16 23:06:32 | 12-17 05:44:19 | 12-17 05:45:20 | 6.64 | 0.5 | 0.739 |  |
