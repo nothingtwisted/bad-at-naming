@@ -11,9 +11,9 @@ should **spread risk**: the public score is our best entry, one hit is enough.
 | r6c25 (60016598) | 15:08 | ~5:10 PM |
 | r6c15 copy 2 (60018812) | 16:13 | ~6:15 PM |
 | r6c30 (60019270) | 16:29 | ~6:30 PM |
-| r6c15-fam20 (slot 5, held) | after its rehearsal | likely 8-10 PM if it goes today |
+| r6c15-fam20 (60020594) | 17:12 | ~7:15 PM |
 
-**So stagger tonight:** by ~6:30 PM we know all three shares (0.15 x2, 0.25, 0.30). Submit 3 at ~6:30 PM, **hold 2 until ~9-10 PM** for fam20 (if it goes in today's last slot).
+**So stagger tonight:** by ~6:30 PM we know all three shares (0.15 x2, 0.25, 0.30). Submit 3 at ~6:30 PM, **hold 2 until fam20 lands (~7:15 PM, allow to ~9 PM)**.
 Hard stop for the held 2: 11:30 PM CST (leave margin for a failed push).
 
 Noise: one public score moves ~0.005 on chance (alexchilton, review-index.md). Treat +0.001/+0.002 as a tie.
