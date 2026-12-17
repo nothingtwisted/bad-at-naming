@@ -42,7 +42,8 @@ One row per pushed kernel version. Score column filled only from `kaggle competi
 | lco-r6c-envtest | 1 | ours | r6c stage on 54 train rows in r60's docker image; not a submission | n/a | no | | ~3 min, 54/54 ok |
 | lco-27b-blend-eval | 1 | ours (CPU) | 27B fold-0 blend gain over stack_oof / readers / readers+native; not a submission | n/a | no | | CPU minutes |
 | lco-sm-744-r60-r6c15-rehearsal | 1 | lco-sm-744-r60 v1 | r6c15 + REHEARSAL_N 0 -> 300 | commit only; never submit | no | | |
-| lco-sm-744-r60-r6c15 | 1 | lco-sm-744-r60 v1 | GSQ 27B -> public 27B closest reader (tarunnn123), gsq_share 0.0325 -> 0.15 | +0.005 to +0.02 offline (see findings) | no | | |
+| lco-sm-744-r60-r6c15 | 1 | lco-sm-744-r60 v1 | GSQ 27B -> public 27B closest reader (tarunnn123), gsq_share 0.0325 -> 0.15 | +0.005 to +0.02 offline (see findings) | Dec 17 14:57 UTC, ref 60016193 | | |
+| lco-sm-744-r60-r6c25 | 1 | lco-sm-744-r60 v1 | same swap, gsq_share 0.0325 -> 0.25 | similar; stack proxy flatter at 0.2-0.3 | Dec 17 15:08 UTC, ref 60016598 | | |
 
 Notes
 - Forks also set `is_private: true`, `enable_internet: false` (banany338 source had internet on), `machine_shape: NvidiaTeslaT4` (= T4 x2). Not counted as "changes".
