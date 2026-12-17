@@ -172,3 +172,21 @@ our TacoTaco1); confirm with Nate that this is how teams are counted.
   60016598 lco-sm-744-r60-r6c25 (9:08 AM CT, ~2 h 15 min ago),
   60018812 lco-sm-744-r60-r6c15 copy 2 (10:13 AM CT, ~1 h 10 min ago).
 - The five earlier scored runs remain COMPLETE with the scores recorded above; no errors.
+
+## Snapshot Thu Dec 17 2026, ~5:24 PM CT (Tada): two team submissions scored (0.719, 0.733); Bad at Naming entries 11 -> 13
+
+| checked (CT) | team (exact) | rank | public score | entries | last submit (UTC) | change |
+|---|---|---|---|---|---|---|
+| Thu Dec 17 2026, ~5:24 PM CT | LCO Make No Mistakes | 513 | 0.744 | 6 | 2026-12-16 21:30:14 UTC (Wed Dec 16, 3:30 PM CT) | unchanged (rank only) |
+| Thu Dec 17 2026, ~5:24 PM CT | LCO \| 🥴 Bad at Naming | 246 | 0.744 | 13 | 2026-12-17 15:08:01 UTC (Thu Dec 17, 9:08 AM CT) | entries 11 -> 13, score unchanged at 0.744 |
+| Thu Dec 17 2026, ~5:24 PM CT | TacoTaco1 | 3816 | 0.712 | 7 | 2026-12-16 20:12:52 UTC (Wed Dec 16, 2:12 PM CT) | unchanged (rank only) |
+
+- Leaderboard CSV snapshot 23:24:04 UTC (5:24 PM CT), Kaggle CLI. No LCO-prefix team appeared or disappeared; TacoTaco1 still present. Member lists unchanged.
+- Our team's standing: better of Bad at Naming 0.744 and TacoTaco1 0.712 = 0.744. Gap to LCO Make No Mistakes (0.744): 0.000 (tie).
+- Change logged: two of our pending submissions scored COMPLETE, neither above our 0.744:
+  - 60016193 lco-sm-744-r60-r6c15 (r60 + public 27B closest reader replacing GSQ, share 0.15), submitted 8:57 AM CT: **0.719**; landed between 4:58 PM and 4:59 PM CT, ~8.03 h after submit (docs/submission-watch.md).
+  - 60016598 lco-sm-744-r60-r6c25 (same swap, share 0.25), submitted 9:08 AM CT: **0.733**; landed between 5:00 PM and 5:01 PM CT, ~7.88 h after submit (docs/submission-watch.md).
+- Still PENDING, not yet scored: 60018812 lco-sm-744-r60-r6c15 copy 2 (submitted 10:13 AM CT, ~7 h 11 min ago),
+  60019270 lco-sm-744-r60-r6c30 (10:29 AM CT, ~6 h 55 min ago),
+  60020594 lco-sm-744-r60-r6c15-fam20 (11:12 AM CT, ~6 h 12 min ago).
+- No new submissions from our Kaggle team since 60020594 (11:12 AM CT). The earlier scored runs remain COMPLETE with the scores recorded above; no errors.
