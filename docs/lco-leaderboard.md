@@ -261,7 +261,7 @@ rival's last run (latest 10:41 PM CT Thu) is past the 9 h limit, so the board is
 | rank | team # | team name | public | Wed Dec 16 4:48 PM |
 |---|---|---|---|---|
 | 1 | 3 | Bad at Naming (us) | 0.752 | 0.738 |
-| 2 | 1 | 阿尔法 أوميغا | 0.746 | 0.743 |
+| 2 | 1 | Alpha Omega (阿尔法 أوميغا‎) | 0.746 | 0.743 |
 | 3= | 2 | Claude Gave Up, So Did We | 0.744 | 0.743 |
 | 3= | 4 | Team 4 Claude (provisional) | 0.744 | 0.743 |
 | 3= | 6 | LCO Make No Mistakes | 0.744 | 0.744 |

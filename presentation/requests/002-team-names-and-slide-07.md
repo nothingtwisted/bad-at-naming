@@ -9,18 +9,18 @@ Use these names instead (source: `docs/lco-leaderboard.md`, section "Hackathon t
 | team # | name on screen | Wed Dec 16 | Fri Dec 18 (final) |
 |---|---|---|---|
 | 3 | Bad at Naming (us) | 0.738 | 0.752 |
-| 1 | 阿尔法 أوميغا | 0.743 | 0.746 |
+| 1 | Alpha Omega (阿尔法 أوميغا‎) | 0.743 | 0.746 |
 | 2 | Claude Gave Up, So Did We | 0.743 | 0.744 |
 | 4 | Team 4 Claude | 0.743 | 0.744 |
 | 6 | Make No Mistakes | 0.744 | 0.744 |
 | 5 | It was Claude After All | 0.739 | 0.743 |
 
 - Mapping to the current arrays (`scores=[.744,.743,.743,.743,.739,.744]`, `morning=[.744,.746,.744,.744,.743,.752]`):
-  index 0 = Make No Mistakes, 1 = 阿尔法 أوميغا, 2 and 3 = Claude Gave Up, So Did We / Team 4 Claude (same scores, either order),
+  index 0 = Make No Mistakes, 1 = Alpha Omega (阿尔法 أوميغا‎), 2 and 3 = Claude Gave Up, So Did We / Team 4 Claude (same scores, either order),
   4 = It was Claude After All, 5 = us. Check the Wednesday value for us: the story table uses 0.738 at Dec 16 4:48 PM
   (0.744 only from 6:16 PM that evening); keep whichever matches the snapshot the chapter claims to show.
 - Team 4 has **not confirmed** its name; "Team 4 Claude" is provisional. Keep the name in one constant so it is a one-line swap.
-- Team 1's name mixes Chinese and Arabic script (Arabic is right-to-left). Check it renders in the canvas font stack
+- Team 1's name mixes Chinese and Arabic script (Arabic is right-to-left; it means "Alpha Omega" and broke markdown table rendering for SM, so docs write "Alpha Omega (...)"). Check it renders in the canvas font stack
   offline (no web fonts; fall back to system fonts that cover CJK + Arabic, e.g. "Microsoft YaHei", "Segoe UI") and
   that it doesn't get mirrored or clipped. Verify by screenshot.
 - Update any other place that says Team A-E or "five other teams" (README, FRIDAY-GPT.md, recording cues, narration text) to match.

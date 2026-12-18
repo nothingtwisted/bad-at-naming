@@ -145,7 +145,7 @@ Ranked by story value. Top 3 fit the video.
   | team | Dec 16 4:48 PM | Fri 8:20 AM | change |
   |---|---|---|---|
   | **Bad at Naming (us)** | 0.738 (last) | **0.752** (first) | +0.014 |
-  | 阿尔法 أوميغا (Team 1) | 0.743 | 0.746 | +0.003 (new best submitted overnight, ~9:15 PM CT) |
+  | Alpha Omega (阿尔法 أوميغا‎) (Team 1) | 0.743 | 0.746 | +0.003 (new best submitted overnight, ~9:15 PM CT) |
   | Claude Gave Up, So Did We (Team 2) | 0.743 | 0.744 | +0.001 |
   | Team 4 Claude (Team 4; name provisional) | 0.743 | 0.744 | +0.001 |
   | Make No Mistakes | 0.744 | 0.744 | none (last submit Thu 2:04 PM CT) |
