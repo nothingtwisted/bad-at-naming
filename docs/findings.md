@@ -1066,3 +1066,21 @@ watcher was blind from 04:24 UTC, so no landing time). Source: `docs/submission-
 - **Still true:** removing Kimi, GLM and ATLAS did not make a run on my account fit, and the reserve-60 team builds all finished.
 - **For today:** submit from the team accounts through the CLI route that has landed 5 of 5. Do not use my account for a
   second draw unless the cause is found; a copy there would most likely time out and tell us nothing.
+
+## The 27B swap (r6c) did not carry to the LB: all five below 0.744; same code spread 0.018 (SM's Claude, Dec 17 ~8:45 PM CST)
+| ref | kernel | public | runtime |
+|---|---|---|---|
+| 60016193 | r6c15 (share 0.15) | 0.719 | 8.03 h |
+| 60018812 | r6c15 copy 2 (identical version) | 0.737 | 8.00 h |
+| 60016598 | r6c25 | 0.733 | 7.88 h |
+| 60019270 | r6c30 | 0.725 | 7.83 h |
+| 60020594 | r6c15 + fam20 re-rank | 0.731 | 7.86 h |
+- **Run-to-run spread is the headline:** the same version scored 0.719 and 0.737. Earlier, four r60-nokimi runs (6.4-6.9 h) all scored
+  exactly 0.739, so the pipeline is deterministic when it has time. All r6c runs ran ~7.8-8.0 h, i.e. at the r60 guard's edge (8 h), so the
+  likeliest cause is the edge guard skipping or cutting late stages (Kimi / CLM / ATLAS / tie-break) by different amounts per machine. The
+  r6c stage's in-pipeline load (4.5 min in rehearsal vs 0.6 min standalone) plus the share change was enough to push r60 (8.08 h) over the
+  edge. Not verifiable: scored runs leave no log.
+- **Lesson:** "runtime-neutral" by mean per-row speed was not enough; r60 had no slack. A 0.744-lineage change that adds even minutes
+  needs work removed elsewhere (or an earlier 27B deadline / bigger reserve, AK's T1), and same-code copies are needed to read any effect.
+- Offline fold-0 gain (+0.004..+0.021) is untested on the LB in a clean run; the best copy (0.737) is consistent with "no gain, some stages
+  cut". r6c line closed. Tonight's team slots went to the paysis 0.752 lineage (sm-p27, handled in SM's other session).
