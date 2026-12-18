@@ -82,16 +82,19 @@
  "60018812": {
   "desc": "lco-sm-744-r60-r6c15 copy 2 (timeout hedge, same version)",
   "submitted": "2026-12-17T16:13:14.950000+00:00",
-  "last_pending": "2026-12-17T23:01:17.045944+00:00"
+  "last_pending": "2026-12-18T00:12:30.878526+00:00",
+  "landed": "2026-12-18T00:13:30.984150+00:00",
+  "score": "0.737",
+  "error": ""
  },
  "60020594": {
   "desc": "lco-sm-744-r60-r6c15-fam20: r6c15 + end within-family re-rank with 27B probs, w=0.2",
   "submitted": "2026-12-17T17:12:45.950000+00:00",
-  "last_pending": "2026-12-17T23:01:17.045944+00:00"
+  "last_pending": "2026-12-18T00:13:30.984150+00:00"
  },
  "60019270": {
   "desc": "lco-sm-744-r60-r6c30: r60 + public 27B closest reader replacing GSQ, share 0.30",
   "submitted": "2026-12-17T16:29:19.563000+00:00",
-  "last_pending": "2026-12-17T23:01:17.045944+00:00"
+  "last_pending": "2026-12-18T00:13:30.984150+00:00"
  }
 }

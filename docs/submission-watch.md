@@ -14,3 +14,4 @@ Landed in (last seen pending, first seen complete], UTC. Runtime = landed - subm
 | 59984152 | lco-sm-744-r60-nokimi-hz0: slot-3 base + HOUSE_ZERO stack -> off | 12-16 23:06:32 | 12-17 05:44:19 | 12-17 05:45:20 | 6.64 | 0.5 | 0.739 |  |
 | 60016193 | lco-sm-744-r60-r6c15: r60 + public 27B closest reader (tarunnn123) replacing GSQ, share 0.15 | 12-17 14:57:12 | 12-17 22:58:14 | 12-17 22:59:14 | 8.03 | 0.5 | 0.719 |  |
 | 60016598 | lco-sm-744-r60-r6c25: r60 + public 27B closest reader (tarunnn123) replacing GSQ, share 0.25 | 12-17 15:08:01 | 12-17 23:00:16 | 12-17 23:01:17 | 7.88 | 0.5 | 0.733 |  |
+| 60018812 | lco-sm-744-r60-r6c15 copy 2 (timeout hedge, same version) | 12-17 16:13:14 | 12-18 00:12:30 | 12-18 00:13:30 | 8.00 | 0.5 | 0.737 |  |
