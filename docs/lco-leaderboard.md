@@ -251,3 +251,19 @@ our TacoTaco1); confirm with Nate that this is how teams are counted.
 - Change logged: slot 5 scored. 60044053 lco-sm-p27-r60 copy 3 (runtime draw), submitted Thu Dec 17, 11:12 PM CT (05:12:43 UTC): PENDING -> COMPLETE, public score **0.726**. Landed Fri Dec 18, 7:12-7:13 AM CT (13:12:35-13:13:35 UTC, docs/submission-watch.md), submit-to-score 8.01 h. No error. Below our 0.752, so our standing is unchanged.
 - No new or pending submissions from our Kaggle team (nitramnaes) at this check; all earlier runs remain as recorded at ~7:00 AM CT.
 - Nothing was submitted, pushed or changed on Kaggle.
+
+## Hackathon team names and final standings, Fri Dec 18 2026, ~9:00 AM CT (SM)
+
+Team names from SM (Dec 18). Team 4 has not confirmed its name; "Team 4 Claude" is a provisional label.
+Scores = best public row over each team's members (leaderboard CSV 14:58 UTC). Submissions are closed and every
+rival's last run (latest 10:41 PM CT Thu) is past the 9 h limit, so the board is final barring a rescore.
+
+| rank | team # | team name | public | Wed Dec 16 4:48 PM |
+|---|---|---|---|---|
+| 1 | 3 | Bad at Naming (us) | 0.752 | 0.738 |
+| 2 | 1 | 阿尔法 أوميغا | 0.746 | 0.743 |
+| 3= | 2 | Claude Gave Up, So Did We | 0.744 | 0.743 |
+| 3= | 4 | Team 4 Claude (provisional) | 0.744 | 0.743 |
+| 3= | 6 | LCO Make No Mistakes | 0.744 | 0.744 |
+| 6 | 5 | It was Claude After All | 0.743 | 0.739 |
+

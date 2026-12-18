@@ -145,15 +145,15 @@ Ranked by story value. Top 3 fit the video.
   | team | Dec 16 4:48 PM | Fri 8:20 AM | change |
   |---|---|---|---|
   | **Bad at Naming (us)** | 0.738 (last) | **0.752** (first) | +0.014 |
-  | Team 1 | 0.743 | 0.746 | +0.003 (new best submitted overnight, ~9:15 PM CT) |
-  | Team 2 | 0.743 | 0.744 | +0.001 |
-  | Team 4 | 0.743 | 0.744 | +0.001 |
+  | 阿尔法 أوميغا (Team 1) | 0.743 | 0.746 | +0.003 (new best submitted overnight, ~9:15 PM CT) |
+  | Claude Gave Up, So Did We (Team 2) | 0.743 | 0.744 | +0.001 |
+  | Team 4 Claude (Team 4; name provisional) | 0.743 | 0.744 | +0.001 |
   | Make No Mistakes | 0.744 | 0.744 | none (last submit Thu 2:04 PM CT) |
-  | Team 5 | 0.739 | 0.743 | +0.004 |
+  | It was Claude After All (Team 5) | 0.739 | 0.743 | +0.004 |
 
-  Spread 0.743-0.752 = 0.009: **everyone is inside the 0.01 vote rule.** Use real team names on screen if
-  the organiser's list gives them; otherwise "five other teams". Team 2 and Team 5 had submissions late
-  Thursday night that may still land before 10 AM: re-check the board at the freeze before quoting.
+  Spread 0.743-0.752 = 0.009: **everyone is inside the 0.01 vote rule.** Team names are in
+  `docs/lco-leaderboard.md` (Dec 18); Team 4 has not confirmed its name yet. Board is final as of 9:00 AM CT
+  (all rival runs past the 9 h limit; Team 2's 8:30 AM change was an account merge, score unchanged).
 - We are about rank 129 of ~10,200 teams on the public board; the public ceiling at the freeze is 0.754.
 
 ### 5b. The final night *(insight; strongest new material)*
