@@ -30,5 +30,28 @@
   "landed": "2026-12-17T02:25:03.688710+00:00",
   "score": "",
   "error": "Your submission notebook exceeded the allowed runtime. Review the competition's Code Requirements page for the time limits. Note that the hidden dataset can be larger/smaller/different than the public dataset."
+ },
+ "60031006": {
+  "desc": "lco-gb-p27-r60 copy 2 (timeout hedge)",
+  "submitted": "2026-12-17T23:13:45.347000+00:00",
+  "last_pending": "2026-12-18T06:11:08.981163+00:00"
+ },
+ "60031000": {
+  "desc": "lco-gb-p27-r60: paysis 0.752 + edge guard r60",
+  "submitted": "2026-12-17T23:13:32.697000+00:00",
+  "last_pending": "2026-12-18T06:11:08.981163+00:00"
+ },
+ "60031237": {
+  "desc": "lco-gb-p27-r120: paysis 0.752 + edge guard reserve 120 (safe)",
+  "submitted": "2026-12-17T23:24:09.753000+00:00",
+  "last_pending": "2026-12-18T04:50:37.385043+00:00",
+  "landed": "2026-12-18T06:11:08.981163+00:00",
+  "score": "0.744",
+  "error": ""
+ },
+ "60031270": {
+  "desc": "lco-gb-p27-r30: paysis 0.752 + edge guard reserve 30 (max score)",
+  "submitted": "2026-12-17T23:25:35.010000+00:00",
+  "last_pending": "2026-12-18T06:11:08.981163+00:00"
  }
 }
