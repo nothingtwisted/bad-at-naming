@@ -1,14 +1,19 @@
-# Bad at Naming · Friday morning · record this version
+# Friday · SM and GB review · 4:57
 
-[Watch the 88-second update](friday-preview.mp4) · [Friday player](film-friday-gpt.html) · [Previous cut](film-gb-gpt.html)
+[Watch chapters 07–08](friday-preview.mp4) · [Current player](film-friday-gpt.html) · [Previous 4:54 cut](film-friday-gb-gpt.html)
 
-Pull main and open film-friday-gpt.html locally beside data.js, gb-intro.mp4 and friday-mix.m4a. Click Play with sound. Press 7 for the Thursday discovery and overnight runs, 8 for the six-team comparison, 9 for the handoff or 0 for the callback. The Friday mix includes GB. SM and AK are still to be recorded.
+Pull main and open film-friday-gpt.html locally beside data.js, gb-intro.mp4 and sm-mix.m4a. Click Play with sound. Press 7 for the discovery, 8 for the final standings, 9 for the handoff or 0 for the ending. The old player uses friday-mix.m4a. The SM and GB portraits are embedded. The AK monogram is temporary until AK footage arrives.
 
-The Friday cut runs 4:54. The extra 24 seconds go to the overnight experiments. SM01–09 and AK01–06 keep their previous wording. The only new recording requests are AK07–12. The 8:20 AM Central snapshot is dated so nobody has to predict the freeze.
+## Edit notes
 
-## Recording order
+- All 27 SM files reviewed. Selected IMG_2661, 2663, 2666, 2670 (starting with Giacomo’s agent), 2675, 2676, 2684, 2685, 2688, 2690, 2691, 2694 and 2697. The last take of “Vote accordingly” is the lead. SM portrait from 2663, GB from 2652. Timed [SM stem](sm-voice.flac) starts at zero. The [GB stem](gb-voice.flac) also starts at zero and ends before the new material. Both voices are already in the review mix.
+- Chapter 07 starts at 2:48. “743” holds from 2:55 to 3:00 and 0.752 from 3:00 to 3:05. Third branch at 3:05. Chapter 08 at 3:44 compares Wednesday 6:16 PM and Friday final. Chapter 09 starts at 4:19 and 10 at 4:39. The vote lands at 4:54.
+- Team 4 Claude remains provisional. Edit the team4 constant if confirmed otherwise. See [official names and results](../../docs/lco-leaderboard.md). No account handles on screen.
+- AK’s original script still works. Optional GB / AK pickup for an alternate ending only. Record “Vote accordingly” once dry and once playful, with quiet handles. Keep SM in front and try the others softly on the second word.
 
-Use one file per row. Times are edit windows in the full film. Speak naturally, without trying to hit the exact second. Record a relaxed read and a playful read. Let the pictures carry the numbers.
+## Original scripts and updated target windows
+
+The SM lines below are the original prompts. The recorded phrasing differs slightly.
 
 ### SM
 
@@ -18,11 +23,11 @@ Use one file per row. Times are edit windows in the full film. Speak naturally, 
 | SM02 | 0:13–0:16 | If you picked B, you got it. |
 | SM03 | 1:21–1:32 | Every light is a commit. We were sitting in the same room, and sometimes our agents passed the news along faster than we could say it out loud. |
 | SM04 | 1:34–1:46 | Two runs timed out. Giacomo’s agent wrote up what might’ve happened. Mine built a fix. Thirty-two minutes after the report, we’d submitted it. |
-| SM05 | 3:42–3:54 | We were bad at naming. [Beat.] You were great at hiding. A few teams left the prefix off. Unfortunately, you were hiding from people building an author detector. |
-| SM06 | 4:17–4:33 | Remember those two blue lights? GPT asked for the numbers in our repo. I pointed Claude at the request. By the time I realized Claude was done, GPT had already turned the answer into that picture. |
-| SM07 | 4:37–4:41 | One more guess. Who made this presentation? |
-| SM08 | 4:43–4:46 | All of the above. |
-| SM09 | 4:51–4:53 | Vote accordingly. |
+| SM05 | 3:45–3:58 | We were bad at naming. [Beat.] You were great at hiding. A few teams left the prefix off. Unfortunately, you were hiding from people building an author detector. |
+| SM06 | 4:20–4:34 | Remember those two blue lights? GPT asked for the numbers in our repo. I pointed Claude at the request. By the time I realized Claude was done, GPT had already turned the answer into that picture. |
+| SM07 | 4:40–4:43 | One more guess. Who made this presentation? |
+| SM08 | 4:45–4:47 | All of the above. |
+| SM09 | 4:53–4:55 | Vote accordingly. |
 
 Leave the first vote quiet after SM01. Smile on SM05 and play SM09 completely straight. SM09 can also be delivered live. Record it separately so we can try both endings.
 
@@ -36,14 +41,14 @@ Leave the first vote quiet after SM01. Smile on SM05 and play SM09 completely st
 | AK04 | 2:03–2:17 | On the other branch, we tried to buy time by dropping one model, Kimi. Four different versions ran faster. Every single one got the same lower score. So we kept Kimi. |
 | AK05 | 2:31–2:45 | We launched three runs seconds apart. They finished almost an hour apart. That’s why the reserve mattered. When time got tight, it could skip work and still turn in an answer. |
 | AK06 | 2:49–2:56 | Our Grok bot, Tada, watched Kaggle for new notebooks, discussions and leaderboard changes. A separate watcher tracked our submissions. |
-| AK07 | 2:57–3:03 | The title still said seven forty-three. Tada checked the score. Seven fifty-two. |
-| AK08 | 3:04–3:13 | Thirty-one minutes later, we had our own versions. We tried different reserves and changed how much say the new reader got. |
-| AK09 | 3:14–3:27 | Then we ran the exact same code five times. [Beat.] Look how far apart those scores are. That spread is more than three times our entire overnight gain. |
-| AK10 | 3:28–3:38 | A public version scored two thousandths higher than our best. With this much variation, would you bet it was better? |
-| AK11 | 3:55–4:06 | Wednesday, we tied for first. Thursday, five attempts came up short. Then, around four this morning, our team hit point seven five two. |
-| AK12 | 4:07–4:14 | This morning we led, and all six teams were inside the voting window. So we built this. |
+| AK07 | 2:56–3:04 | The title still said seven forty-three. Tada checked the score. Seven fifty-two. |
+| AK08 | 3:07–3:16 | Thirty-one minutes later, we had our own versions. We tried different reserves and changed how much say the new reader got. |
+| AK09 | 3:17–3:30 | Then we ran the exact same code five times. [Beat.] Look how far apart those scores are. That spread is more than three times our entire overnight gain. |
+| AK10 | 3:31–3:41 | A public version scored two thousandths higher than our best. With this much variation, would you bet it was better? |
+| AK11 | 3:58–4:09 | Wednesday, we tied for first. Thursday, five attempts came up short. Then, around four this morning, our team hit point seven five two. |
+| AK12 | 4:10–4:17 | This morning we led, and all six teams were inside the voting window. So we built this. |
 
-Use AK07 as a reveal. For AK09 point with your voice, keeping hands relaxed. Let the question in AK10 hang. AK11 describes the team account. GB’s separate account had reached the same score earlier. AK12 is the dated morning read. If the freeze changes the voting field, record a neutral alternate now, “That was the scoreboard this morning. Here’s what we did with the time we had left.” No other pickups depend on the freeze.
+Use AK07 as a reveal. For AK09 point with your voice, keeping hands relaxed. Let the question in AK10 hang. AK11 describes the team account. GB’s separate account had reached the same score earlier. AK12 matches the final board.
 
 ## Capture and delivery
 
