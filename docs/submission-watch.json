@@ -106,26 +106,29 @@
  "60039246": {
   "desc": "lco-sm-p27-r30: p27 + edge guard reserve 30 (more late-stage time)",
   "submitted": "2026-12-18T02:46:42.093000+00:00",
-  "last_pending": "2026-12-18T08:27:44.205702+00:00"
+  "last_pending": "2026-12-18T10:08:59.674724+00:00"
  },
  "60039196": {
   "desc": "lco-sm-p27-r60-w30: p27-r60 + r27 weight 2.0 -> 3.0",
   "submitted": "2026-12-18T02:45:10.857000+00:00",
-  "last_pending": "2026-12-18T08:27:44.205702+00:00"
+  "last_pending": "2026-12-18T10:07:59.542333+00:00",
+  "landed": "2026-12-18T10:08:59.674724+00:00",
+  "score": "0.752",
+  "error": ""
  },
  "60039191": {
   "desc": "lco-sm-p27-r60 copy 2 (runtime draw, same version)",
   "submitted": "2026-12-18T02:45:02.590000+00:00",
-  "last_pending": "2026-12-18T08:27:44.205702+00:00"
+  "last_pending": "2026-12-18T10:08:59.674724+00:00"
  },
  "60039183": {
   "desc": "lco-sm-p27-r60: paysis 0.752 (r27 27B reader) + edge guard reserve 60",
   "submitted": "2026-12-18T02:44:54.833000+00:00",
-  "last_pending": "2026-12-18T08:27:44.205702+00:00"
+  "last_pending": "2026-12-18T10:08:59.674724+00:00"
  },
  "60044053": {
   "desc": "lco-sm-p27-r60 copy 3 (runtime draw)",
   "submitted": "2026-12-18T05:12:43.357000+00:00",
-  "last_pending": "2026-12-18T08:27:44.205702+00:00"
+  "last_pending": "2026-12-18T10:08:59.674724+00:00"
  }
 }
