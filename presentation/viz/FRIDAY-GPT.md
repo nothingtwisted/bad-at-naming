@@ -2,11 +2,11 @@
 
 [Watch chapters 07–08](friday-preview.mp4) · [Current player](film-friday-gpt.html) · [Previous 4:54 cut](film-friday-gb-gpt.html)
 
-Pull main and open film-friday-gpt.html locally beside data.js, gb-intro.mp4, sm-hidden.mp4 and sm-mix.m4a. Click Play with sound. Press 7 for the discovery, 8 for the final standings, 9 for the handoff or 0 for the ending. The old player uses friday-mix.m4a. The SM and GB portraits are embedded. The AK monogram is temporary until AK footage arrives.
+Pull main and open film-friday-gpt.html locally beside data.js, gb-intro.mp4, sm-hidden.mp4 and gbsm-mix.m4a. Click Play with sound. Press 7 for the discovery, 8 for the final standings, 9 for the handoff or 0 for the ending. The old player uses friday-mix.m4a. The SM and GB portraits are embedded. The AK monogram is temporary until AK footage arrives.
 
-## Additional recording plan
+## GB pickups · integrated
 
-Use [Additional recordings only](ADDITIONAL-RECORDINGS.md) for GB’s new Machine and handoff reads. Keep the current mix until these land. GB01 replaces the old Machine take and AK02. GB02 follows SM at 4:34–4:38.
+[75-second comparison](gb-pickups-review.mp4) starts with Machine, cuts to the handoff at 0:31 and replays the closing card at 1:09. SM leads solo first. On the replay GB joins on “accordingly.” The full film retains SM solo. GB01 replaces the old Machine take and AK02. GB02 follows SM at 4:34–4:38.
 
 | Film cue | GB01 beat |
 |---|---|
@@ -22,10 +22,10 @@ Use [Additional recordings only](ADDITIONAL-RECORDINGS.md) for GB’s new Machin
 
 - SM appears from 3:45.4 to 3:49.9, using IMG_2676 from 1.43 seconds. The clip is silent and follows the master voice mix. GB appears at 0:16.4. Suggested AK moment is the introduction to Tada at 2:49, with a clear space for the portrait to be designed around the footage.
 
-- All 27 SM files reviewed. Selected IMG_2661, 2663, 2666, 2670 (starting with Giacomo’s agent), 2675, 2676, 2684, 2685, 2688, 2690, 2691, 2694 and 2697. The last take of “Vote accordingly” is the lead. SM portrait from 2663, GB from 2652. Timed [SM stem](sm-voice.flac) starts at zero. The [GB stem](gb-voice.flac) also starts at zero and ends before the new material. Both voices are already in the review mix.
+- All 27 SM files reviewed. Selected IMG_2661, 2663, 2666, 2670 (starting with Giacomo’s agent), 2675, 2676, 2684, 2685, 2688, 2690, 2691, 2694 and 2697. The last take of “Vote accordingly” is the lead. SM portrait from 2663, GB from 2652. Timed [SM stem](sm-voice.flac) starts at zero. The [updated GB stem](gb-friday.flac) starts at zero and includes GB01 and GB02. The separate [GB vote](gb-vote.flac) is a clean four-second clip with speech starting around 0.84 seconds. Both voices are already in the review mix.
 - Chapter 07 starts at 2:48. “743” holds from 2:55 to 3:00 and 0.752 from 3:00 to 3:05. Third branch at 3:05. Chapter 08 at 3:44 compares Wednesday 6:16 PM and Friday final. Chapter 09 starts at 4:19 and 10 at 4:39. The vote lands at 4:54.
 - Team 4 Claude is confirmed. See [official names and results](../../docs/lco-leaderboard.md). No account handles on screen.
-- AK’s remaining script still works. Optional GB / AK pickup for an alternate ending only. Record “Vote accordingly” once dry and once playful, with quiet handles. Keep SM in front and try the others softly on the second word.
+- AK’s remaining script still works. GB’s vote is in. Optional AK pickup for an alternate ending only. Record “Vote accordingly” once dry and once playful, with quiet handles. Keep SM in front and try the others softly on the second word.
 
 ## Original scripts and updated target windows
 

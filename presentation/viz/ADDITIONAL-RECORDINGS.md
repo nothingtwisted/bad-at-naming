@@ -1,5 +1,7 @@
 # Additional recordings only
 
+GB01, GB02 and GB’s ending are received and edited. Only AK’s optional “Vote accordingly” remains on this sheet.
+
 **Giacomo · two audio clips.** Use the same mic and room as before if convenient. Leave two quiet seconds at either end. Send the original files without music. No camera needed.
 
 ## GB01 · The Machine · about 28 seconds
