@@ -178,3 +178,33 @@ a search-result summary; not verified.
 
 - **Overnight ceiling check (Thu Dec 17, 10:45 PM CT, exact; target push by 11:05 PM CT):** one-off read-only routine scheduled outside the normal 9 AM–5 PM CT hourly window. Checks whether any public notebook has a verified Public Score above 0.752 (paysis's five `p27lp*a45` sweeps, `aikhmelnytskyy` newest LoRA24+cl5 port, `sanpier/qwen3-8-27b-reader-weight-3-0`, `joey1d/ntl-auto-fork-paysis-pub27lp20-0-752`, and anything new in `scoreDescending`), appends conclusion-first to this file and one line per notebook to `docs/review-index.md`, and pushes with `"overnight 10:45 PM"` in the commit message before Sean's Claude reads at 11:12 PM CT.
 - **Pre-freeze morning check (Fri Dec 18, 7:00 AM CT, exact):** one-off read-only routine checking `docs/lco-leaderboard.md` (our overnight submissions 60039183, 60039191, 60039196, 60039246 plus any 5th slot, LCO Make No Mistakes, and GB's 4 runs on TacoTaco1) and the same public-ceiling check above 0.752 before the 10:00 AM CT freeze.
+
+## Overnight 10:45 PM CT check, Thu Dec 17 2026, ~10:50 PM CT (Tada, scheduled one-off, read-only)
+
+**nothing above 0.752**
+
+- Ceiling is still **paysis/ntl-743-pub27lp20, Public Score 0.752, Best Score 0.752 V1** (re-verified on its Kaggle page at ~10:47 PM CT). No checked notebook shows a verified Public Score above 0.752. Every candidate below is still **unscored** on its Kaggle page, so Sean's Claude should fall back to the current plan rather than wait on a new public result.
+- Method: kaggle kernels list (scoreDescending and dateRun), the logged-out Kaggle notebook pages (Public Score / Best Score), and source pulls (kaggle kernels pull -m) diffed against paysis/ntl-743-pub27lp20. A page with no "Public Score" field was read as unscored. Kaggle pages did not show a version number for unscored notebooks, so none is recorded for them. The scoreDescending order is not strictly by score (an EDA notebook sits at #2), so it was not used as proof by itself.
+- Nothing was submitted, pushed or changed on Kaggle.
+
+| notebook | page status (~10:47-10:50 PM CT) | last run (CT) | change vs paysis/ntl-743-pub27lp20 (source diff) |
+|---|---|---|---|
+| paysis/ntl-743-p27lp15a45 | **unscored** (no Public Score, no Best Score) | Thu Dec 17, 3:23 PM | ATLAS WEIGHT 0.44 -> 0.45; r27 w 2.0 -> 1.5 |
+| paysis/ntl-743-p27lp20a45 | **unscored** | Thu Dec 17, 3:24 PM | ATLAS WEIGHT 0.44 -> 0.45; r27 w stays 2.0 |
+| paysis/ntl-743-p27lp25a45 | **unscored** | Thu Dec 17, 3:25 PM | ATLAS WEIGHT 0.44 -> 0.45; r27 w 2.0 -> 2.5 |
+| paysis/ntl-743-p27lp30a45 | **unscored** | Thu Dec 17, 3:26 PM | ATLAS WEIGHT 0.44 -> 0.45; r27 w 2.0 -> 3.0 |
+| paysis/ntl-743-p27lp40a45 | **unscored** | Thu Dec 17, 3:27 PM | ATLAS WEIGHT 0.44 -> 0.45; r27 w 2.0 -> 4.0 |
+| aikhmelnytskyy/0-744-qwen27b-kimi-paired-atlas-tiebreak-lora24-cl | **newest version unscored**; page shows only Best Score 0.744 V40 (an older version, not the 0.752 port); page "6h ago" | Thu Dec 17, 4:54 PM | LoRA24 + cl5 sibling tie-break (CL6_M = 0.25) added on top of the paysis 0.752 (r27) base; ATLAS WEIGHT = 0.44; structural add-on, no base weight change found |
+| sanpier/qwen3-8-27b-reader-weight-3-0 | **current version unscored**; page shows only Best Score 0.744 V11 (older version); page "4h ago" | Thu Dec 17, 6:29 PM | only code change: r27 w 2.0 -> 3.0 (ATLAS unchanged); plus a new markdown header |
+| joey1d/ntl-auto-fork-paysis-pub27lp20-0-752 | **unscored** | Thu Dec 17, 8:26 PM | byte-identical to paysis/ntl-743-pub27lp20 (plain fork) |
+| bigbag1983/ntl-0752-fork (new) | **unscored** | Thu Dec 17, 8:49 PM | code identical to the base; adds a markdown credit cell saying it forks joey1d's fork |
+| zehaozhao/ntl-v41-pub752 (new) | **unscored** | Thu Dec 17, 9:14 PM | base + CUDA_VISIBLE_DEVICES=0,1 pin only (environment fix, same pipeline) |
+| zehaozhao/ntl-v42-pub752-w30 (new) | **unscored** | Thu Dec 17, 9:24 PM | base + GPU pin; r27 w 2.0 -> 3.0 |
+| zehaozhao/ntl-v44-pub752-tar27 (new) | **unscored** | Thu Dec 17, 9:40 PM | base + GPU pin; adds a second 27B reader r27b (adapter tarunnn123/ntl-run6a-final, w=2.0) next to r27 |
+| zehaozhao/ntl-v40-clm-claude-gated (new) | **unscored** | Thu Dec 17, 9:00 PM | not diffed (source not pulled); title suggests a Claude CLM gate |
+| mizeroluckygall/name-that-llm-27b-nf4-reader-in-the-0-743-stack (new) | **unscored** | Thu Dec 17, 10:35 PM | 0.743 lightningv08 stack with the 27B NF4 r27 reader (w=2.0) and GSQ share 0; differs from the paysis base only in output-check code, i.e. a re-implementation of the same idea |
+| yummyummy/ntl-beta-corrected-stack-fork-intercept-x0-5 (new) | **unscored** | Thu Dec 17, 8:05 PM | different stack (beta-corrected, intercept x0.5), not a paysis 0.752 variant |
+| banany338/name-that-llm-0-744-small-experiments-explained (V11 port of 0.752) | no Public Score for the latest version; Best Score 0.744 V8 | page "7h ago" | byte-identical port per the 4:15 PM check |
+| suyuchuan/name-that-llm-cpu-baseline-fold-honest-encoder | Best Score 0.515 V24 (far below) | Thu Dec 17, 9:16 PM | CPU baseline, not relevant |
+
+- Fallback note: since all weight sweeps and ports of 0.752 are unscored, there is no public evidence tonight that any r27 weight other than 2.0, or ATLAS 0.45, beats 0.752.
