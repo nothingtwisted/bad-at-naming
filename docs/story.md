@@ -1,13 +1,15 @@
-# Presentation story (draft, SM, Dec 17). Not a deck yet; gathering the arc
+# Presentation story (SM; final-results update Fri Dec 18 ~8:20 AM CT). Arc for the 5-minute vote
 
-Context: all six hackathon teams were within 0.738-0.744 on Dec 16, so the 0.01 rule covers everyone.
+Context: on Dec 16 all six hackathon teams were within 0.738-0.744 and we were last. **At the freeze we are first at 0.752**
+(next best 0.746), but all six are still within 0.009, so the 0.01 rule sends it to the vote.
 The live vote judges **originality, insight, clarity**. **5 minutes**, live, with at least one video segment.
 Audience: mostly technical. Rival teams appear by **team name** (e.g. "Make No Mistakes"), never by person or username.
 
 ## Thesis (one line)
 The task was to pick which of 18 LLMs wrote a passage. **We recruited the suspects as detectives**:
 Claude, Gemini, GPT and Grok worked as one team through a GitHub repo. The thing that decided our
-score was not the models. It was the clock.
+score was not the models. It was the clock, and then the dice: on the last night the same notebook
+scored anywhere from 0.726 to 0.752.
 
 ## Cast
 - Humans: Sean (SM, also "Star" in Tada's logs), Giacomo (GB), Austin (AK). Organiser: Nate.
@@ -23,7 +25,7 @@ score was not the models. It was the clock.
 | 0:00-0:20 | Hook: 18 suspects, we hired four of them | live |
 | 0:20-1:50 | The repo as nervous system + rival-lab panel | **video** (swimlane animation, voice-over) |
 | 1:50-3:20 | The clock | live, one chart |
-| 3:20-4:10 | Where we stood + what the experiments taught us | live, score timeline |
+| 3:20-4:10 | Where we stood + the final night (last -> first; same code, 0.026 spread) | live, score timeline |
 | 4:10-5:00 | Takeaways | live |
 
 ## Beats (full material; trim to the cut above)
@@ -136,7 +138,51 @@ Ranked by story value. Top 3 fit the video.
   Make No Mistakes went 0.491 -> 0.744 between Tue and Wed.
 - Dec 16 4:48 PM: **all six teams within 0.738-0.744, and we were last.**
 - Dec 16 6:16 PM: r60 lands at **0.744, tied for first**.
-- TODO: swap team numbers for team names once known.
+- Thu Dec 17: five r6c submissions all land below 0.744 (0.719-0.737). Still tied.
+- **Fri Dec 18, 4:07 AM: `p27-r60-w30` lands at 0.752. We are first.**
+- Board at ~8:20 AM CT Fri (public scores; leaderboard CSV; each team = best row over its members):
+
+  | team | Dec 16 4:48 PM | Fri 8:20 AM | change |
+  |---|---|---|---|
+  | **Bad at Naming (us)** | 0.738 (last) | **0.752** (first) | +0.014 |
+  | Team 1 | 0.743 | 0.746 | +0.003 (new best submitted overnight, ~9:15 PM CT) |
+  | Team 2 | 0.743 | 0.744 | +0.001 |
+  | Team 4 | 0.743 | 0.744 | +0.001 |
+  | Make No Mistakes | 0.744 | 0.744 | none (last submit Thu 2:04 PM CT) |
+  | Team 5 | 0.739 | 0.743 | +0.004 |
+
+  Spread 0.743-0.752 = 0.009: **everyone is inside the 0.01 vote rule.** Use real team names on screen if
+  the organiser's list gives them; otherwise "five other teams". Team 2 and Team 5 had submissions late
+  Thursday night that may still land before 10 AM: re-check the board at the freeze before quoting.
+- We are about rank 129 of ~10,200 teams on the public board; the public ceiling at the freeze is 0.754.
+
+### 5b. The final night *(insight; strongest new material)*
+- **The offline win that lost (Thu).** A public 27B reader trained on "host-closest" data looked like
+  +0.005 to +0.021 offline. Swapped into our 0.744, all five submissions scored **below** it:
+  0.719 / 0.737 (same code, twice) / 0.733 / 0.725 / 0.731. Offline proxies lied again, and this time the
+  sign was wrong.
+- **Tada's catch (Thu 4:15 PM).** The hourly watch found a 0.752 public notebook that every earlier
+  scan had skipped because its title still said "743". It adds one 27B reader to the public stack.
+  **~35 minutes from Tada's ping to three guarded forks committed clean on Kaggle**, one built for GB's
+  account to submit before the 6 PM quota reset.
+- **GB's account finally lands (Thu night).** 0 of 6 GB-account runs had finished, all via the browser. The
+  same code pushed via the CLI with pinned environment: 4 of 4 finished. So the cause was the route, not the
+  account. One of them scored 0.752, the first time GB's account counted.
+- **The dice (Fri early hours).** One notebook, five scored runs across two accounts:
+  **0.752, 0.744, 0.737, 0.728, 0.726**. A 0.026 spread on identical code, three times the 0.008 jump
+  that put us first. The public board is ~40% of the test, and run-to-run differences in how far the
+  27B reader gets before its time cap move answers. So "first by 0.006" is honest only with that caveat,
+  and the private board may reorder the top six.
+- **Reserve is a dose-response.** Same notebook, edge-guard reserve 30 / 60 / 120 min:
+  0.688 and 0.728 / 0.726-0.752 / 0.744. Too little reserve and a late stage gets cut mid-flight; a lot of
+  reserve gives up a stage but lands consistently. Insurance has a price, and we can now see it.
+- **The agent that stayed up.** The last slot was decided at 11:12 PM by Sean's Claude session alone:
+  it read Tada's 10:45 PM check (nothing scored above 0.752), compared the board with its 8:45 PM
+  snapshot, used the fallback and logged it. Same evening it found the laptop had been dropping into
+  standby whenever the monitors slept (event log), and held it awake until 3:15 AM so the overnight
+  jobs would run. A cloud watcher (GitHub Action) logged every landing to the minute.
+- Our best entry (0.752) is r27 weight 3.0; a public notebook reached 0.754 with weight 2.2, and both
+  are inside the same-code noise. Weight is not the story; variance is.
 
 ### 6. What the experiments taught us
 - Most ideas died, and we logged why: about 10 no-go headers in `findings.md`.
@@ -147,6 +193,9 @@ Ranked by story value. Top 3 fit the video.
   not supported. 3.7 vs 3.8 is hard because the two write almost identically.
 - Owned mistake: the auto-submit Action died on a missing `six` package and cost a slot. The fix went
   into CLAUDE.md so no agent repeats it.
+- **The 27B "closest" reader**: offline +0.005 to +0.021, live -0.007 to -0.025 against the 0.744 it
+  joined. Offline evidence from one fold of 29 prompts, against a live board that moves 0.026 on identical
+  code, could not tell those apart.
 
 ### 7. Takeaways (for the room, and for us at NRG)
 Each one is "what we'd do differently on Monday":
@@ -159,11 +208,11 @@ Each one is "what we'd do differently on Monday":
 3. **Cross-lab review, settled with evidence.** A second lab finds things the first misses, but most
    findings are hypotheses. Make claims cite file:line and resolve them in an append-only thread. NRG:
    use a different model as the PR/analysis reviewer, with a human deciding disputes.
-4. **Measure the runtime distribution, not one run.** One clean run proved nothing; the spread was about
-   1 h on identical code. NRG: Databricks/Airflow SLAs should budget for the slow tail and degrade
+4. **Measure the runtime and score distribution, not one run.** One clean run proved nothing: the spread
+   was about 1 h and 0.026 of score on identical code. NRG: Databricks/Airflow SLAs should budget for the slow tail and degrade
    gracefully (partial answer beats no answer), as the edge guard did.
-5. **Calibrate offline evaluation against a few live reads before trusting it.** Our proxy got the
-   sign right but the size wrong by about 8x. NRG: offline uplift estimates for product decisions need a
+5. **Calibrate offline evaluation against a few live reads before trusting it.** One proxy got the
+   sign right but the size wrong by about 8x; the 27B reader's proxy got the sign wrong. NRG: offline uplift estimates for product decisions need a
    live check (holdout/A-B) before they drive spend.
 6. **Bots for slow-moving external state.** Tada watched rivals hourly so humans didn't. NRG: scheduled
    watcher agents for competitor pricing, regulatory dockets, data-quality drift.
@@ -171,9 +220,10 @@ Each one is "what we'd do differently on Monday":
    paid compute, private repos) held across ~10 sessions and three vendors. NRG: one repo-level
    instruction file is how data governance reaches agents.
 
-## Volume (as of Dec 17 AM; refresh before the deck)
-29 experiment folders (+ `sm-27b-closest` in progress), ~52 Kaggle notebooks built, 44 ledger rows,
-18 scored submissions (11 team + 7 on GB's own account), GB's local runs 1-15, 60 dated findings, ~10 no-gos.
+## Volume (at the freeze, Fri Dec 18 AM)
+~270 commits in 4.5 days, 32 experiment folders, 62 Kaggle notebooks built, ~54 ledger rows,
+32 leaderboard entries (21 team + 11 on GB's own account), GB's local runs 1-15, 63 dated findings, ~10 no-gos.
+Score path: no score (Mon) -> 0.738 (Tue) -> 0.744 (Wed) -> 0.752 (Fri 4:07 AM).
 
 ## Visual ideas (for whoever builds it)
 - **Suspect chord diagram** (the problem): 18 labels on a circle grouped by lab, ribbons = confusions
@@ -187,7 +237,10 @@ Each one is "what we'd do differently on Monday":
   out by about 1 h; reserve-15/20 runs hit the wall, and r60 slips through.
 - **Commit swimlane** (video core): one lane per author (SM, GB, AK, Tada, Antigravity, bot), time on x,
   a dot per commit, arrows when one lane's commit triggers another's. Data: `git log`.
-- **Score timeline**: our best by time (none -> 0.738 -> 0.744) against rival teams' histories.
+- **Score timeline**: our best by time (none -> 0.738 -> 0.744 -> 0.752) against the five other teams;
+  ends with us on top but all six inside a shaded 0.01 band.
+- **The dice**: five dots for one notebook (0.726-0.752) on a score axis, with the 0.008 gap to first drawn
+  beside them for scale.
 - **Runtime strip plot**: landings per submission against the 9 h wall, coloured by reserve.
 - **Review-thread replay**: Gemini claim, Claude rebuttal, "Concede", shown as a chat.
 - **Model cards**: speed / calibration / best use for GPT, Gemini, Grok, Claude.
