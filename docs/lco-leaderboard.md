@@ -206,3 +206,7 @@ our TacoTaco1); confirm with Nate that this is how teams are counted.
   - 60019270 lco-sm-744-r60-r6c30 (r60 + public 27B closest reader replacing GSQ, share 0.30), submitted 10:29 AM CT: **0.725**.
   - 60020594 lco-sm-744-r60-r6c15-fam20 (r6c15 + end within-family re-rank with 27B probs, w=0.2), submitted 11:12 AM CT: **0.731**.
 - No new submissions from our Kaggle team since 60020594 (11:12 AM CT).
+
+## Scheduled one-off pre-freeze check (added Thu Dec 17 2026, ~9:01 PM CT, Tada)
+
+- **Fri Dec 18 2026, 7:00 AM CT (exact):** one-off read-only routine scheduled outside the normal 9 AM–5 PM CT hourly window to snapshot LCO Make No Mistakes, Bad at Naming (including overnight refs 60039183, 60039191, 60039196, 60039246 and any 5th slot), and TacoTaco1 (GB's 4 runs), plus a public-ceiling check above 0.752 before the 10:00 AM CT freeze.
