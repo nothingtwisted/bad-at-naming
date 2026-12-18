@@ -1,5 +1,9 @@
 # Bad at Naming · Friday morning · record this version
 
+[Watch the 88-second update](friday-preview.mp4) · [Friday player](film-friday-gpt.html) · [Previous cut](film-gb-gpt.html)
+
+Pull main and open film-friday-gpt.html locally beside data.js, gb-intro.mp4 and friday-mix.m4a. Click Play with sound. Press 7 for the Thursday discovery and overnight runs, 8 for the six-team comparison, 9 for the handoff or 0 for the callback. The Friday mix includes GB. SM and AK are still to be recorded.
+
 The Friday cut runs 4:54. The extra 24 seconds go to the overnight experiments. SM01–09 and AK01–06 keep their previous wording. The only new recording requests are AK07–12. The 8:20 AM Central snapshot is dated so nobody has to predict the freeze.
 
 ## Recording order
