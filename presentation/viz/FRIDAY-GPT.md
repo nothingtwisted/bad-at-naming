@@ -1,8 +1,28 @@
-# Friday · SM and GB review · 4:57
+# Friday · Full team review · 4:57
 
-[Watch chapters 07–08](friday-preview.mp4) · [Current player](film-friday-gpt.html) · [Previous 4:54 cut](film-friday-gb-gpt.html)
+[AK, standings and ending preview](team-preview.mp4) · [Current player](film-friday-gpt.html) · [Previous 4:54 cut](film-friday-gb-gpt.html)
 
-Pull main and open film-friday-gpt.html locally beside data.js, gb-intro.mp4, sm-hidden.mp4 and gbsm-mix.m4a. Click Play with sound. Press 7 for the discovery, 8 for the final standings, 9 for the handoff or 0 for the ending. The old player uses friday-mix.m4a. The SM and GB portraits are embedded. The AK monogram is temporary until AK footage arrives.
+Pull main and open film-friday-gpt.html locally beside data.js, gb-intro.mp4, sm-hidden.mp4, ak-watch.mp4 and team-mix.m4a. Click Play with sound. Press 7 for the discovery, 8 for the final standings, 9 for the handoff or 0 for the ending. The old player uses friday-mix.m4a. All three portraits are embedded. SM leads the vote solo.
+
+## AK · integrated from camera audio
+
+All planned lines are covered. No separate audio is required. AK02 was retired for GB01. Only the optional alternate “Vote accordingly” is outstanding. The [AK voice stem](ak-voice.flac) starts at film zero, as do the SM and GB stems. Use team-mix.m4a for playback. It includes the voices and ducked instrumental. The older preview links below predate AK.
+
+| Cue | IMG source | Film start |
+|---|---|---|
+| AK01 | 6847 | 0:39 |
+| AK03 | 6855, 6857 | 1:50 |
+| AK04 | 6859, 6860 | 2:05 |
+| AK05 | 6863, 6865 | 2:31 |
+| AK06 | 6866 | 2:49 |
+| AK07 | 6869 | 2:57 |
+| AK08 | 6872, 6875 | 3:06 |
+| AK09 | 6878, 6881 | 3:17 |
+| AK10 | 6884 | 3:32 |
+| AK11 | 6886, 6888 | 3:58 |
+| AK12 | 6891 | 4:09 |
+
+AK camera insert from 6866 at 4.24 seconds, closing portrait from 3.30. Keep the original AK06 sound with the picture for lip sync if replacing other reads.
 
 ## GB pickups · integrated
 
@@ -20,7 +40,7 @@ Pull main and open film-friday-gpt.html locally beside data.js, gb-intro.mp4, sm
 
 ## Edit notes
 
-- SM appears from 3:45.4 to 3:49.9, using IMG_2676 from 1.43 seconds. The clip is silent and follows the master voice mix. GB appears at 0:16.4. Suggested AK moment is the introduction to Tada at 2:49, with a clear space for the portrait to be designed around the footage.
+- SM appears from 3:45.4 to 3:49.9, using IMG_2676 from 1.43 seconds. The clip is silent and follows the master voice mix. GB appears at 0:16.4. AK appears inside the Tada orbits from 2:49.34 to 2:54.47.
 
 - All 27 SM files reviewed. Selected IMG_2661, 2663, 2666, 2670 (starting with Giacomo’s agent), 2675, 2676, 2684, 2685, 2688, 2690, 2691, 2694 and 2697. The last take of “Vote accordingly” is the lead. SM portrait from 2663, GB from 2652. Timed [SM stem](sm-voice.flac) starts at zero. The [updated GB stem](gb-friday.flac) starts at zero and includes GB01 and GB02. The separate [GB vote](gb-vote.flac) is a clean four-second clip with speech starting around 0.84 seconds. Both voices are already in the review mix.
 - Chapter 07 starts at 2:48. “743” holds from 2:55 to 3:00 and 0.752 from 3:00 to 3:05. Third branch at 3:05. Chapter 08 at 3:44 compares Wednesday 6:16 PM and Friday final. Chapter 09 starts at 4:19 and 10 at 4:39. The vote lands at 4:54.
