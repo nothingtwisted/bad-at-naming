@@ -1,12 +1,21 @@
 # Friday · Full team review · 4:57
 
-[AK, standings and ending preview](team-preview.mp4) · [Current player](film-friday-gpt.html) · [Previous 4:54 cut](film-friday-gb-gpt.html)
+[Updated scenes and mix](solo-review.mp4) · [Current player](film-friday-gpt.html) · [Previous 4:54 cut](film-friday-gb-gpt.html)
 
-Pull main and open film-friday-gpt.html locally beside data.js, gb-intro.mp4, sm-hidden.mp4, ak-watch.mp4 and team-mix.m4a. Click Play with sound. Press 7 for the discovery, 8 for the final standings, 9 for the handoff or 0 for the ending. The old player uses friday-mix.m4a. All three portraits are embedded. SM leads the vote solo.
+Pull main and open film-friday-gpt.html locally beside data.js, gb-intro.mp4, sm-hidden.mp4, ak-watch.mp4 and solo-mix.m4a. Click Play with sound. Press 7 for the discovery, 8 for the final standings, 9 for the handoff or 0 for the ending. The old player uses friday-mix.m4a. All three portraits are embedded. SM leads the vote solo.
+
+## Selected cut · Friday
+
+Press 3 for Machine, 4 for Relay, 7 for Tada and 9 for the film handoff. The 99-second reel includes Machine and the commit overview at 0:00, Tada at 0:44 and the handoff through the solo vote at 1:01. The full player keeps the original AK camera takes. The alternate mix and earlier previews are historical.
+
+- AK levels were adjusted phrase by phrase. The Tada opening is up 7.4 dB with the backing down 1.5 dB. GB’s “From request to animation” is down 3.2 dB. The isolated voice files retain their original levels.
+- [Team notebook](../../experiments/sm-p27/lco-sm-p27-r60-w30/lco-sm-p27-r60-w30.py.txt) and [watch log](../../docs/submission-watch.md) confirm 27B weight 3.0, a 60-minute reserve and a 0.752 score for entry 60039196. The 7.39 hours include queue time. The five gates group the main steps conceptually. Late checks are conditional. No hidden-stage logs establish exactly which ran.
+- Relay includes 290 distinct commits through [5738ba8](https://github.com/nothingtwisted/bad-at-naming/commit/5738ba8c778a8ea75940cce00950333bb2a9bdcc) at 11:28 AM CT Dec 18. It combines 182 shared events through 788c303 and 108 additional main-history events in the film. The seven lanes group work by contributor or agent, including presentation work. The additional links show the iris handoff and Tada’s discovery leading to the guarded forks. The Dec 16 fix and Dec 17 handoff are historical examples.
+- The iris remains a public out-of-fold reference. Orchard and Deadline cover Dec 14–16. The final-night branch appears in chapter 07.
 
 ## AK · integrated from camera audio
 
-All planned lines are covered. No separate audio is required. AK02 was retired for GB01. Only the optional alternate “Vote accordingly” is outstanding. The [AK voice stem](ak-voice.flac) starts at film zero, as do the SM and GB stems. Use team-mix.m4a for playback. It includes the voices and ducked instrumental. The older preview links below predate AK.
+All planned lines are covered. No separate audio is required. AK02 was retired for GB01. All vote pickups were received. SM solo was selected. The [AK voice stem](ak-voice.flac) starts at film zero, as do the SM and GB stems. Use solo-mix.m4a for playback. It includes the voices and ducked instrumental. The older preview links below predate AK.
 
 | Cue | IMG source | Film start |
 |---|---|---|
@@ -45,7 +54,7 @@ AK camera insert from 6866 at 4.24 seconds, closing portrait from 3.30. Keep the
 - All 27 SM files reviewed. Selected IMG_2661, 2663, 2666, 2670 (starting with Giacomo’s agent), 2675, 2676, 2684, 2685, 2688, 2690, 2691, 2694 and 2697. The last take of “Vote accordingly” is the lead. SM portrait from 2663, GB from 2652. Timed [SM stem](sm-voice.flac) starts at zero. The [updated GB stem](gb-friday.flac) starts at zero and includes GB01 and GB02. The separate [GB vote](gb-vote.flac) is a clean four-second clip with speech starting around 0.84 seconds. Both voices are already in the review mix.
 - Chapter 07 starts at 2:48. “743” holds from 2:55 to 3:00 and 0.752 from 3:00 to 3:05. Third branch at 3:05. Chapter 08 at 3:44 compares Wednesday 6:16 PM and Friday final. Chapter 09 starts at 4:19 and 10 at 4:39. The vote lands at 4:54.
 - Team 4 Claude is confirmed. See [official names and results](../../docs/lco-leaderboard.md). No account handles on screen.
-- AK’s remaining script still works. GB’s vote is in. Optional AK pickup for an alternate ending only. Record “Vote accordingly” once dry and once playful, with quiet handles. Keep SM in front and try the others softly on the second word.
+- AK’s remaining script still works. No more pickups are needed.
 
 ## Original scripts and updated target windows
 

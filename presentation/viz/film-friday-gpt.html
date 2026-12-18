@@ -13,7 +13,7 @@ button{cursor:pointer;color:#101219;background:#ffd47a;font:550 19px system-ui;b
 </style>
 <canvas aria-label="Bad at Naming · Friday review. Click to start. Space pauses, M mutes, arrows seek, R restarts and H hides controls."></canvas>
 <div id="gate"><p>BAD AT NAMING　 /　 04:57</p><h1>Bad at Naming.</h1><button id="play">▶　Play with sound</button><p>SPACE　 PLAY / PAUSE　 ·　 M　 MUTE</p></div>
-<audio id="score" preload="auto" src="team-mix.m4a"></audio>
+<audio id="score" preload="auto" src="solo-mix.m4a"></audio>
 <video muted playsinline hidden preload="auto" id="gb" src="gb-intro.mp4"></video>
 <video muted playsinline hidden preload="auto" id="sm" src="sm-hidden.mp4"></video>
 <video muted playsinline hidden preload="auto" id="ak" src="ak-watch.mp4"></video>
@@ -369,17 +369,17 @@ function captions(t,beats){
  ctx.globalAlpha=1;
 }
 // Perspective projection in camera space. Each gate is a circular cross-section of the pipeline.
-const gates=['Readers','Embeddings','Likelihood','Sibling checks','Final blend'];
+const gates=['Readers + 27B','Embeddings','Likelihood','Sibling checks','Final blend'];
 const inks=[blue,'#38d6ff',mint,coral,gold];
 const motes=Array.from({length:2800},()=>[rand(),rand(),rand(),rand()]);
 const beats=[
  [0,'Inside the classifier','One passage goes in. Eighteen possible authors compete for a single label.','18',white],
- [4,'Read it several ways','Fine-tuned readers score every candidate author independently.','Readers',blue],
- [8,'Look beyond the words','Embedding models compare patterns in how the passage is written.','Embeddings','#38d6ff'],
- [12,'Could GLM have written it?','For selected passages, GLM models estimate how likely the actual tokens were.','Likelihood',mint],
- [16,'Separate close relatives','Specialized checks help distinguish authors in the same model family.','Siblings',coral],
- [20,'Combine the evidence','The ensemble blends the signals and chooses one author.','1 label',gold],
- [25,'Now do it thousands of times','Our full run finished in about eight hours. The competition allowed nine.','8.08 h',gold]];
+ [4,'Read it several ways','We raised the 27B reader’s weight from 2.0 in the public notebook to 3.0.','3.0 weight',gold],
+ [8,'Look beyond the words','Embeddings let us compare writing patterns across passages.','Embeddings','#38d6ff'],
+ [12,'Could GLM have written it?','When time allowed, we checked how likely GLM was to choose those words.','Likelihood',mint],
+ [16,'Separate close relatives','Specialists separated similar models, including the two Gemini Flash versions.','Siblings',coral],
+ [20,'Combine the evidence','We saved an hour for finishing up. When time ran short, we skipped extra checks.','1 label',gold],
+ [25,'Now do it thousands of times','Our 0.752 team submission took about 7 hours 23 minutes from submit to score.','7.39 h',gold]];
 function scene(t){
  stage(t,'03     /     THE MACHINE');captions(t,beats);
  const zoom=ease((t-1.8)/3.5)-ease((t-22.5)/3.6);
@@ -399,6 +399,13 @@ function scene(t){
   ctx.strokeStyle=c;ctx.lineWidth=w;ctx.globalAlpha=alpha;ctx.stroke();
  }
  const end=ease((t-24)/3);
+ // Three gold traces mark the new reader's 3.0 weight, not three different readers.
+ const w=ease((t-3.45)/.85)*(1-ease((t-7.35)/.72));
+ if(w)for(let j=0;j<3;j++){
+  const a=t*.76+TAU*j/3;
+  ring(-640,262,gold,.87*w,4,a,1.56);
+  const [u,v]=at(-640,a+1.56,262);ctx.globalAlpha=w;dot(u,v,5,gold);
+ }
  for(let k=0;k<5;k++){
   const x=(k-2)*320,c=inks[k],q=1-zoom*.82*clamp(Math.abs(x-target)/390);
   const [u,v,d]=project(x,0,0);
@@ -448,7 +455,9 @@ function scene(t){
   ctx.globalAlpha=1-zoom*2;
   gates.forEach((g,k)=>label(g,project((k-2)*320,0,0)[0],913,23,inks[k],510,'center'));
  }
- ctx.globalAlpha=1;label('CONCEPTUAL VIEW',90,938,15,muted,500,'left',2);
+ ctx.globalAlpha=1;label('TEAM RUN    /    0.752    ·    CONCEPTUAL VIEW',90,964,15,muted,500,'left',2);
+ const late=ease((t-12)/.7)*(1-ease((t-23.5)/.6));
+ if(late){ctx.globalAlpha=late;label('TIME PERMITTING     /     GLM   ·   Kimi   ·   GPT reader   ·   ATLAS',1822,949,21,white,490,'right',1.5);ctx.globalAlpha=1}
 }
 
 return t=>scene(t*30/31);})());
@@ -502,7 +511,13 @@ function captions(t,beats){
  });
  ctx.globalAlpha=1;
 }
-const {commits,links}=DATA;
+// Main through 5738ba8 (Dec 18 11:28 CT). Keep the shared research snapshot unchanged.
+const more=[{"h":"0fc9357","t":1797525841,"lane":"ak"},{"h":"c390c72","t":1797526864,"lane":"ak"},{"h":"c4402a3","t":1797526947,"lane":"sm"},{"h":"eca0a32","t":1797527230,"lane":"tada"},{"h":"456d145","t":1797527582,"lane":"sm"},{"h":"5ec7dce","t":1797527896,"lane":"gpt"},{"h":"be1c786","t":1797527995,"lane":"gpt"},{"h":"503a801","t":1797528037,"lane":"sm"},{"h":"485be2a","t":1797528041,"lane":"gpt"},{"h":"5932374","t":1797528235,"lane":"tada"},{"h":"ea2ac9a","t":1797528614,"lane":"sm"},{"h":"bbfbe92","t":1797528820,"lane":"gpt"},{"h":"1e6a00d","t":1797528884,"lane":"ak"},{"h":"a13c0bd","t":1797528945,"lane":"gpt"},{"h":"7bd4a9a","t":1797529055,"lane":"gpt"},{"h":"99c05cb","t":1797529165,"lane":"gpt"},{"h":"c2ac6d3","t":1797529189,"lane":"gpt"},{"h":"08d0ea0","t":1797529312,"lane":"sm"},{"h":"0a0fd61","t":1797529650,"lane":"gpt"},{"h":"320f4b7","t":1797529687,"lane":"gpt"},{"h":"2a7d63e","t":1797529772,"lane":"gpt"},{"h":"ad61c57","t":1797529828,"lane":"sm"},{"h":"22f0b6e","t":1797529833,"lane":"gpt"},{"h":"59e5ad2","t":1797529914,"lane":"sm"},{"h":"7a79f84","t":1797529932,"lane":"gpt"},{"h":"531be23","t":1797529934,"lane":"sm"},{"h":"1f03343","t":1797530009,"lane":"gpt"},{"h":"9ebf9d5","t":1797530080,"lane":"gpt"},{"h":"1a5a59c","t":1797530144,"lane":"gpt"},{"h":"d8fa4bd","t":1797530192,"lane":"gpt"},{"h":"33e2f7e","t":1797530796,"lane":"gpt"},{"h":"428b2af","t":1797530900,"lane":"gpt"},{"h":"b6f3598","t":1797531152,"lane":"tada"},{"h":"d841d52","t":1797531163,"lane":"ak"},{"h":"70038e4","t":1797534695,"lane":"tada"},{"h":"8ada99c","t":1797537566,"lane":"gpt"},{"h":"9561140","t":1797537672,"lane":"gpt"},{"h":"db0d641","t":1797537765,"lane":"gpt"},{"h":"e6a4951","t":1797537821,"lane":"gpt"},{"h":"d948142","t":1797538248,"lane":"tada"},{"h":"80d541d","t":1797541663,"lane":"sm"},{"h":"dfd8cb9","t":1797541686,"lane":"gpt"},{"h":"94bd594","t":1797542039,"lane":"tada"},{"h":"15cd20e","t":1797543024,"lane":"gpt"},{"h":"09173f6","t":1797543117,"lane":"gpt"},{"h":"b91c8bc","t":1797543180,"lane":"gpt"},{"h":"dc479ff","t":1797543184,"lane":"gpt"},{"h":"401a42a","t":1797543188,"lane":"gpt"},{"h":"436a779","t":1797545580,"lane":"tada"},{"h":"6491bc0","t":1797546136,"lane":"gpt"},{"h":"99973bc","t":1797546141,"lane":"gpt"},{"h":"2c28b82","t":1797546145,"lane":"gpt"},{"h":"9f3392f","t":1797546178,"lane":"gpt"},{"h":"1609fcb","t":1797546240,"lane":"gpt"},{"h":"3bd4653","t":1797546290,"lane":"gpt"},{"h":"a27ff76","t":1797547445,"lane":"sm"},{"h":"05c79d9","t":1797548355,"lane":"bot"},{"h":"4c3ff07","t":1797548477,"lane":"bot"},{"h":"e1fadc5","t":1797549152,"lane":"tada"},{"h":"71270bc","t":1797549264,"lane":"gb"},{"h":"5380fe8","t":1797549472,"lane":"gb"},{"h":"ea62b87","t":1797549875,"lane":"tada"},{"h":"aec8cac","t":1797549957,"lane":"gb"},{"h":"b7a7cf6","t":1797552811,"lane":"bot"},{"h":"590728e","t":1797553174,"lane":"bot"},{"h":"bddb110","t":1797555882,"lane":"bot"},{"h":"e37a967","t":1797556999,"lane":"tada"},{"h":"f2ae36d","t":1797561466,"lane":"sm"},{"h":"7080ed0","t":1797561706,"lane":"sm"},{"h":"2e45a7c","t":1797562028,"lane":"sm"},{"h":"5cc5fc8","t":1797562044,"lane":"gpt"},{"h":"ecad90a","t":1797562187,"lane":"gpt"},{"h":"3b7198e","t":1797562812,"lane":"tada"},{"h":"ecad7b7","t":1797569424,"lane":"tada"},{"h":"d7987ba","t":1797570787,"lane":"sm"},{"h":"dbe1f64","t":1797574269,"lane":"bot"},{"h":"c438193","t":1797574329,"lane":"gb"},{"h":"b59014d","t":1797576835,"lane":"bot"},{"h":"5c469de","t":1797578127,"lane":"bot"},{"h":"69ec574","t":1797580643,"lane":"bot"},{"h":"3144f2b","t":1797580695,"lane":"gb"},{"h":"862afc0","t":1797582465,"lane":"bot"},{"h":"fb29539","t":1797588539,"lane":"bot"},{"h":"939f0b7","t":1797588962,"lane":"bot"},{"h":"9ed5480","t":1797590468,"lane":"bot"},{"h":"c3b94f4","t":1797592695,"lane":"bot"},{"h":"b1a4c24","t":1797599036,"lane":"tada"},{"h":"6a73ee1","t":1797599616,"lane":"bot"},{"h":"3d270c2","t":1797603667,"lane":"sm"},{"h":"78a12c3","t":1797603687,"lane":"sm"},{"h":"a3cdb31","t":1797604046,"lane":"gpt"},{"h":"f424817","t":1797604231,"lane":"gb"},{"h":"6c0e1cf","t":1797604253,"lane":"gpt"},{"h":"43e024a","t":1797604331,"lane":"gpt"},{"h":"8dc91a5","t":1797604342,"lane":"gpt"},{"h":"3aeb233","t":1797606812,"lane":"tada"},{"h":"53a4f67","t":1797607376,"lane":"tada"},{"h":"e756b64","t":1797610692,"lane":"sm"},{"h":"b26c66a","t":1797611019,"lane":"sm"},{"h":"9c1957b","t":1797611142,"lane":"gpt"},{"h":"956e27d","t":1797611229,"lane":"gpt"},{"h":"8f8d4ac","t":1797611304,"lane":"sm"},{"h":"1b042b7","t":1797611851,"lane":"gpt"},{"h":"1edd3f9","t":1797612099,"lane":"gpt"},{"h":"8a29e65","t":1797612106,"lane":"gpt"},{"h":"d3d6b3a","t":1797613215,"lane":"gpt"},{"h":"09dfa8d","t":1797614007,"lane":"gpt"},{"h":"5738ba8","t":1797614935,"lane":"gpt"}];
+const commits=[...new Map([...DATA.commits,...more].map(c=>[c.h,c])).values()].sort((a,b)=>a.t-b.t);
+const links=DATA.links.concat([
+ {a:'320f4b7',b:'ad61c57'},{a:'59e5ad2',b:'1f03343'},
+ {a:'436a779',b:'a27ff76'},{a:'a27ff76',b:'71270bc'}
+]);
 const lanes=['gb','ak','gemini','sm','gpt','tada','bot'];
 const names=['GB','AK','Gemini','SM','GPT','Tada','Watcher'];
 const ink=['#ffb38a','#ff9d7a',blue,coral,mint,'#cfd6e6','#8790b1'];
@@ -531,8 +546,8 @@ function scene(t){
  const reveal=c=>ease((t-times[events.indexOf(c)]+.2)/.65);
  const active=events.filter(c=>reveal(c)>0);
  ctx.save();ctx.globalAlpha=fade;
- label(wide?'DEC 14 – 17    /    CENTRAL TIME':scene===1?'DEC 15    /    EDGE GUARD    /    CT':'DEC 16    /    RESERVE FIX    /    CT',90,315,18,muted,550,'left',3);
- const marks=wide?[events[0],...['15','16','17'].map(day=>({t:Date.parse('2026-12-'+day+'T00:00:00-06:00')/1000}))]:scene===1?edge.slice(0,5).concat(edge[6]):fix;
+ label(wide?'DEC 14 – 18    /    THROUGH 11:28 AM CT':scene===1?'DEC 15    /    EDGE GUARD    /    CT':'DEC 16    /    RESERVE FIX    /    CT',90,315,18,muted,550,'left',3);
+ const marks=wide?[events[0],...['15','16','17','18'].map(day=>({t:Date.parse('2026-12-'+day+'T00:00:00-06:00')/1000}))]:scene===1?edge.slice(0,5).concat(edge[6]):fix;
  for(const c of marks){
   line(x(c),354,x(c),906,'#a8b7df20');
   label(wide?'Dec '+new Date((c.t-21600)*1000).getUTCDate():stamp(c.t),x(c),938,22,muted,450,'center');
