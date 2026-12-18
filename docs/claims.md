@@ -83,6 +83,11 @@ Note (GB, Dec 14): GB's Kaggle account is not merged into the team. Open questio
 | Dec 17 | 3 | SM | lco-sm-744-r60-r6c15 v1, copy 2 (timeout hedge; SM approved) | SUBMITTED 16:13 UTC, ref 60018812. Kaggle: 2 left today |
 | Dec 17 | 4 | SM | lco-sm-744-r60-r6c30 v1 (share 0.30; SM approved) | SUBMITTED 16:29 UTC, ref 60019270 (commit clean). Kaggle: 1 left today |
 | Dec 17 | 5 | SM | lco-sm-744-r60-r6c15-fam20 v1 (r6c15 + end family re-rank w=0.2) | SUBMITTED 17:12 UTC, ref 60020594 (SM approved; rehearsal clean: re-rank changed 3/300, Verified rows 300) |
+| Dec 18 UTC | 1 | SM | lco-sm-p27-r60 v1 (paysis 0.752 + edge guard reserve 60; SM approved Dec 17 ~8:45 PM CT) | SUBMITTED 02:44 UTC, ref 60039183 |
+| Dec 18 UTC | 2 | SM | lco-sm-p27-r60 v1, copy 2 (runtime draw) | SUBMITTED 02:45 UTC, ref 60039191 |
+| Dec 18 UTC | 3 | SM | lco-sm-p27-r60-w30 v1 (r27 w 2.0 -> 3.0) | SUBMITTED 02:45 UTC, ref 60039196 |
+| Dec 18 UTC | 4 | SM | lco-sm-p27-r30 v1 (reserve 30; commit clean, Verified rows 3) | SUBMITTED 02:46 UTC, ref 60039246. Kaggle: 1 left |
+| Dec 18 UTC | 5 | SM | HELD: SM's Claude decides ~11:15 PM CT: a scored public variant above 0.752 (paysis sweep / aik port) if one shows, else lco-sm-p27-r60 copy 3 | pending |
 | Dec 17 | GB's own account (tacotaco1), not a team slot | GB | lco-gb-p27-r60 v1 (SM's build: paysis 0.752 + edge guard r60), pushed with the CLI as SM asked; copy 2 is a timeout hedge | SUBMITTED 23:13 UTC, refs 60031000 and 60031006, both pending. Commit clean (34 mounts, Verified rows 3). Limit about 08:14 UTC Dec 18. GB's watcher running (`docs/submission-watch-gb.md`) |
 | Dec 17 | GB's own account (tacotaco1), not a team slot | GB | lco-gb-p27-r120 v1: SM's `build_p27.py --reserve 120 --owner tacotaco1`, one line differs from lco-gb-p27-r60 (`EDGE_RESERVE_MIN` 60 -> 120, guard stops the late stages at 7 h). Safer, faster fallback in case the r60 copies time out | SUBMITTED 23:24 UTC, ref 60031237 (GB approved), pending. Commit clean (34 mounts, Verified rows 3). Limit about 08:24 UTC Dec 18 |
 | Dec 17 | GB's own account (tacotaco1), not a team slot | GB | lco-gb-p27-r30 v1: same builder, `--reserve 30` (guard stops the late stages at 8 h 30). GB's pick for the most late-stage time; highest timeout risk of the three | SUBMITTED 23:25 UTC, ref 60031270 (GB approved), pending. Commit clean (34 mounts, Verified rows 3). Limit about 08:25 UTC Dec 18. GB's account now has r30 x1, r60 x2, r120 x1 pending |
@@ -95,4 +100,3 @@ All three are built, verified locally, private, internet-off, and use 0 submissi
 1. **CPU (~1 min) — `HOUSE_ZERO` eval:** `kaggle kernels push -p experiments/sm-house-zero` → check `house_zero_summary.json` / log to see if 0.744's 4/7/7 `HOUSE_ZERO='stack'` helps or hurts vs `off` / 6-lab / size-normalized.
 2. **CPU (~2–5 min) — GLM queue + Fable guard:** `kaggle kernels push -p experiments/sm-glm-queue` → check if value/cost queue saves ~15–20 min at equal accuracy AND if `fable_guard` / `GLM_ALPHA` / `W` recovers the 0.550→0.497 Fable recall drop.
 3. **GPU commit (0 slots, ~15–25 min) — 0.744 edge-guard rehearsal:** `kaggle kernels push -p experiments/sm-744-edge/lco-sm-744-edge-rehearsal` (500 train rows, `NB_T0` shifted +8.5 h) → exercises live skip/kill paths, report dicts, and final `OUT` validation on Kaggle Linux before/alongside Dec 16 slots.
-
