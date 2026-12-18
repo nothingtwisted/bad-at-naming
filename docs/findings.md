@@ -1084,3 +1084,14 @@ watcher was blind from 04:24 UTC, so no landing time). Source: `docs/submission-
   needs work removed elsewhere (or an earlier 27B deadline / bigger reserve, AK's T1), and same-code copies are needed to read any effect.
 - Offline fold-0 gain (+0.004..+0.021) is untested on the LB in a clean run; the best copy (0.737) is consistent with "no gain, some stages
   cut". r6c line closed. Tonight's team slots went to the paysis 0.752 lineage (sm-p27, handled in SM's other session).
+
+## lco-gb-p27-r120 scored 0.744 from GB's account: first GB-account run to finish, and the CLI route is what changed (GB, Dec 18 06:15 UTC)
+`lco-gb-p27-r120` (ref 60031237, paysis 0.752 + edge guard, reserve 120, pushed to tacotaco1 with `kaggle kernels push`): public
+**0.744** in `kaggle competitions submissions` at 06:11 UTC. It landed between 04:50 and 06:11 UTC (GB's watcher was cut off by
+the company network filter in between), so 5.4 to 6.8 h after the submit.
+- **Account question:** GB's account is now 1 of 1 through the CLI with pinned `docker_image` / `machine_shape`, after 0 of 6
+  through the browser. Same account, different route, so the six timeouts were the browser route and not the account. One run.
+- **Score:** 0.744, not the public notebook's 0.752. With reserve 120 the guard stops GLM / Kimi / CLM / ATLAS at 7 h; there is
+  no log, so which stage was cut or skipped is unknown. A cut Kimi vote cost 0.005 on the 0.744 line, which would fit.
+- **Does not beat the team's 0.744.** The three longer-reserve copies on GB's account (r60 x2, r30) were still pending at 06:11,
+  limits 08:13 to 08:25 UTC. They are the ones that can show whether the full p27 pipeline fits and reaches 0.752.
