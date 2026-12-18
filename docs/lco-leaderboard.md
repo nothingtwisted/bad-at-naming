@@ -210,3 +210,27 @@ our TacoTaco1); confirm with Nate that this is how teams are counted.
 ## Scheduled one-off pre-freeze check (added Thu Dec 17 2026, ~9:01 PM CT, Tada)
 
 - **Fri Dec 18 2026, 7:00 AM CT (exact):** one-off read-only routine scheduled outside the normal 9 AM–5 PM CT hourly window to snapshot LCO Make No Mistakes, Bad at Naming (including overnight refs 60039183, 60039191, 60039196, 60039246 and any 5th slot), and TacoTaco1 (GB's 4 runs), plus a public-ceiling check above 0.752 before the 10:00 AM CT freeze.
+
+## Snapshot Fri Dec 18 2026, ~7:00 AM CT (Tada, scheduled one-off pre-freeze check): we reach 0.752 on both accounts; slot 5 still pending
+
+| checked (CT) | team (exact) | rank | public score | entries | last submit (UTC) | change |
+|---|---|---|---|---|---|---|
+| Fri Dec 18 2026, ~7:00 AM CT | LCO \| 🥴 Bad at Naming | 128 | 0.752 | 20 | 2026-12-18 02:46:42 UTC (Thu Dec 17, 8:46 PM CT) | score 0.744 -> 0.752, entries 16 -> 20, rank 247 -> 128 |
+| Fri Dec 18 2026, ~7:00 AM CT | TacoTaco1 | 157 | 0.752 | 11 | 2026-12-17 23:25:35 UTC (Thu Dec 17, 5:25 PM CT) | score 0.712 -> 0.752, entries 7 -> 11, rank 3833 -> 157 |
+| Fri Dec 18 2026, ~7:00 AM CT | LCO Make No Mistakes | 727 | 0.744 | 8 | 2026-12-17 20:04:48 UTC (Thu Dec 17, 2:04 PM CT) | entries 6 -> 8, score unchanged at 0.744, rank 519 -> 727 |
+
+- Leaderboard CSV snapshot 13:00:30 UTC (7:00 AM CT), Kaggle CLI, saved as lb-snapshots/20261218T130030Z.csv (not committed). Compared with the previous snapshot 20261218T021315Z (8:13 PM CT Dec 17). Only two LCO-prefix teams exist; no new LCO-prefix team. Member lists unchanged. 10,213 teams on the board (10,145 at 8:13 PM CT).
+- Our team's standing: better of Bad at Naming 0.752 and TacoTaco1 0.752 = **0.752**. Gap to LCO Make No Mistakes (0.744): **+0.008 in our favour** (was a 0.744 tie at the ~7:23 PM CT check). Note the brief's rule: if top teams are within 0.01, a live vote decides, and 0.008 is within 0.01.
+- Overnight submissions from our Kaggle team (nitramnaes), from kaggle competitions submissions and get_submission; landing windows from docs/submission-watch.md:
+
+| ref | description | submitted (CT) | status | public score | landed (CT) | submit-to-score | error |
+|---|---|---|---|---|---|---|---|
+| 60039183 | lco-sm-p27-r60: paysis 0.752 (r27 27B reader) + edge guard reserve 60 | Thu Dec 17, 8:44 PM | COMPLETE | 0.737 | Fri Dec 18, 4:40-4:41 AM | 7.93 h | none |
+| 60039191 | lco-sm-p27-r60 copy 2 (runtime draw, same version) | Thu Dec 17, 8:45 PM | COMPLETE | 0.744 | Fri Dec 18, 4:15-4:16 AM | 7.51 h | none |
+| 60039196 | lco-sm-p27-r60-w30: p27-r60 + r27 weight 2.0 -> 3.0 | Thu Dec 17, 8:45 PM | COMPLETE | **0.752** | Fri Dec 18, 4:07-4:08 AM | 7.39 h | none |
+| 60039246 | lco-sm-p27-r30: p27 + edge guard reserve 30 (more late-stage time) | Thu Dec 17, 8:46 PM | COMPLETE | 0.688 | Fri Dec 18, 5:17-5:18 AM | 8.52 h | none |
+| 60044053 | slot 5: lco-sm-p27-r60 copy 3 (runtime draw), submitted late Dec 17 | Thu Dec 17, 11:12 PM | **PENDING** | not yet scored | - | ~7 h 50 min pending at this check | none |
+
+- GB's 4 overnight runs on tacotaco1 all landed (docs/submission-watch-gb.md, GB findings Dec 18 ~2:00 AM CT): 60031000 lco-gb-p27-r60 **0.752** (7.66 h), 60031006 lco-gb-p27-r60 copy 2 0.728 (8.02 h), 60031270 lco-gb-p27-r30 0.728 (8.52 h), 60031237 lco-gb-p27-r120 0.744 (5.4-6.8 h).
+- Same-notebook spread is large: the p27-r60 version scored 0.737, 0.744 (team) and 0.752, 0.728 (GB). Public notebooks show the same: joey1d's byte-identical fork of paysis 0.752 scored 0.748 (see discussion-watch.md).
+- Nothing was submitted, pushed or changed on Kaggle.

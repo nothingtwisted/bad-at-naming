@@ -208,3 +208,29 @@ a search-result summary; not verified.
 | suyuchuan/name-that-llm-cpu-baseline-fold-honest-encoder | Best Score 0.515 V24 (far below) | Thu Dec 17, 9:16 PM | CPU baseline, not relevant |
 
 - Fallback note: since all weight sweeps and ports of 0.752 are unscored, there is no public evidence tonight that any r27 weight other than 2.0, or ATLAS 0.45, beats 0.752.
+
+## Pre-freeze 7:00 AM CT check, Fri Dec 18 2026, ~7:05 AM CT (Tada, scheduled one-off, read-only)
+
+**NEW CEILING 0.754: kozykappa/lb-0-754-ntl-qwen3-8-27b-nf4-weight-2-20, Public Score 0.754, Best Score 0.754 V1 (Version 1 of 1), last run Thu Dec 17 ~8:23 PM CT. Its only code change vs paysis/ntl-743-pub27lp20 is the r27 Qwen3.8-27B NF4 reader weight 2.0 -> 2.2.**
+
+- Verified on the notebook's Kaggle page (~7:05 AM CT) and as #1 in the Code tab sorted by Public Score, where it is the only notebook above the 0.752 cluster. The 10:45 PM CT check recorded nothing above 0.752 and did not list this notebook.
+- Method: kaggle kernels list (scoreDescending, dateRun, dateCreated), logged-out Kaggle notebook pages (Public Score / Best Score / version), and source pulls (kaggle kernels pull -m) diffed against paysis/ntl-743-pub27lp20. Nothing was submitted, pushed or changed on Kaggle.
+- paysis/ntl-743-pub27lp20: Best Score 0.752 V1; current Version 10 of 10 shows no Public Score of its own. Code is unchanged since the overnight pull; only the markdown was rewritten (paysis documents its 0.752 and says identical code can move ~0.002 from rerun noise).
+- paysis's five p27lp*a45 sweeps (r27 w 1.5/2.0/2.5/3.0/4.0, ATLAS 0.45): all five pages now return 404 and kernels pull returns 403, and paysis's public kernel list shows only pub27lp20. They appear removed or made private, so no score can be read.
+
+| notebook | page status (~7:05 AM CT) | version | change vs paysis/ntl-743-pub27lp20 |
+|---|---|---|---|
+| kozykappa/lb-0-754-ntl-qwen3-8-27b-nf4-weight-2-20 (new at top) | **Public Score 0.754**, Best Score 0.754 V1 | V1 of 1 | only code change: r27 w 2.0 -> 2.2; markdown credits paysis 0.752 |
+| areebbb/0-752-every-model-leaves-a-fingerprint | no Public Score for current version; Best Score 0.752 V65 | V67 of 67 | V66 raised r27 w 2.00 -> 2.20 following kozykappa V1; its markdown says "My V66 rerun is still pending" and "The source scored 0.754" |
+| kirilltym/glm-kimi-atlas-which-vote-changed-the-score | no Public Score for current version; Best Score 0.752 V57 | V63 of 63 | not diffed; #2 in scoreDescending at 0.752 |
+| mizeroluckygall/name-that-llm-27b-nf4-reader-in-the-0-743-stack | Public Score 0.752, Best Score 0.752 V2 | V2 of 2 | 27B NF4 r27 reader on the 0.743 stack (overnight: unscored) |
+| bigbag1983/ntl-0752-fork | Public Score 0.752, Best Score 0.752 V1 | V1 of 1 | code-identical fork (overnight: unscored) |
+| zehaozhao/ntl-v42-pub752-w30 | Public Score 0.752, Best Score 0.752 V1 | V1 of 1 | r27 w 2.0 -> 3.0 + GPU pin (overnight: unscored) |
+| zehaozhao/ntl-v41-pub752 | Public Score 0.751, Best Score 0.751 V1 | V1 of 1 | GPU pin only (overnight: unscored) |
+| zehaozhao/ntl-v44-pub752-tar27 | Public Score 0.746, Best Score 0.746 V1 | V1 of 1 | adds second 27B reader r27b (overnight: unscored) |
+| aikhmelnytskyy/0-744-qwen27b-kimi-paired-atlas-tiebreak-lora24-cl | no Public Score for current version; Best Score **0.748 V46** (was 0.744 V40 overnight) | V47 of 47 | since overnight: tie-break gap CL6_M 0.25 -> 0.2; weight lookups restricted to its merged dataset path; tie-break jobs start only with >= 60 min left before 9 h and end by 8 h 30 min |
+| sanpier/qwen3-8-27b-reader-weight-3-0 | no Public Score for current version; Best Score 0.744 V11 (older version) | V13 of 13 | unchanged since overnight: r27 w 2.0 -> 3.0 only; still unscored |
+| joey1d/ntl-auto-fork-paysis-pub27lp20-0-752 | **Public Score 0.748**, Best Score 0.748 V1 | V1 of 1 | byte-identical to paysis 0.752, yet scored 0.748 (overnight: unscored) |
+| pedrowesterhout/ntl-752-pub27lp20 (new) | unscored | V1 of 1 | not diffed |
+
+- Reading: the public 0.754 comes from r27 weight 2.2. Our own w30 (r27 weight 3.0) scored 0.752 (60039196). Public reruns of the same 0.752 code landed at 0.752, 0.751 and 0.748, so a 0.002 gap is within the rerun spread paysis itself describes.
