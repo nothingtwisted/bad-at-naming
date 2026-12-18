@@ -18,3 +18,4 @@ Landed in (last seen pending, first seen complete], UTC. Runtime = landed - subm
 | 60019270 | lco-sm-744-r60-r6c30: r60 + public 27B closest reader replacing GSQ, share 0.30 | 12-17 16:29:19 | 12-18 00:18:33 | 12-18 00:19:33 | 7.83 | 0.5 | 0.725 |  |
 | 60020594 | lco-sm-744-r60-r6c15-fam20: r6c15 + end within-family re-rank with 27B probs, w=0.2 | 12-17 17:12:45 | 12-18 01:03:42 | 12-18 01:04:42 | 7.86 | 0.5 | 0.731 |  |
 | 60039196 | lco-sm-p27-r60-w30: p27-r60 + r27 weight 2.0 -> 3.0 | 12-18 02:45:10 | 12-18 10:07:59 | 12-18 10:08:59 | 7.39 | 0.5 | 0.752 |  |
+| 60039191 | lco-sm-p27-r60 copy 2 (runtime draw, same version) | 12-18 02:45:02 | 12-18 10:15:02 | 12-18 10:16:02 | 7.51 | 0.5 | 0.744 |  |
