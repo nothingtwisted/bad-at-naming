@@ -234,3 +234,20 @@ our TacoTaco1); confirm with Nate that this is how teams are counted.
 - GB's 4 overnight runs on tacotaco1 all landed (docs/submission-watch-gb.md, GB findings Dec 18 ~2:00 AM CT): 60031000 lco-gb-p27-r60 **0.752** (7.66 h), 60031006 lco-gb-p27-r60 copy 2 0.728 (8.02 h), 60031270 lco-gb-p27-r30 0.728 (8.52 h), 60031237 lco-gb-p27-r120 0.744 (5.4-6.8 h).
 - Same-notebook spread is large: the p27-r60 version scored 0.737, 0.744 (team) and 0.752, 0.728 (GB). Public notebooks show the same: joey1d's byte-identical fork of paysis 0.752 scored 0.748 (see discussion-watch.md).
 - Nothing was submitted, pushed or changed on Kaggle.
+
+## Snapshot Fri Dec 18 2026, ~9:22 AM CT (Tada): new LCO-prefix team "LCO-Claude Gave Up, So Did We" (0.744); slot 5 (60044053) scored 0.726
+
+| checked (CT) | team (exact) | rank | public score | entries | last submit (UTC) | change |
+|---|---|---|---|---|---|---|
+| Fri Dec 18 2026, ~9:22 AM CT | LCO \| 🥴 Bad at Naming | 133 | 0.752 | 21 | 2026-12-18 05:12:43 UTC (Thu Dec 17, 11:12 PM CT) | entries 20 -> 21 (slot 5 landed), score unchanged at 0.752, rank 128 -> 133 |
+| Fri Dec 18 2026, ~9:22 AM CT | TacoTaco1 | 166 | 0.752 | 11 | 2026-12-17 23:25:35 UTC (Thu Dec 17, 5:25 PM CT) | unchanged (rank only) |
+| Fri Dec 18 2026, ~9:22 AM CT | LCO Make No Mistakes | 786 | 0.744 | 8 | 2026-12-17 20:04:48 UTC (Thu Dec 17, 2:04 PM CT) | unchanged (rank only) |
+| Fri Dec 18 2026, ~9:22 AM CT | LCO-Claude Gave Up, So Did We | 1300 | 0.744 | 22 | 2026-12-18 04:41:37 UTC (Thu Dec 17, 10:41 PM CT) | new LCO-prefix team |
+
+- Leaderboard CSV snapshot 15:22:25 UTC (9:22 AM CT), Kaggle CLI, saved as lb-snapshots/20261218T152224Z.csv (not committed). Compared with the ~7:00 AM CT snapshot 20261218T130030Z. 10,229 teams on the board (10,213 at 7:00 AM CT).
+- New LCO-prefix team: "LCO-Claude Gave Up, So Did We" (TeamId 17612501, members onlinetutor1, wdongjames) was not on the board under an LCO name at 7:00 AM CT. In the 7:00 AM CT snapshot, TeamId 17612501 was "Online Tutor" (onlinetutor1, 0.744, 7 entries, last submit 2026-12-18 04:41:37 UTC), and wdongjames had a separate row "Wei Wang" (TeamId 17612667, 0.744, 15 entries). The "Wei Wang" row is gone now, and the merged row has 22 entries (7 + 15), so this is a merge plus rename. Its 0.744 ties LCO Make No Mistakes and is 0.008 below us.
+- Member lists of the other tracked rows unchanged. TacoTaco1 still present.
+- Our team's standing: better of Bad at Naming 0.752 and TacoTaco1 0.752 = **0.752**. Gap to LCO Make No Mistakes (0.744): **+0.008 in our favour** (unchanged since ~7:00 AM CT). Note the brief's rule: if top teams are within 0.01, a live vote decides, and 0.008 is within 0.01.
+- Change logged: slot 5 scored. 60044053 lco-sm-p27-r60 copy 3 (runtime draw), submitted Thu Dec 17, 11:12 PM CT (05:12:43 UTC): PENDING -> COMPLETE, public score **0.726**. Landed Fri Dec 18, 7:12-7:13 AM CT (13:12:35-13:13:35 UTC, docs/submission-watch.md), submit-to-score 8.01 h. No error. Below our 0.752, so our standing is unchanged.
+- No new or pending submissions from our Kaggle team (nitramnaes) at this check; all earlier runs remain as recorded at ~7:00 AM CT.
+- Nothing was submitted, pushed or changed on Kaggle.
