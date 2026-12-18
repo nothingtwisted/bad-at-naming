@@ -190,3 +190,19 @@ our TacoTaco1); confirm with Nate that this is how teams are counted.
   60019270 lco-sm-744-r60-r6c30 (10:29 AM CT, ~6 h 55 min ago),
   60020594 lco-sm-744-r60-r6c15-fam20 (11:12 AM CT, ~6 h 12 min ago).
 - No new submissions from our Kaggle team since 60020594 (11:12 AM CT). The earlier scored runs remain COMPLETE with the scores recorded above; no errors.
+
+## Snapshot Thu Dec 17 2026, ~7:23 PM CT (Tada): remaining three team submissions scored (0.737, 0.725, 0.731); Bad at Naming entries 13 -> 16
+
+| checked (CT) | team (exact) | rank | public score | entries | last submit (UTC) | change |
+|---|---|---|---|---|---|---|
+| Thu Dec 17 2026, ~7:23 PM CT | LCO Make No Mistakes | 519 | 0.744 | 6 | 2026-12-16 21:30:14 UTC (Wed Dec 16, 3:30 PM CT) | unchanged (rank only) |
+| Thu Dec 17 2026, ~7:23 PM CT | LCO \| 🥴 Bad at Naming | 247 | 0.744 | 16 | 2026-12-17 17:12:45 UTC (Thu Dec 17, 11:12 AM CT) | entries 13 -> 16, score unchanged at 0.744 |
+| Thu Dec 17 2026, ~7:23 PM CT | TacoTaco1 | 3833 | 0.712 | 7 | 2026-12-16 20:12:52 UTC (Wed Dec 16, 2:12 PM CT) | unchanged (rank only) |
+
+- Leaderboard CSV snapshot ~01:23 UTC Dec 18 (7:23 PM CT Dec 17), Kaggle CLI. No LCO-prefix team appeared or disappeared; TacoTaco1 still present. Member lists unchanged.
+- Our team's standing: better of Bad at Naming 0.744 and TacoTaco1 0.712 = 0.744. Gap to LCO Make No Mistakes (0.744): 0.000 (tie).
+- Change logged: all three remaining pending submissions scored COMPLETE (none above our 0.744; none errored; no pending submissions left):
+  - 60018812 lco-sm-744-r60-r6c15 copy 2 (timeout hedge, same version as 60016193), submitted 10:13 AM CT: **0.737** (vs 0.719 on 60016193).
+  - 60019270 lco-sm-744-r60-r6c30 (r60 + public 27B closest reader replacing GSQ, share 0.30), submitted 10:29 AM CT: **0.725**.
+  - 60020594 lco-sm-744-r60-r6c15-fam20 (r6c15 + end within-family re-rank with 27B probs, w=0.2), submitted 11:12 AM CT: **0.731**.
+- No new submissions from our Kaggle team since 60020594 (11:12 AM CT).
