@@ -34,7 +34,10 @@
  "60031006": {
   "desc": "lco-gb-p27-r60 copy 2 (timeout hedge)",
   "submitted": "2026-12-17T23:13:45.347000+00:00",
-  "last_pending": "2026-12-18T06:53:53.594336+00:00"
+  "last_pending": "2026-12-18T07:14:24.096745+00:00",
+  "landed": "2026-12-18T07:15:25.471484+00:00",
+  "score": "0.728",
+  "error": ""
  },
  "60031000": {
   "desc": "lco-gb-p27-r60: paysis 0.752 + edge guard r60",
@@ -55,6 +58,6 @@
  "60031270": {
   "desc": "lco-gb-p27-r30: paysis 0.752 + edge guard reserve 30 (max score)",
   "submitted": "2026-12-17T23:25:35.010000+00:00",
-  "last_pending": "2026-12-18T06:53:53.594336+00:00"
+  "last_pending": "2026-12-18T07:15:25.471484+00:00"
  }
 }
