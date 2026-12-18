@@ -163,7 +163,7 @@ Ranked by story value. Top 3 fit the video.
   sign was wrong.
 - **Tada's catch (Thu 4:15 PM).** The hourly watch found a 0.752 public notebook that every earlier
   scan had skipped because its title still said "743". It adds one 27B reader to the public stack.
-  **~35 minutes from Tada's ping to three guarded forks committed clean on Kaggle**, one built for GB's
+  **31 minutes from Tada's commit (4:13 PM) to guarded forks committed clean on Kaggle and pushed to the repo (4:44 PM)**, one built for GB's
   account to submit before the 6 PM quota reset.
 - **GB's account finally lands (Thu night).** 0 of 6 GB-account runs had finished, all via the browser. The
   same code pushed via the CLI with pinned environment: 4 of 4 finished. So the cause was the route, not the
