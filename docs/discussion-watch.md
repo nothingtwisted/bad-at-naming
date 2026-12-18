@@ -234,3 +234,22 @@ a search-result summary; not verified.
 | pedrowesterhout/ntl-752-pub27lp20 (new) | unscored | V1 of 1 | not diffed |
 
 - Reading: the public 0.754 comes from r27 weight 2.2. Our own w30 (r27 weight 3.0) scored 0.752 (60039196). Public reruns of the same 0.752 code landed at 0.752, 0.751 and 0.748, so a 0.002 gap is within the rerun spread paysis itself describes.
+
+## Fri Dec 18, ~9:10 AM CT (final pre-freeze check, Tada via Kaggle CLI/API)
+
+### Discussion: clean single-flag LB ablation of the 0.744 stack (useful for presentation/findings)
+- **Where the 0.744 public pipeline gets its score: four switch-off probes, and five additions that did not transfer** — `jp@sightsource`, Fri Dec 18, 7:23 AM CT ([thread 769677](https://www.kaggle.com/competitions/name-that-llm/discussion/769677)).
+  - **Switch-off probes** (single flag off in the 0.744 base = `lightningv08` 0.743 + ATLAS 0.44; every stage pays):
+    - `V1_ENABLED = False` (GLM-5.3 / Flash likelihood; Kimi also skipped): **0.696 (−0.048)** → ~−0.039 GLM alone + −0.009 Kimi.
+    - `USE_KIMI = False`: **0.735 (−0.009)**.
+    - `USE_ATLAS = False`: **0.735 (−0.009)**.
+    - `CLM_W = 0` (class-tagged GPT sibling LM): **0.737 (−0.007)**.
+  - **Five additions that did not transfer** (looked positive/neutral on a weaker-stack offline evaluator, failed on LB): author-conditioned Qwen3-4B LoRA (+0.014 offline → −0.002 to −0.006 LB), `q14_seth` group reader (+0.010 offline → 0.741 LB), ATLAS 0.44→0.50 (0.743 LB), test-time self-training (+0.0004 offline, echoed base), and a new class-tagged Gemini 4-way sibling LM (0.640 OOF BA vs 0.692 stack Gemini BA; −0.006 blended).
+  - **Why it matters vs our approach**: Independent LB confirmation of our team's story — own-weights likelihood (GLM/Kimi) is the dominant lever, every stage in the 0.744 base carries real weight, identical-code rerun noise is ±0.002 (up to 0.006), and weaker-stack offline evaluators accurately predict removals while misleading on additions.
+- Other new/updated threads (no action needed): `D-769318` gained an empirical noise reply from `cosmorin` (Dec 17, 8:06 PM CT: identical stack ranged 0.682–0.694, 0.012 spread) plus a spam reply; `D-769592` (`suyuchuan`, 1:52 AM CT) is a blind human quiz whose 5 hardest OOF traps are 4 Gemini 3.7↔3.8 swaps and 1 glm-5.3→claude-fable-5; `D-769569` (12:40 AM CT, TF-IDF baseline 0.335 LB); `D-769696` (8:30 AM CT, Jan 13 vs Jan 14 Kaggle deadline question).
+
+### Public notebooks: ceiling unchanged at 0.754
+- **Ceiling still 0.754**: `kozykappa/lb-0-754-ntl-qwen3-8-27b-nf4-weight-2-20` (Public Score 0.754 V1, `r27` weight 2.20).
+- `paysis/ntl-743-pub27lp20` (run 8:08 AM CT): documentation/licenses update only ("leaves the scoring code unchanged from version 1, which scored 0.752"); current version unscored, Best Score still 0.752 V1.
+- `mizeroluckygall/ntl-louder-27b-nf4-reader-on-the-0-752-stack` (run 7:58 AM CT, #3 in `scoreDescending`): adapts Paysis's 0.752 stack with `r27` weight 2.2 (same direction as `kozykappa`); current version unscored, Best Score 0.752 V2.
+- `kirilltym/glm-kimi-atlas-which-vote-changed-the-score` (5:14 AM CT, Best 0.752 V57), `areebbb/0-752-every-model-leaves-a-fingerprint` (6:29 AM CT, Best 0.752 V65), and `sosyuki/ntl-0754-nf4-weight22-fork` (7:50 AM CT): all current versions unscored. No public notebook above 0.754.
