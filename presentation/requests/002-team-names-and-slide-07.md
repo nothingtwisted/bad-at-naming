@@ -19,7 +19,6 @@ Use these names instead (source: `docs/lco-leaderboard.md`, section "Hackathon t
   index 0 = Make No Mistakes, 1 = 阿尔法 أوميغا, 2 and 3 = Claude Gave Up, So Did We / Team 4 Claude (same scores, either order),
   4 = It was Claude After All, 5 = us. Check the Wednesday value for us: the story table uses 0.738 at Dec 16 4:48 PM
   (0.744 only from 6:16 PM that evening); keep whichever matches the snapshot the chapter claims to show.
-- Team 4 has **not confirmed** its name; "Team 4 Claude" is provisional. Keep the name in one constant so it is a one-line swap.
 - Team 1's name mixes Chinese and Arabic script (Arabic is right-to-left). Check it renders in the canvas font stack
   offline (no web fonts; fall back to system fonts that cover CJK + Arabic, e.g. "Microsoft YaHei", "Segoe UI") and
   that it doesn't get mirrored or clipped. Verify by screenshot.
@@ -39,3 +38,7 @@ On main in 9c1957b and the accompanying preview update. See [Friday player](../v
 Both named views were checked offline including Chinese and Arabic. Team 4 Claude remains provisional in team4. Our Wednesday score is 0.744 at 6:16 PM. The closing board shows Friday’s final standings.
 
 07 starts 2:48. Title 743 at 2:55, score 0.752 at 3:00, branch at 3:05. 08 at 3:44, 09 at 4:19, 10 at 4:39. Total 4:57.
+
+## Follow-up (SM, Fri Dec 18): Team 4 confirmed
+Team 4 has confirmed its name as **Team 4 Claude**, so the on-screen text is already right. Please drop the "provisional"
+wording (`team4` comment in `film-friday-gpt.html`, the note in `FRIDAY-GPT.md`). No retiming needed.

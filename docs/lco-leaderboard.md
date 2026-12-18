@@ -254,16 +254,17 @@ our TacoTaco1); confirm with Nate that this is how teams are counted.
 
 ## Hackathon team names and final standings, Fri Dec 18 2026, ~9:00 AM CT (SM)
 
-Team names from SM (Dec 18). Team 4 has not confirmed its name; "Team 4 Claude" is a provisional label.
+Team names from SM (Dec 18).
 Scores = best public row over each team's members (leaderboard CSV 14:58 UTC). Submissions are closed and every
 rival's last run (latest 10:41 PM CT Thu) is past the 9 h limit, so the board is final barring a rescore.
 
 | rank | team # | team name | public | Wed Dec 16 4:48 PM |
 |---|---|---|---|---|
 | 1 | 3 | Bad at Naming (us) | 0.752 | 0.738 |
-| 2 | 1 | Alpha Omega (阿尔法 أوميغا‎) | 0.746 | 0.743 |
+| 2 | 1 | ⁨阿尔法 أوميغا⁩† | 0.746 | 0.743 |
 | 3= | 2 | Claude Gave Up, So Did We | 0.744 | 0.743 |
-| 3= | 4 | Team 4 Claude (provisional) | 0.744 | 0.743 |
+| 3= | 4 | Team 4 Claude | 0.744 | 0.743 |
 | 3= | 6 | LCO Make No Mistakes | 0.744 | 0.744 |
 | 6 | 5 | It was Claude After All | 0.743 | 0.739 |
 
+† 阿尔法 أوميغا (Team 1) is Chinese + Arabic for "Alpha Omega".
