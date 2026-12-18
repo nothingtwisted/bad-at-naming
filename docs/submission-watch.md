@@ -21,3 +21,4 @@ Landed in (last seen pending, first seen complete], UTC. Runtime = landed - subm
 | 60039191 | lco-sm-p27-r60 copy 2 (runtime draw, same version) | 12-18 02:45:02 | 12-18 10:15:02 | 12-18 10:16:02 | 7.51 | 0.5 | 0.744 |  |
 | 60039183 | lco-sm-p27-r60: paysis 0.752 (r27 27B reader) + edge guard reserve 60 | 12-18 02:44:54 | 12-18 10:40:07 | 12-18 10:41:08 | 7.93 | 0.5 | 0.737 |  |
 | 60039246 | lco-sm-p27-r30: p27 + edge guard reserve 30 (more late-stage time) | 12-18 02:46:42 | 12-18 11:17:15 | 12-18 11:18:15 | 8.52 | 0.5 | 0.688 |  |
+| 60044053 | lco-sm-p27-r60 copy 3 (runtime draw) | 12-18 05:12:43 | 12-18 13:12:35 | 12-18 13:13:35 | 8.01 | 0.5 | 0.726 |  |
