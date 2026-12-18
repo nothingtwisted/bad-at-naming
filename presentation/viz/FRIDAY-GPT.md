@@ -2,13 +2,21 @@
 
 [Watch chapters 07–08](friday-preview.mp4) · [Current player](film-friday-gpt.html) · [Previous 4:54 cut](film-friday-gb-gpt.html)
 
-Pull main and open film-friday-gpt.html locally beside data.js, gb-intro.mp4 and sm-mix.m4a. Click Play with sound. Press 7 for the discovery, 8 for the final standings, 9 for the handoff or 0 for the ending. The old player uses friday-mix.m4a. The SM and GB portraits are embedded. The AK monogram is temporary until AK footage arrives.
+Pull main and open film-friday-gpt.html locally beside data.js, gb-intro.mp4, sm-hidden.mp4 and sm-mix.m4a. Click Play with sound. Press 7 for the discovery, 8 for the final standings, 9 for the handoff or 0 for the ending. The old player uses friday-mix.m4a. The SM and GB portraits are embedded. The AK monogram is temporary until AK footage arrives.
+
+## Optional voice pickups
+
+- SM, 4:34–4:38, after the repo handoff. “From request to animation. Five minutes, twenty-two seconds.” The Git timestamps run from 11:48:07 to 11:53:29.
+- GB or SM, 1:12–1:18, as the machine finishes. “One name down. Now do that four thousand times before the clock runs out.”
+- Leave the opening vote, the callback guessing pause and the final beat clear. Both pickups can be skipped without changing the cut.
 
 ## Edit notes
 
+- SM appears from 3:45.4 to 3:49.9, using IMG_2676 from 1.43 seconds. The clip is silent and follows the master voice mix. GB appears at 0:16.4. Suggested AK moment is the introduction to Tada at 2:49, with a clear space for the portrait to be designed around the footage.
+
 - All 27 SM files reviewed. Selected IMG_2661, 2663, 2666, 2670 (starting with Giacomo’s agent), 2675, 2676, 2684, 2685, 2688, 2690, 2691, 2694 and 2697. The last take of “Vote accordingly” is the lead. SM portrait from 2663, GB from 2652. Timed [SM stem](sm-voice.flac) starts at zero. The [GB stem](gb-voice.flac) also starts at zero and ends before the new material. Both voices are already in the review mix.
 - Chapter 07 starts at 2:48. “743” holds from 2:55 to 3:00 and 0.752 from 3:00 to 3:05. Third branch at 3:05. Chapter 08 at 3:44 compares Wednesday 6:16 PM and Friday final. Chapter 09 starts at 4:19 and 10 at 4:39. The vote lands at 4:54.
-- Team 4 Claude remains provisional. Edit the team4 constant if confirmed otherwise. See [official names and results](../../docs/lco-leaderboard.md). No account handles on screen.
+- Team 4 Claude is confirmed. See [official names and results](../../docs/lco-leaderboard.md). No account handles on screen.
 - AK’s original script still works. Optional GB / AK pickup for an alternate ending only. Record “Vote accordingly” once dry and once playful, with quiet handles. Keep SM in front and try the others softly on the second word.
 
 ## Original scripts and updated target windows

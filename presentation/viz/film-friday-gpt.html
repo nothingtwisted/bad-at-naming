@@ -15,6 +15,7 @@ button{cursor:pointer;color:#101219;background:#ffd47a;font:550 19px system-ui;b
 <div id="gate"><p>SM + GB REVIEW　 /　 04:57</p><h1>Bad at Naming.</h1><button id="play">▶　Play with sound</button><p>SPACE　 PLAY / PAUSE　 ·　 M　 MUTE</p></div>
 <audio id="score" preload="auto" src="sm-mix.m4a"></audio>
 <video muted playsinline hidden preload="auto" id="gb" src="gb-intro.mp4"></video>
+<video muted playsinline hidden preload="auto" id="sm" src="sm-hidden.mp4"></video>
 <script src="data.js"></script>
 <script>
 'use strict';
@@ -1146,7 +1147,7 @@ function captions(t,beats){
 const ids=['60707b5','ac9043c'].map(h=>DATA.commits.find(c=>c.h===h));
 const gap=ids[1].t-ids[0].t;
 const stamp=c=>new Date((c.t-21600)*1000).toISOString().slice(11,19);
-const team4='Team 4 Claude'; // provisional per 002
+const team4='Team 4 Claude';
 const teams=['Make No Mistakes','阿尔法 أوميغا','Claude Gave Up, So Did We',team4,'It was Claude After All','Bad at Naming'];
 function teamLabel(i,x,y,c,center=false){
  ctx.save();ctx.direction='ltr';ctx.letterSpacing='0px';ctx.textAlign=center?'center':'left';
@@ -1627,11 +1628,15 @@ function bridge(k,u){
  }
  ctx.restore();ctx.globalAlpha=1;
 }
-// GB is a short silent video. All speech shares the master audio clock.
+// Silent presenter clips. All speech shares the master audio clock.
 const portrait=document.getElementById('gb');
+const smClip=document.getElementById('sm');
 function presenter(t){
- const u=t-16.4;
- if(u<0 || u>=4.28){if(!portrait.paused)portrait.pause();return}
+ drawSpeaker(portrait,t-16.4,1620,540,4.28,.42);
+ drawSpeaker(smClip,t-225.4,960,600,4.50,.44);
+}
+function drawSpeaker(portrait,u,x,y,length,fade){
+ if(u<0 || u>=length){if(!portrait.paused)portrait.pause();return}
  if(portrait.error)return;
  if(Math.abs(portrait.currentTime-u)>(playing?.095:.018))portrait.currentTime=u;
  if(playing && portrait.paused)portrait.play().catch(()=>{});
@@ -1639,11 +1644,11 @@ function presenter(t){
  if(portrait.readyState<2)return;
  ctx.save();
  ctx.globalCompositeOperation='source-over';
- ctx.globalAlpha=Math.min(1,u/.32,(4.28-u)/.42);
- ctx.beginPath();ctx.arc(1620,540,238,0,TAU);ctx.clip();
- ctx.drawImage(portrait,1380,300,480,480);ctx.restore();
+ ctx.globalAlpha=Math.min(1,u/.32,(length-u)/fade);
+ ctx.beginPath();ctx.arc(x,y,238,0,TAU);ctx.clip();
+ ctx.drawImage(portrait,x-240,y-240,480,480);ctx.restore();
 }
-portrait.onseeked=()=>{if(!playing)draw(time)};
+smClip.onseeked=portrait.onseeked=()=>{if(!playing)draw(time)};
 function draw(t){
  ctx.save();
  if(t<2)bridge(0,t/2);
