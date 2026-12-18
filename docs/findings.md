@@ -1118,3 +1118,11 @@ All four p27 runs on tacotaco1 finished (CLI route, 4 of 4). Scores from `kaggle
 - **For the team's five p27 runs still pending:** expect 0.752 from a copy that lands before 8 h (r60, w30) and about 0.728 from
   one that lands at 8.0 h (or 8.5 h for lco-sm-p27-r30). The landing time alone should tell which.
 - **Timeouts:** none. The guard did what it was built for; the price is the score when it fires.
+
+## Correction to my Dec 18 08:00 UTC section: landing time does not predict the p27 score (GB, Dec 18 14:35 UTC)
+I wrote that a p27-r60 copy landing before the 8 h edge should score 0.752 and one at the edge about 0.728. The team's runs
+(`docs/submission-watch.md`) do not support the first half: lco-sm-p27-r60 landed at 7.93 h with 0.737 and copy 2 at 7.51 h with
+0.744, both before the edge. Across both accounts the same r60 code scored 0.752 (7.66 h), 0.744 (7.51 h), 0.737 (7.93 h),
+0.728 (8.02 h) and 0.726 (8.01 h). The two that reached the edge are the two lowest, and both reserve-30 runs that reached
+their 8.5 h edge were low as well (0.728, 0.688), so "reaching the edge costs score" still fits. But runs that finish ahead of
+the edge also spread by 0.015, so the code is not deterministic run to run and one landing time cannot tell the score.
