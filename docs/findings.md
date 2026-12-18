@@ -1095,3 +1095,26 @@ the company network filter in between), so 5.4 to 6.8 h after the submit.
   no log, so which stage was cut or skipped is unknown. A cut Kimi vote cost 0.005 on the 0.744 line, which would fit.
 - **Does not beat the team's 0.744.** The three longer-reserve copies on GB's account (r60 x2, r30) were still pending at 06:11,
   limits 08:13 to 08:25 UTC. They are the ones that can show whether the full p27 pipeline fits and reaches 0.752.
+
+## GB's account reached 0.752 with lco-gb-p27-r60; the same notebook scored 0.728 when it ran into the guard (GB, Dec 18 08:00 UTC)
+All four p27 runs on tacotaco1 finished (CLI route, 4 of 4). Scores from `kaggle competitions submissions`, runtimes from
+`docs/submission-watch-gb.md` (+-0.5 min except r120):
+
+| run | ref | reserve | guard edge | landed after | public |
+|---|---|---|---|---|---|
+| lco-gb-p27-r120 | 60031237 | 120 | 7.0 h | 5.4 to 6.8 h | 0.744 |
+| lco-gb-p27-r60 copy 1 | 60031000 | 60 | 8.0 h | 7.66 h | **0.752** |
+| lco-gb-p27-r60 copy 2 | 60031006 | 60 | 8.0 h | 8.02 h | 0.728 |
+| lco-gb-p27-r30 | 60031270 | 30 | 8.5 h | 8.52 h | 0.728 |
+
+- **0.752 is the best score on either of our accounts** (team row 0.744). It matches the public paysis notebook, so the guard cost
+  nothing on a run that finished ahead of it. Whether tacotaco1 counts for the team is Nate's call (not confirmed in the repo).
+- **Same code, 0.024 apart.** The two r60 copies are one notebook version. The copy that ended at 7.66 h, before the 8 h edge,
+  scored 0.752. The copy that ended at 8.02 h, 1 minute after the edge, scored 0.728. r30 ended at 8.52 h, 1 minute after its
+  8.5 h edge, and also scored 0.728. Both runs that reached the edge got the same lower score.
+- **Reading (no logs, so not proven):** a stage stopped at the edge leaves a worse answer than the stage finishing, and worse
+  than r120's 0.744, where the stages most likely never started (`edge_open` refused them). A stage killed part-way seems to cost
+  more than a stage skipped. That fits SM's two r6c15 copies (0.719 and 0.737, both at 8.0 h).
+- **For the team's five p27 runs still pending:** expect 0.752 from a copy that lands before 8 h (r60, w30) and about 0.728 from
+  one that lands at 8.0 h (or 8.5 h for lco-sm-p27-r30). The landing time alone should tell which.
+- **Timeouts:** none. The guard did what it was built for; the price is the score when it fires.
